@@ -10,6 +10,7 @@ import type { SearchFilters, AppointmentStatus } from '@/types'
 import { addMinutes } from 'date-fns'
 import { geocodeAddress } from '@/lib/geo'
 import { generateAvailableSlots } from '@/lib/slots'
+import { DEFAULT_STAY_SETTINGS, type BillingUnit, type StaySettings, type StayStatus, type StayUnit } from '@/lib/stays'
 import {
   DEFAULT_LAUNCH_SETTINGS, parseLaunchSettings, parseThreshold, isIntendedPlan,
   type LaunchSettings, type IntendedPlan, type PrelaunchRow,
@@ -2391,9 +2392,9 @@ export function useClinicServices(clinicId?: string) {
 export function useAddClinicService() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async ({ clinicId, name, price, duration }: { clinicId: string; name: string; price: number | null; duration: string }) => {
+    mutationFn: async ({ clinicId, name, price, duration, billingUnit = 'prestation' }: { clinicId: string; name: string; price: number | null; duration: string; billingUnit?: BillingUnit }) => {
       const { error } = await supabase.rpc('add_clinic_service', {
-        p_clinic_id: clinicId, p_name: name, p_price: price, p_duration: duration,
+        p_clinic_id: clinicId, p_name: name, p_price: price, p_duration: duration, p_billing_unit: billingUnit,
       })
       if (error) throw new Error(error.message)
     },
@@ -2438,10 +2439,10 @@ export function useDoctorServices(doctorId?: string) {
 export function useAddDoctorService() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async ({ doctorId, name, price, duration }: { doctorId: string; name: string; price: number | null; duration: string }) => {
+    mutationFn: async ({ doctorId, name, price, duration, billingUnit = 'prestation' }: { doctorId: string; name: string; price: number | null; duration: string; billingUnit?: BillingUnit }) => {
       const { error } = await supabase
         .from('clinic_services')
-        .insert({ doctor_id: doctorId, clinic_id: null, name, price, duration })
+        .insert({ doctor_id: doctorId, clinic_id: null, name, price, duration, billing_unit: billingUnit })
       if (error) throw new Error(error.message)
     },
     onSuccess: (_, vars) => qc.invalidateQueries({ queryKey: ['doctor_services', vars.doctorId] }),
@@ -3544,4 +3545,154 @@ export async function fetchAdminPrelaunchList(): Promise<PrelaunchRow[]> {
   const { data, error } = await supabase.rpc('admin_prelaunch_list')
   if (error) throw error
   return (data ?? []) as PrelaunchRow[]
+}
+
+// ── Séjours de date à date (migration 138) ──────────────────────────────────────────────────
+export interface Stay {
+  id: string
+  doctor_id: string
+  patient_id: string
+  service_id: string | null
+  service_name: string
+  unit: StayUnit
+  start_date: string
+  end_date: string
+  units: number
+  animal_ids: string[]
+  animal_names: string[]
+  unit_price: number | null
+  total_price: number | null
+  status: StayStatus
+  message: string | null
+  response_reason: string | null
+  created_at: string
+}
+
+// Capacité d'accueil et plages d'arrivée/départ d'un praticien. Valeurs par défaut tant qu'il n'a rien
+// enregistré (`saved` indique s'il a déjà réglé sa capacité : sans cela, aucune demande n'est possible).
+export function useDoctorStaySettings(doctorId?: string) {
+  return useQuery({
+    queryKey: ['stay_settings', doctorId],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('doctor_stay_settings').select('*').eq('doctor_id', doctorId!).maybeSingle()
+      if (error) throw error
+      return { saved: !!data, settings: { ...DEFAULT_STAY_SETTINGS, ...(data ?? {}) } as StaySettings }
+    },
+    enabled: !!doctorId,
+  })
+}
+
+export function useSaveStaySettings() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ doctorId, settings }: { doctorId: string; settings: StaySettings }) => {
+      const { error } = await supabase.from('doctor_stay_settings')
+        .upsert({ doctor_id: doctorId, ...settings, updated_at: new Date().toISOString() })
+      if (error) throw new Error(error.message)
+    },
+    onSuccess: (_, vars) => qc.invalidateQueries({ queryKey: ['stay_settings', vars.doctorId] }),
+  })
+}
+
+// Animaux accueillis par jour (séjours confirmés), jour 'AAAA-MM-JJ' -> nombre.
+export function useStayOccupancy(doctorId: string | undefined, from: string, to: string) {
+  return useQuery({
+    queryKey: ['stay_occupancy', doctorId, from, to],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('stay_occupancy', { p_doctor_id: doctorId, p_from: from, p_to: to })
+      if (error) throw error
+      const map: Record<string, number> = {}
+      for (const row of (data ?? []) as { day: string; occupied: number }[]) map[row.day] = row.occupied
+      return map
+    },
+    enabled: !!doctorId,
+  })
+}
+
+export interface StayOffer { id: string; name: string; price: number | null; billing_unit: StayUnit; duration: string | null }
+
+// Tarifs réservables par séjour d'un praticien (visible par tous : voir get_stay_offers).
+export function useStayOffers(doctorId?: string) {
+  return useQuery({
+    queryKey: ['stay_offers', doctorId],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('get_stay_offers', { p_doctor_id: doctorId })
+      if (error) throw error
+      return (data ?? []) as StayOffer[]
+    },
+    enabled: !!doctorId,
+  })
+}
+
+export function useMyStays() {
+  const { user } = useAuthStore()
+  return useQuery({
+    queryKey: ['my-stays', user?.id],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('stays').select('*')
+        .eq('patient_id', user!.id).order('start_date', { ascending: false })
+      if (error) throw error
+      return (data ?? []) as Stay[]
+    },
+    enabled: !!user,
+  })
+}
+
+// Séjours reçus par un praticien, avec le nom du client.
+export function useDoctorStays(doctorId?: string) {
+  return useQuery({
+    queryKey: ['doctor-stays', doctorId],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('stays')
+        .select('*, profiles!patient_id(first_name, last_name, phone)')
+        .eq('doctor_id', doctorId!).order('start_date', { ascending: true })
+      if (error) throw error
+      return (data ?? []) as (Stay & { profiles: { first_name: string; last_name: string; phone: string | null } | null })[]
+    },
+    enabled: !!doctorId,
+  })
+}
+
+function invalidateStays(qc: ReturnType<typeof useQueryClient>) {
+  qc.invalidateQueries({ queryKey: ['my-stays'] })
+  qc.invalidateQueries({ queryKey: ['doctor-stays'] })
+  qc.invalidateQueries({ queryKey: ['stay_occupancy'] })
+  qc.invalidateQueries({ queryKey: ['notifications'] })
+}
+
+export function useRequestStay() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: { doctorId: string; serviceId: string; animalIds: string[]; start: string; end: string; message?: string }) => {
+      const { data, error } = await supabase.rpc('request_stay', {
+        p_doctor_id: input.doctorId, p_service_id: input.serviceId, p_animal_ids: input.animalIds,
+        p_start: input.start, p_end: input.end, p_message: input.message ?? '',
+      })
+      if (error) throw new Error(error.message)
+      return data as string
+    },
+    onSuccess: () => invalidateStays(qc),
+  })
+}
+
+export function useRespondStay() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ stayId, accept, reason }: { stayId: string; accept: boolean; reason?: string }) => {
+      const { error } = await supabase.rpc('respond_stay', { p_stay_id: stayId, p_accept: accept, p_reason: reason ?? '' })
+      if (error) throw new Error(error.message)
+    },
+    onSuccess: () => invalidateStays(qc),
+  })
+}
+
+export function useCancelStay() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (stayId: string) => {
+      const { error } = await supabase.rpc('cancel_stay', { p_stay_id: stayId })
+      if (error) throw new Error(error.message)
+    },
+    onSuccess: () => invalidateStays(qc),
+  })
 }

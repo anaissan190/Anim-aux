@@ -43,6 +43,7 @@ import { clinicStatusText, clinicSeatsLeft, MAX_CLINIC_PRACTITIONERS, PLAN_LABEL
 import UpgradePanel from '@/components/doctor/UpgradePanel'
 import { hasSubscriptionToEnd } from '@/lib/subscription'
 import { isTabLocked, LOCKED_TAB_PITCH } from '@/lib/doctorDashboardTabs'
+import { BILLING_UNIT_LABEL, formatServicePrice, type BillingUnit } from '@/lib/stays'
 
 // La barre d'onglets (Accueil, Mes patients, Tarifs, Disponibilités, Avis)
 // est désormais affichée dans la Navbar, à la suite du logo, pour être
@@ -609,7 +610,7 @@ export default function DoctorDashboard() {
 
   // Logique partagée avec MessagesPage.tsx, voir useMessagingRealtime.
   useMessagingRealtime(user?.id, 'doctor-msgs', unhideConversation)
-  const [newService, setNewService] = useState({ name: '', price: '', duration: '' })
+  const [newService, setNewService] = useState<{ name: string; price: string; duration: string; billingUnit: BillingUnit }>({ name: '', price: '', duration: '', billingUnit: 'prestation' })
   const [addingService, setAddingService] = useState(false)
 
   // Tarifs du cabinet regroupés par praticien — chaque membre inscrit les
@@ -902,6 +903,9 @@ export default function DoctorDashboard() {
                   <Link to="/dashboard/doctor?tab=tarifs" className="flex items-center gap-3 w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors">
                     <span>💰</span> Mes tarifs
                   </Link>
+                  <Link to="/sejours" className="flex items-center gap-3 w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors">
+                    <span>🛏️</span> Séjours et occupation
+                  </Link>
                   {/* Espace secrétariat : compte à part entière avec ses
                       propres identifiants — ce lien renvoie vers la page
                       de connexion, pas vers un dashboard partagé avec
@@ -1063,8 +1067,20 @@ export default function DoctorDashboard() {
                         onChange={e => setNewService(s => ({ ...s, name: e.target.value }))} />
                       <input className="input" placeholder="Prix (€)" type="number" value={newService.price}
                         onChange={e => setNewService(s => ({ ...s, price: e.target.value }))} />
-                      <input className="input col-span-2" placeholder="Durée (ex: 30 min)" value={newService.duration}
+                      <input className="input col-span-2" placeholder={newService.billingUnit === 'prestation' ? 'Durée (ex: 30 min)' : 'Précisions (facultatif)'} value={newService.duration}
                         onChange={e => setNewService(s => ({ ...s, duration: e.target.value }))} />
+                      <div className="col-span-3">
+                        <label className="block text-xs font-medium text-gray-600 mb-1" htmlFor="service-billing-unit">Ce tarif est facturé</label>
+                        <select id="service-billing-unit" className="input" value={newService.billingUnit}
+                          onChange={e => setNewService(s => ({ ...s, billingUnit: e.target.value as BillingUnit }))}>
+                          {(Object.keys(BILLING_UNIT_LABEL) as BillingUnit[]).map(u => <option key={u} value={u}>{BILLING_UNIT_LABEL[u]}</option>)}
+                        </select>
+                        {newService.billingUnit !== 'prestation' && (
+                          <p className="text-xs text-gray-500 mt-1">
+                            Les clients réservent ce tarif de date à date (séjour). Réglez votre capacité d&apos;accueil dans l&apos;onglet Séjours.
+                          </p>
+                        )}
+                      </div>
                     </div>
                     <div className="flex gap-2">
                       <button onClick={async () => {
@@ -1074,8 +1090,9 @@ export default function DoctorDashboard() {
                           name: newService.name,
                           price: newService.price ? Number(newService.price) : null,
                           duration: newService.duration,
+                          billingUnit: newService.billingUnit,
                         })
-                        setNewService({ name: '', price: '', duration: '' })
+                        setNewService({ name: '', price: '', duration: '', billingUnit: 'prestation' })
                         setAddingService(false)
                       }} className="btn-primary text-sm px-4 py-2">Ajouter</button>
                       <button onClick={() => setAddingService(false)} className="btn-secondary text-sm px-4 py-2">Annuler</button>
@@ -1114,7 +1131,7 @@ export default function DoctorDashboard() {
                                 <td className="px-5 py-2.5 text-gray-800">{service.name}</td>
                                 <td className="px-3 py-2.5 text-gray-400 text-xs whitespace-nowrap">{service.duration}</td>
                                 <td className="px-3 py-2.5 text-right font-bold text-sage-600 whitespace-nowrap">
-                                  {service.price !== null ? `${service.price} €` : 'Sur devis'}
+                                  {service.price !== null ? formatServicePrice(service) : 'Sur devis'}
                                 </td>
                                 <td className="px-2 py-2.5 text-right">
                                   {(group.doctorId === doctor?.id || isClinicAdmin) && (
@@ -1166,8 +1183,20 @@ export default function DoctorDashboard() {
                         onChange={e => setNewService(s => ({ ...s, name: e.target.value }))} />
                       <input className="input" placeholder="Prix (€)" type="number" value={newService.price}
                         onChange={e => setNewService(s => ({ ...s, price: e.target.value }))} />
-                      <input className="input col-span-2" placeholder="Durée (ex: 30 min)" value={newService.duration}
+                      <input className="input col-span-2" placeholder={newService.billingUnit === 'prestation' ? 'Durée (ex: 30 min)' : 'Précisions (facultatif)'} value={newService.duration}
                         onChange={e => setNewService(s => ({ ...s, duration: e.target.value }))} />
+                      <div className="col-span-3">
+                        <label className="block text-xs font-medium text-gray-600 mb-1" htmlFor="service-billing-unit">Ce tarif est facturé</label>
+                        <select id="service-billing-unit" className="input" value={newService.billingUnit}
+                          onChange={e => setNewService(s => ({ ...s, billingUnit: e.target.value as BillingUnit }))}>
+                          {(Object.keys(BILLING_UNIT_LABEL) as BillingUnit[]).map(u => <option key={u} value={u}>{BILLING_UNIT_LABEL[u]}</option>)}
+                        </select>
+                        {newService.billingUnit !== 'prestation' && (
+                          <p className="text-xs text-gray-500 mt-1">
+                            Les clients réservent ce tarif de date à date (séjour). Réglez votre capacité d&apos;accueil dans l&apos;onglet Séjours.
+                          </p>
+                        )}
+                      </div>
                     </div>
                     <div className="flex gap-2">
                       <button onClick={async () => {
@@ -1177,8 +1206,9 @@ export default function DoctorDashboard() {
                           name: newService.name,
                           price: newService.price ? Number(newService.price) : null,
                           duration: newService.duration,
+                          billingUnit: newService.billingUnit,
                         })
-                        setNewService({ name: '', price: '', duration: '' })
+                        setNewService({ name: '', price: '', duration: '', billingUnit: 'prestation' })
                         setAddingService(false)
                       }} className="btn-primary text-sm px-4 py-2">Ajouter</button>
                       <button onClick={() => setAddingService(false)} className="btn-secondary text-sm px-4 py-2">Annuler</button>
@@ -1211,7 +1241,7 @@ export default function DoctorDashboard() {
                             <td className="px-5 py-2.5 text-gray-800">{service.name}</td>
                             <td className="px-3 py-2.5 text-gray-400 text-xs whitespace-nowrap">{service.duration}</td>
                             <td className="px-3 py-2.5 text-right font-bold text-sage-600 whitespace-nowrap">
-                              {service.price !== null ? `${service.price} €` : 'Sur devis'}
+                              {service.price !== null ? formatServicePrice(service) : 'Sur devis'}
                             </td>
                             <td className="px-2 py-2.5 text-right">
                               <button onClick={() => doctor && deleteDoctorService.mutate({ id: service.id, doctorId: doctor.id })}

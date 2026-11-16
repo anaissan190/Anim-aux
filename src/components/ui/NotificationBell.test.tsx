@@ -106,6 +106,18 @@ describe('NotificationBell', () => {
   })
 })
 
+describe('destinationForNotification : séjours', () => {
+  it('oriente les notifications de séjour vers les pages de séjours', () => {
+    expect(destinationForNotification('appointment_booked', 'st-1', true, 'Nouvelle demande de séjour')).toBe('/sejours')
+    expect(destinationForNotification('appointment_confirmed', 'st-1', false, 'Séjour confirmé')).toBe('/mes-sejours')
+    expect(destinationForNotification('appointment_cancelled', 'st-1', false, 'Séjour refusé')).toBe('/mes-sejours')
+  })
+  it('laisse les rendez-vous classiques inchangés', () => {
+    expect(destinationForNotification('appointment_booked', 'a-1', true, 'Nouveau rendez-vous')).toBe('/dashboard/doctor?tab=disponibilites')
+    expect(destinationForNotification('appointment_confirmed', 'a-1', false, 'Rendez-vous confirmé')).toBe('/rendez-vous')
+  })
+})
+
 describe('destinationForNotification', () => {
   it('envoie un patient vers "/rendez-vous" pour un RDV annulé/reporté/confirmé/rappelé', () => {
     for (const type of ['appointment_confirmed', 'appointment_cancelled', 'appointment_rescheduled', 'appointment_reminder']) {

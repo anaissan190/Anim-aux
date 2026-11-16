@@ -21,7 +21,16 @@ import { fr } from 'date-fns/locale'
 // sans monter le composant.
 const APPOINTMENT_TYPES = ['appointment_confirmed', 'appointment_cancelled', 'appointment_rescheduled', 'appointment_reminder', 'appointment_booked', 'appointment_cancelled_by_patient']
 
-export function destinationForNotification(type: string, relatedId: string | null, isDoctor: boolean): string | null {
+// Les notifications de séjour (migration 138) réutilisent les types de rendez-vous : seul leur titre
+// (« Nouvelle demande de séjour », « Séjour confirmé »…) les distingue.
+export function isStayNotificationTitle(title: string | null | undefined): boolean {
+  return !!title && /séjour/i.test(title)
+}
+
+export function destinationForNotification(type: string, relatedId: string | null, isDoctor: boolean, title?: string | null): string | null {
+  if (APPOINTMENT_TYPES.includes(type) && isStayNotificationTitle(title)) {
+    return isDoctor ? '/sejours' : '/mes-sejours'
+  }
   if (APPOINTMENT_TYPES.includes(type)) {
     return isDoctor ? '/dashboard/doctor?tab=disponibilites' : '/rendez-vous'
   }
@@ -97,8 +106,8 @@ export default function NotificationBell({ large = false }: { large?: boolean })
     if (!open && unread > 0) markRead.mutate()
   }
 
-  function handleNotificationClick(n: { type: string; related_id: string | null }) {
-    const dest = destinationForNotification(n.type, n.related_id, user?.role === 'doctor')
+  function handleNotificationClick(n: { type: string; related_id: string | null; title?: string | null }) {
+    const dest = destinationForNotification(n.type, n.related_id, user?.role === 'doctor', n.title)
     if (dest) {
       setOpen(false)
       navigate(dest)
@@ -150,7 +159,7 @@ export default function NotificationBell({ large = false }: { large?: boolean })
               ) : notifications.map(n => (
                 <div key={n.id}
                   onClick={() => handleNotificationClick(n)}
-                  className={`px-4 py-3 text-sm flex items-start gap-2 ${n.is_read ? 'bg-white' : 'bg-sage-50'} ${destinationForNotification(n.type, n.related_id, user?.role === 'doctor') ? 'cursor-pointer hover:bg-sage-50' : ''}`}>
+                  className={`px-4 py-3 text-sm flex items-start gap-2 ${n.is_read ? 'bg-white' : 'bg-sage-50'} ${destinationForNotification(n.type, n.related_id, user?.role === 'doctor', n.title) ? 'cursor-pointer hover:bg-sage-50' : ''}`}>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium text-gray-900">{n.title}</p>
                     <p className="text-gray-500 text-xs mt-0.5">{n.body}</p>

@@ -72,6 +72,16 @@ Avant d'ouvrir aux propriétaires, les praticiens créent un compte et indiquent
 - Pendant le pré-lancement, `create-checkout-session` et `create-quote-checkout` refusent tout paiement (code `prelaunch`).
 - À faire plus tard : email d'invitation à l'ouverture et écriture groupée aux pré-inscrits ; liste d'attente des propriétaires.
 
+## 3 quinquies. Séjours de date à date (migration 138, 16/11/2026)
+
+Pour les crèches, pensions et gardes canines, mais ouvert à **tout praticien, quel que soit son métier** : chaque tarif est facturé « à la prestation » (rendez-vous), « à la journée » ou « à la nuit » (liste déroulante dans Mes tarifs).
+
+- [ ] Appliquer `supabase/migrations/138_stays.sql` dans le SQL Editor **avant** de pousser le code (copier avec `LC_ALL=en_US.UTF-8 pbcopy`).
+- Le praticien règle sa capacité et ses horaires dans « Séjours et occupation » (`/sejours`) ; tant que ce n'est pas enregistré, ses tarifs au jour ou à la nuit ne sont pas réservables.
+- Le propriétaire réserve depuis la fiche du praticien (`/sejour/:id`), retrouve ses demandes dans « Mes séjours » (`/mes-sejours`). Le praticien accepte ou refuse chaque demande ; la capacité est revérifiée à l'acceptation. Pas de paiement en ligne.
+- Règles : nuit = départ − arrivée (le jour du départ n'est pas occupé) ; jour = arrivée et départ inclus. Capacité comptée en animaux, séjours confirmés uniquement. Réservé aux praticiens avec abonnement.
+- À tester en vrai après application : tarif à la nuit → capacité → demande côté propriétaire → acceptation → jour complet grisé.
+
 ## 4. Juridique
 - [ ] Faire relire **CGU, politique de confidentialité et mentions légales** par un professionnel du droit (ou un service juridique en ligne).
 - [ ] Vérifier les coordonnées des hébergeurs dans les mentions légales (Vercel, Supabase).

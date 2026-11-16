@@ -19,6 +19,9 @@ const SearchPage = lazy(() => import('@/pages/SearchPage'))
 const DoctorPage = lazy(() => import('@/pages/DoctorPage'))
 const ClinicPage = lazy(() => import('@/pages/ClinicPage'))
 const BookPage = lazy(() => import('@/pages/BookPage'))
+const StayBookPage = lazy(() => import('@/pages/StayBookPage'))
+const StaysPage = lazy(() => import('@/pages/StaysPage'))
+const MyStaysPage = lazy(() => import('@/pages/MyStaysPage'))
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const RegisterPage = lazy(() => import('@/pages/RegisterPage'))
 const ForgotPassword = lazy(() => import('@/pages/ForgotPassword'))
@@ -256,6 +259,15 @@ export default function App() {
         <Route path="/mentions-legales" element={<LegalPage />} />
         <Route path="/book/:doctorId" element={
           <ProtectedRoute role="patient"><BookPage /></ProtectedRoute>
+        } />
+        <Route path="/sejour/:doctorId" element={
+          <ProtectedRoute role="patient"><StayBookPage /></ProtectedRoute>
+        } />
+        <Route path="/mes-sejours" element={
+          <ProtectedRoute role="patient"><MyStaysPage /></ProtectedRoute>
+        } />
+        <Route path="/sejours" element={
+          <ProtectedRoute role="doctor"><StaysPage /></ProtectedRoute>
         } />
         <Route path="/dashboard/patient" element={
           <ProtectedRoute role="patient"><PatientDashboard /></ProtectedRoute>

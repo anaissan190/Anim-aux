@@ -280,8 +280,15 @@ describe('useAddClinicService / useDeleteClinicService', () => {
     const { result } = renderHook(() => useAddClinicService(), { wrapper })
     await result.current.mutateAsync({ clinicId: 'clinic-1', name: 'Consultation', price: 50, duration: '30 min' })
     expect(supabase.rpc).toHaveBeenCalledWith('add_clinic_service', {
-      p_clinic_id: 'clinic-1', p_name: 'Consultation', p_price: 50, p_duration: '30 min',
+      p_clinic_id: 'clinic-1', p_name: 'Consultation', p_price: 50, p_duration: '30 min', p_billing_unit: 'prestation',
     })
+  })
+
+  it("useAddClinicService transmet l'unité de facturation choisie (à la nuit)", async () => {
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: null, error: null } as any)
+    const { result } = renderHook(() => useAddClinicService(), { wrapper })
+    await result.current.mutateAsync({ clinicId: 'clinic-1', name: 'Pension', price: 28, duration: '', billingUnit: 'nuit' })
+    expect(supabase.rpc).toHaveBeenCalledWith('add_clinic_service', expect.objectContaining({ p_billing_unit: 'nuit' }))
   })
 
   it('useDeleteClinicService appelle la RPC delete_clinic_service', async () => {
@@ -298,7 +305,15 @@ describe('useAddDoctorService / useDeleteDoctorService', () => {
     vi.mocked(supabase.from).mockReturnValue(builder)
     const { result } = renderHook(() => useAddDoctorService(), { wrapper })
     await result.current.mutateAsync({ doctorId: 'doc-1', name: 'Consultation', price: 50, duration: '30 min' })
-    expect(builder.insert).toHaveBeenCalledWith({ doctor_id: 'doc-1', clinic_id: null, name: 'Consultation', price: 50, duration: '30 min' })
+    expect(builder.insert).toHaveBeenCalledWith({ doctor_id: 'doc-1', clinic_id: null, name: 'Consultation', price: 50, duration: '30 min', billing_unit: 'prestation' })
+  })
+
+  it("useAddDoctorService enregistre un tarif à la journée", async () => {
+    const builder = createQueryBuilderMock({ data: null, error: null })
+    vi.mocked(supabase.from).mockReturnValue(builder)
+    const { result } = renderHook(() => useAddDoctorService(), { wrapper })
+    await result.current.mutateAsync({ doctorId: 'doc-1', name: 'Garderie', price: 18, duration: '', billingUnit: 'jour' })
+    expect(builder.insert).toHaveBeenCalledWith(expect.objectContaining({ billing_unit: 'jour' }))
   })
 
   it('useDeleteDoctorService supprime par id', async () => {

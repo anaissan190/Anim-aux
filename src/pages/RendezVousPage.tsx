@@ -112,7 +112,10 @@ export default function RendezVousPage() {
           <div className="max-w-3xl mx-auto px-4 py-8">
             <div className="flex items-center justify-between mb-6">
               <h1 className="text-2xl font-bold text-gray-900">📅 Mes rendez-vous</h1>
-              <Link to="/search" className="btn-primary text-sm">+ Nouveau rendez-vous</Link>
+              <div className="flex items-center gap-3">
+                <Link to="/mes-sejours" className="text-sm text-sage-600 underline">Mes séjours</Link>
+                <Link to="/search" className="btn-primary text-sm">+ Nouveau rendez-vous</Link>
+              </div>
             </div>
             {recentDoctorsSection}
             {tabs}
@@ -132,6 +135,7 @@ export default function RendezVousPage() {
             <h1 className="font-playfair text-2xl font-bold text-gray-900">Mes rendez-vous</h1>
             <p className="text-sm text-gray-500 mt-0.5">Passés et à venir</p>
             <Link to="/search" className="btn-primary text-sm inline-block mt-3">+ Nouveau rendez-vous</Link>
+            <Link to="/mes-sejours" className="text-sm text-sage-600 underline inline-block mt-3 ml-4">Mes séjours</Link>
           </MobileHeader>
           <div className="px-4 -mt-1">
             {recentDoctorsSection}

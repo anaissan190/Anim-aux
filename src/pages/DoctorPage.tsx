@@ -1,7 +1,7 @@
 // src/pages/DoctorPage.tsx
 import { useState, Suspense, lazy } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { useDoctor, useDoctorReviews, useCreateReview, useDoctorPublicClinic, useIsFavorite, useToggleFavorite, useMyHistoryWithDoctor, useDoctorHasPro } from '@/hooks/useData'
+import { useDoctor, useDoctorReviews, useCreateReview, useDoctorPublicClinic, useIsFavorite, useToggleFavorite, useMyHistoryWithDoctor, useDoctorHasPro, useStayOffers } from '@/hooks/useData'
 import { useAuthStore } from '@/lib/authStore'
 import Navbar from '@/components/ui/Navbar'
 import BackButton from '@/components/ui/BackButton'
@@ -23,6 +23,7 @@ export default function DoctorPage() {
   const { user } = useAuthStore()
   const { data: doctor, isLoading } = useDoctor(id!)
   const { data: hasPro } = useDoctorHasPro(id)
+  const { data: stayOffers = [] } = useStayOffers(id)
   const { data: reviews = [] } = useDoctorReviews(id!)
   const { data: clinic } = useDoctorPublicClinic(id)
   const createReview = useCreateReview()
@@ -188,9 +189,16 @@ export default function DoctorPage() {
                   La réservation en ligne n&apos;est pas proposée par ce praticien. Contactez-le directement.
                 </p>
               ) : user && user.role === 'patient' ? (
-                <Link to={`/book/${doctor.id}`} className="btn-primary block text-center">
-                  Voir les disponibilités
-                </Link>
+                <>
+                  <Link to={`/book/${doctor.id}`} className="btn-primary block text-center">
+                    Voir les disponibilités
+                  </Link>
+                  {stayOffers.length > 0 && (
+                    <Link to={`/sejour/${doctor.id}`} className="btn-secondary block text-center text-sm mt-2">
+                      Réserver un séjour (de date à date)
+                    </Link>
+                  )}
+                </>
               ) : user ? (
                 <p className="text-sm text-gray-400 text-center">
                   La prise de rendez-vous est réservée aux comptes propriétaires d&apos;animaux.
