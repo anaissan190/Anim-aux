@@ -99,7 +99,7 @@ describe('Navbar — praticien', () => {
   })
 })
 
-describe('Navbar — praticien et offre gratuite', () => {
+describe('Navbar — praticien sans accès aux nouvelles réservations', () => {
   // Le praticien est lu dans `doctors`, son offre via la RPC doctor_has_pro.
   function renderDoctorNavbar(hasPro: boolean) {
     useAuthStore.setState({ user: fakeUser({ role: 'doctor' }) })
@@ -119,23 +119,20 @@ describe('Navbar — praticien et offre gratuite', () => {
 
   const lockOf = (label: string) => screen.getByText(label).closest('a')!.querySelector('[title="Réservé à l\'abonnement"]')
 
-  it('met un cadenas sur Mes patients, Tarifs, RDV et Statistiques, pas sur Mon espace ni Avis', async () => {
+  it("ne met aucun cadenas, même sans accès : un praticien qui a atteint son quota garde son espace", async () => {
     renderDoctorNavbar(false)
-    await waitFor(() => expect(lockOf('Mes patients')).not.toBeNull())
-    expect(lockOf('Tarifs')).not.toBeNull()
-    expect(lockOf('RDV')).not.toBeNull()
-    expect(lockOf('Statistiques')).not.toBeNull()
-    expect(lockOf('Mon espace')).toBeNull()
-    expect(lockOf('Avis')).toBeNull()
-    // Les onglets restent cliquables : la page explique l'abonnement.
+    await waitFor(() => expect(vi.mocked(supabase.rpc).mock.calls.some(c => c[0] === 'doctor_has_pro')).toBe(true))
+    for (const label of ['Mon espace', 'Mes patients', 'Tarifs', 'RDV', 'Statistiques', 'Avis']) {
+      expect(lockOf(label)).toBeNull()
+    }
     expect(screen.getByText('Mes patients').closest('a')).toHaveAttribute('href', '/dashboard/doctor?tab=patients')
   })
 
-  it("marque l'enveloppe des messages comme réservée à l'abonnement pour un praticien gratuit", async () => {
+  it("laisse la messagerie ouverte : il peut répondre aux messages déjà reçus", async () => {
     renderDoctorNavbar(false)
-    await waitFor(() => expect(screen.getByTitle("Messages (réservé à l'abonnement)")).toBeInTheDocument())
-    // L'enveloppe reste cliquable : elle mène à la page qui explique l'abonnement.
-    expect(screen.getByTitle("Messages (réservé à l'abonnement)")).toHaveAttribute('href', '/dashboard/doctor?tab=messages')
+    await waitFor(() => expect(screen.getByTitle('Messages')).toBeInTheDocument())
+    expect(screen.getByTitle('Messages')).toHaveAttribute('href', '/dashboard/doctor?tab=messages')
+    expect(screen.queryByLabelText("réservé à l'abonnement")).toBeNull()
   })
 
   it('ne met aucun cadenas à un praticien abonné', async () => {

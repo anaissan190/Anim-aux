@@ -26,27 +26,16 @@ describe('doctorDashboardTabs — intégrité des données', () => {
   })
 })
 
-describe('doctorDashboardTabs — offre gratuite', () => {
-  it('verrouille réservation, agenda, patients, tarifs, statistiques et messagerie', () => {
-    for (const tab of ['patients', 'tarifs', 'disponibilites', 'stats', 'messages']) {
-      expect(isTabLocked(tab, false)).toBe(true)
-    }
-  })
-
-  it('laisse ouverts Mon espace, Avis, Profil et Cabinet', () => {
-    for (const tab of ['home', 'avis', 'profil', 'cabinet']) {
-      expect(isTabLocked(tab, false)).toBe(false)
-    }
-  })
-
-  it('ne verrouille rien pour un abonné, ni tant que l\'offre n\'est pas connue', () => {
+describe('doctorDashboardTabs — rendez-vous offerts', () => {
+  it("ne verrouille aucun onglet : un praticien qui a atteint le quota garde son espace", () => {
     for (const tab of ALL_DOCTOR_TAB_IDS) {
+      expect(isTabLocked(tab, false)).toBe(false)
       expect(isTabLocked(tab, true)).toBe(false)
       expect(isTabLocked(tab, undefined)).toBe(false)
     }
   })
 
-  it('ne verrouille que des onglets valides, chacun avec son texte d\'explication', () => {
+  it("ne verrouille que des onglets valides, chacun avec son texte d'explication", () => {
     for (const tab of FREE_PLAN_LOCKED_TABS) {
       expect(ALL_DOCTOR_TAB_IDS).toContain(tab)
       expect(LOCKED_TAB_PITCH[tab]?.title).toBeTruthy()

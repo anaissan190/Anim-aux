@@ -144,7 +144,7 @@ export default function LegalPage() {
           <section>
             <h2 className="font-semibold text-gray-900 mb-2">7. Abonnement des praticiens</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L'inscription, la présence d'une fiche dans la recherche et la consultation des avis sont gratuites. Les fonctionnalités de gestion de l'activité (réservation en ligne, agenda et rappels, messagerie avec les patients, dossiers des animaux, statistiques) sont réservées aux praticiens abonnés. Les patients ne paient jamais Animéaux.
+              L'inscription, la présence d'une fiche dans la recherche et la consultation des avis sont gratuites. Les fonctionnalités de gestion de l'activité (réservation en ligne, agenda et rappels, messagerie avec les patients, dossiers des animaux, statistiques) sont offertes pour les premiers rendez-vous pris via l'application, puis réservées aux praticiens abonnés. Les patients ne paient jamais Animéaux.
             </p>
             <ul className="text-sm text-gray-600 leading-relaxed mt-2 list-disc list-inside space-y-1">
               <li><strong>Abonnement individuel</strong> — {PLAN_OFFERS.pro.priceHt} € par mois.</li>
@@ -166,7 +166,7 @@ export default function LegalPage() {
               <strong>Professionnels.</strong> L'abonnement est destiné à un usage strictement professionnel : le droit de rétractation prévu pour les consommateurs ne s'applique pas.
             </p>
             <p className="text-sm text-gray-600 leading-relaxed mt-2">
-              <strong>Offre gratuite.</strong> Pendant l'offre gratuite, la fiche du praticien reste visible avec ses avis et ses coordonnées, mais la réservation en ligne, la liste d'attente et la messagerie ne sont pas disponibles pour ses patients.
+              <strong>Offre gratuite.</strong> Chaque praticien bénéficie gratuitement de toutes les fonctionnalités pour ses premiers rendez-vous pris via l'application (les rendez-vous annulés ne sont pas comptés). Une fois ce nombre atteint, et tant qu'il n'est pas abonné, sa fiche reste visible avec ses avis et ses coordonnées et il conserve l'accès à ses rendez-vous, patients et messages, mais les nouvelles réservations en ligne, la liste d'attente et les nouveaux messages de patients ne sont plus possibles.
             </p>
           </section>
 

@@ -32,14 +32,13 @@ export const CABINET_TAB = { id: 'cabinet' as const, label: 'Mon cabinet', icon:
 
 export const ALL_DOCTOR_TAB_IDS: DoctorTab[] = ['home', 'patients', 'tarifs', 'disponibilites', 'cabinet', 'profil', 'avis', 'messages', 'stats']
 
-// ── Offre gratuite (migration 127/128) ───────────────────────────────────────
-// Un praticien en offre gratuite n'a qu'une fiche visible : ces onglets lui sont
-// fermés (réservation, agenda, statistiques, tarifs réservables, dossiers de ses
-// patients) et la messagerie, dans les deux sens (migration 128/133 côté base).
-// Restent ouverts : Mon espace, Avis, Profil et Cabinet (il y voit l'état
-// d'activation de son cabinet). Un onglet verrouillé reste cliquable : il affiche
-// une page qui explique ce que l'abonnement apporte, plutôt qu'un lien mort.
-export const FREE_PLAN_LOCKED_TABS: DoctorTab[] = ['patients', 'tarifs', 'disponibilites', 'stats', 'messages']
+// ── Rendez-vous offerts (migration 139) ──────────────────────────────────────
+// Depuis le 18/11/2026, un praticien non abonné a toutes les fonctionnalités pour ses
+// premiers rendez-vous, puis ne reçoit plus de NOUVELLES réservations (refusées côté
+// base) tout en gardant l'accès à son espace : agenda, patients, messages. Aucun onglet
+// n'est donc verrouillé. Le mécanisme (cadenas + page d'explication) est conservé : il
+// suffit de lister ici les onglets à réserver à l'abonnement si besoin.
+export const FREE_PLAN_LOCKED_TABS: DoctorTab[] = []
 
 // `hasPro` vient de la base (useDoctorHasPro) : `undefined` tant que la réponse
 // n'est pas là → rien n'est verrouillé (pas de cadenas qui clignote pour un

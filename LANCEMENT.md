@@ -82,6 +82,18 @@ Pour les crèches, pensions et gardes canines, mais ouvert à **tout praticien, 
 - Règles : nuit = départ − arrivée (le jour du départ n'est pas occupé) ; jour = arrivée et départ inclus. Capacité comptée en animaux, séjours confirmés uniquement. Réservé aux praticiens avec abonnement.
 - À tester en vrai après application : tarif à la nuit → capacité → demande côté propriétaire → acceptation → jour complet grisé.
 
+## 3 sexies. Les premiers rendez-vous sont offerts (migration 139, 18/11/2026)
+
+Remplace « abonnement dès l'inscription » : un praticien a **toutes les fonctionnalités tant qu'il a moins de 10 rendez-vous pris via l'application** (réglable dans Administration → Pré-lancement → « Rendez-vous offerts par praticien »). Au 10ᵉ, il doit s'abonner pour recevoir de nouvelles réservations.
+
+- Décidé avec la community manager : une commission sur les prestations a été écartée (le paiement se fait sur place, l'application ne voit pas l'argent) ; l'abonnement reste le modèle, après un essai mesuré en rendez-vous.
+- Comptent : rendez-vous pris par des clients (en attente, confirmés, tenus) et séjours (demandés ou confirmés). Ne comptent pas : annulés, absences, ce qu'un praticien se réserve à lui-même.
+- Après le quota (sans abonnement) : nouvelles réservations, liste d'attente, séjours et nouveaux messages de patients refusés côté base ; le praticien garde agenda, patients, statistiques et peut répondre à ses messages. Rendez-vous déjà pris inchangés.
+- Écrans : bandeau sur Mon espace (essai, « plus que 2 », quota atteint), pastille « 7 / 10 RDV » dans l'admin pour les praticiens non abonnés, textes de l'offre gratuite et des CGU mis à jour (**CGU à faire relire**).
+- [ ] Appliquer `supabase/migrations/139_free_booking_quota.sql` (copier avec `LC_ALL=en_US.UTF-8 pbcopy`) puis vérifier via REST.
+- [ ] À venir : email d'avertissement au 8ᵉ rendez-vous.
+- Attention : les comptes de démonstration (Gary) deviennent « essai » comme les autres ; ils n'ont plus de statut fondateur spécial une fois repassés en offre gratuite.
+
 ## 4. Juridique
 - [ ] Faire relire **CGU, politique de confidentialité et mentions légales** par un professionnel du droit (ou un service juridique en ligne).
 - [ ] Vérifier les coordonnées des hébergeurs dans les mentions légales (Vercel, Supabase).

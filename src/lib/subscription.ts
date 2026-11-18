@@ -18,14 +18,12 @@ export interface PlanOffer {
 
 export const PLAN_OFFERS: Record<PlanOffer['id'], PlanOffer> = {
   free: {
-    id: 'free', name: 'Gratuite', tagline: 'Pour être trouvé', priceHt: null,
+    id: 'free', name: 'Gratuite', tagline: 'Pour démarrer', priceHt: null,
     features: [
-      { label: 'Fiche dans la recherche', included: true },
-      { label: 'Avis et coordonnées', included: true },
-      { label: 'Réservation en ligne', included: false },
-      { label: 'Agenda et rappels', included: false },
-      { label: 'Messagerie patients', included: false },
-      { label: 'Dossiers et statistiques', included: false },
+      { label: 'Fiche dans la recherche, avis et coordonnées', included: true },
+      { label: 'Vos premiers rendez-vous offerts, avec toutes les fonctions', included: true },
+      { label: 'Accès à vos rendez-vous, patients et messages déjà reçus', included: true },
+      { label: 'Nouvelles réservations une fois les rendez-vous offerts utilisés', included: false },
     ],
   },
   pro: {

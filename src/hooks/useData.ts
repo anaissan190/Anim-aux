@@ -10,6 +10,7 @@ import type { SearchFilters, AppointmentStatus } from '@/types'
 import { addMinutes } from 'date-fns'
 import { geocodeAddress } from '@/lib/geo'
 import { generateAvailableSlots } from '@/lib/slots'
+import { parseQuotaState, DEFAULT_BOOKING_QUOTA } from '@/lib/bookingQuota'
 import { DEFAULT_STAY_SETTINGS, type BillingUnit, type StaySettings, type StayStatus, type StayUnit } from '@/lib/stays'
 import {
   DEFAULT_LAUNCH_SETTINGS, parseLaunchSettings, parseThreshold, isIntendedPlan,
@@ -182,6 +183,36 @@ export function useDoctorHasPro(doctorId?: string, pollMs: number | false = fals
     },
     enabled: !!doctorId,
     refetchInterval: pollMs,
+  })
+}
+
+// Rendez-vous offerts (migration 139) : abonné ?, rendez-vous comptés, quota. null tant que la base n'a pas
+// répondu ou si la réponse est illisible : l'écran n'affiche alors rien, jamais de blocage sur une erreur.
+// `pollMs` : relire régulièrement juste après un paiement (page « Mon abonnement »).
+export function useDoctorQuota(doctorId?: string, pollMs: number | false = false) {
+  return useQuery({
+    queryKey: ['doctor-quota', doctorId],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('doctor_quota_state', { p_doctor_id: doctorId })
+      if (error) throw error
+      return parseQuotaState(data)
+    },
+    enabled: !!doctorId,
+    refetchInterval: pollMs,
+  })
+}
+
+// Administration : rendez-vous comptés de chaque praticien (doctor_id -> nombre).
+export function useAdminBookingCounts() {
+  return useQuery({
+    queryKey: ['admin_booking_counts'],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('admin_booking_counts')
+      if (error) throw error
+      const counts: Record<string, number> = {}
+      for (const row of (data ?? []) as { doctor_id: string; used: number }[]) counts[row.doctor_id] = row.used
+      return counts
+    },
   })
 }
 
@@ -3503,7 +3534,11 @@ export function useAdminSettings() {
       const { data, error } = await supabase.from('app_settings').select('key, value')
       if (error) throw error
       const map = new Map((data ?? []).map(r => [r.key as string, r.value as string]))
-      return { threshold: parseThreshold(map.get('prelaunch_threshold')) }
+      const quota = Number(map.get('free_appointment_quota'))
+      return {
+        threshold: parseThreshold(map.get('prelaunch_threshold')),
+        bookingQuota: Number.isInteger(quota) && quota >= 1 ? quota : DEFAULT_BOOKING_QUOTA,
+      }
     },
   })
 }
@@ -3511,13 +3546,14 @@ export function useAdminSettings() {
 export function useAdminSetSetting() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async ({ key, value }: { key: 'launch_phase' | 'public_launch_date' | 'prelaunch_threshold'; value: string }) => {
+    mutationFn: async ({ key, value }: { key: 'launch_phase' | 'public_launch_date' | 'prelaunch_threshold' | 'free_appointment_quota'; value: string }) => {
       const { error } = await supabase.rpc('admin_set_setting', { p_key: key, p_value: value })
       if (error) throw error
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['launch_settings'] })
       qc.invalidateQueries({ queryKey: ['admin_settings'] })
+      qc.invalidateQueries({ queryKey: ['admin_booking_counts'] })
     },
   })
 }

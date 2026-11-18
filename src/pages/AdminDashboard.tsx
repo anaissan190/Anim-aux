@@ -5,7 +5,7 @@ import Navbar from '@/components/ui/Navbar'
 import AdminQuotesView from '@/components/admin/AdminQuotesView'
 import PrelaunchPanel from '@/components/admin/PrelaunchPanel'
 import {
-  useAdminPendingDoctors, useAdminReviewDoctor, useAdminDoctorPlan, useAdminSetDoctorPlan, useAdminClinicPlan, useAdminSetClinicPlan, useAdminDoctorFlags, useAdminClinicFlags, useAdminPlatformStats, useAdminDoctorsByStatus,
+  useAdminPendingDoctors, useAdminReviewDoctor, useAdminDoctorPlan, useAdminSetDoctorPlan, useAdminBookingCounts, useAdminSettings, useAdminClinicPlan, useAdminSetClinicPlan, useAdminDoctorFlags, useAdminClinicFlags, useAdminPlatformStats, useAdminDoctorsByStatus,
   useAdminDoctorDetail, useAdminReviews, useAdminPatients, useAdminPatientDetail,
   useAdminClinics, useAdminClinicDetail, useAdminSecretaries, useAdminAppointments,
   useAdminReports, useAdminResolveReport, useAdminDeleteReview, useAdminSuspendUser,
@@ -15,6 +15,7 @@ import {
 import { fr } from 'date-fns/locale'
 import { formatInTimeZone } from 'date-fns-tz'
 import { PARIS_TZ } from '@/lib/parisTime'
+import { quotaBadge } from '@/lib/bookingQuota'
 import { PLAN_LABEL, CLINIC_PLAN_LABEL, otherPlan, otherClinicPlan, doctorFlagLabels } from '@/lib/doctorPlan'
 import {
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -109,8 +110,12 @@ export default function AdminDashboard() {
   )
 }
 
-// Pastilles « Offre gratuite » / « Masqué » d'un praticien dans les listes admin.
-function DoctorFlagBadges({ flags }: { flags?: { plan?: string; is_listed?: boolean } }) {
+// Pastilles « Offre gratuite » / « Masqué » d'un praticien dans les listes admin, et rendez-vous comptés
+// (« 7 / 10 ») pour un praticien non abonné : c'est ce chiffre qui décide du passage à l'abonnement.
+function DoctorFlagBadges({ flags, doctorId }: { flags?: { plan?: string; is_listed?: boolean }; doctorId?: string }) {
+  const { data: counts } = useAdminBookingCounts()
+  const { data: adminSettings } = useAdminSettings()
+  const used = doctorId ? counts?.[doctorId] : undefined
   return (
     <>
       {doctorFlagLabels(flags).map(label => (
@@ -118,6 +123,12 @@ function DoctorFlagBadges({ flags }: { flags?: { plan?: string; is_listed?: bool
           {label}
         </span>
       ))}
+      {flags?.plan === 'free' && used != null && adminSettings && (
+        <span className={`badge ${used >= adminSettings.bookingQuota ? 'bg-sage-100 text-sage-700' : 'bg-gray-100 text-gray-600'}`}
+          title="Rendez-vous pris via l'application (annulés exclus, séjours inclus)">
+          {quotaBadge(used, adminSettings.bookingQuota)} RDV
+        </span>
+      )}
     </>
   )
 }
@@ -345,7 +356,7 @@ function AdminOverview({ onSelectDoctor, onViewReviews, onViewPatients, onViewCl
                         {d.verification_status && d.verification_status !== 'pending' && (
                           <span className={STATUS_BADGE[d.verification_status]}>{STATUS_LABEL[d.verification_status]}</span>
                         )}
-                        <DoctorFlagBadges flags={doctorFlags[d.doctor_id]} />
+                        <DoctorFlagBadges flags={doctorFlags[d.doctor_id]} doctorId={d.doctor_id} />
                       </div>
                       <p className="text-xs text-gray-500">
                         {d.specialties?.join(' · ')} · {d.email}{d.city ? ` · ${d.city}` : ''}
@@ -935,7 +946,7 @@ function AdminClinicDetail({ clinicId, onBack, onSelectDoctor }: {
                       {m.is_owner && <span className="text-xs text-sage-600 ml-1">(propriétaire)</span>}
                     </span>
                     <span className={STATUS_BADGE[m.verification_status]}>{STATUS_LABEL[m.verification_status]}</span>
-                    <DoctorFlagBadges flags={doctorFlags[m.doctor_id]} />
+                    <DoctorFlagBadges flags={doctorFlags[m.doctor_id]} doctorId={m.doctor_id} />
                     <span className="text-gray-300">›</span>
                   </button>
                 ))}
@@ -1108,6 +1119,8 @@ function AdminDoctorDetail({ doctorId, onBack }: { doctorId: string; onBack: () 
   const { data: d, isLoading } = useAdminDoctorDetail(doctorId)
   const { data: plan } = useAdminDoctorPlan(doctorId)
   const { data: doctorFlags = {} } = useAdminDoctorFlags()
+  const { data: bookingCounts } = useAdminBookingCounts()
+  const { data: adminSettings } = useAdminSettings()
   const setPlan = useAdminSetDoctorPlan()
   const reviewDoctor = useAdminReviewDoctor()
   const suspendUser = useAdminSuspendUser()
@@ -1194,6 +1207,11 @@ function AdminDoctorDetail({ doctorId, onBack }: { doctorId: string; onBack: () 
                 <div className="flex flex-col items-end gap-1">
                   <span className={STATUS_BADGE[d.verification_status]}>{STATUS_LABEL[d.verification_status]}</span>
                   {plan && <span className={plan === 'pro' ? 'badge bg-sage-100 text-sage-700' : 'badge bg-gray-100 text-gray-600'}>{PLAN_LABEL[plan]}</span>}
+                  {plan === 'free' && bookingCounts?.[doctorId] != null && adminSettings && (
+                    <span className="badge bg-gray-100 text-gray-600" title="Rendez-vous pris via l'application (annulés exclus, séjours inclus)">
+                      {quotaBadge(bookingCounts[doctorId], adminSettings.bookingQuota)} RDV offerts
+                    </span>
+                  )}
                   {doctorFlags[doctorId]?.is_listed === false && <span className="badge bg-amber-100 text-amber-700">Masqué de la recherche</span>}
                   {d.is_suspended && <span className="badge bg-red-100 text-red-700">⛔ Suspendu</span>}
                 </div>

@@ -116,7 +116,7 @@ export default function LandingPage() {
               <div className="max-w-2xl mx-auto text-center">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4">Vous êtes praticien ?</h2>
                 <p className="text-gray-500 mb-6">
-                  Rejoignez Animéaux et gérez votre agenda en ligne. Gratuit pendant 3 mois.
+                  Rejoignez Animéaux et gérez votre agenda en ligne. Vos premiers rendez-vous sont offerts.
                 </p>
                 <Link to="/register?role=doctor" className="btn-primary inline-flex items-center gap-2">
                   Créer mon profil praticien →

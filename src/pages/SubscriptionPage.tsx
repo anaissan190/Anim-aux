@@ -10,7 +10,7 @@ import Navbar from '@/components/ui/Navbar'
 import BackButton from '@/components/ui/BackButton'
 import { useAuthStore } from '@/lib/authStore'
 import {
-  useCurrentDoctor, useMyClinic, useDoctorHasPro, useMySubscriptions, useStartCheckout, useOpenBillingPortal,
+  useCurrentDoctor, useMyClinic, useDoctorQuota, useMySubscriptions, useStartCheckout, useOpenBillingPortal,
   useLaunchSettings, useMyIntendedPlan, useSetMyIntendedPlan,
 } from '@/hooks/useData'
 import { launchLabel, INTENDED_PLAN_LABEL, type IntendedPlan } from '@/lib/prelaunch'
@@ -76,7 +76,10 @@ export default function SubscriptionPage() {
   // confirmation de Stripe.
   const deadline = useRef(Date.now() + ACTIVATION_WAIT_MS)
   const [waiting, setWaiting] = useState(returned === 'success')
-  const { data: hasPro } = useDoctorHasPro(doctor?.id, waiting ? 3000 : false)
+  // « Abonné » = a payé (ou membre d'un cabinet abonné), pas simplement dans ses rendez-vous offerts :
+  // sinon l'attente de l'activation s'arrêterait avant même la confirmation de Stripe.
+  const { data: quota } = useDoctorQuota(doctor?.id, waiting ? 3000 : false)
+  const hasPro = quota ? quota.paid : undefined
   useEffect(() => {
     if (!waiting) return
     if (hasPro === true) { setWaiting(false); qc.invalidateQueries({ queryKey: ['my-subscriptions'] }); return }

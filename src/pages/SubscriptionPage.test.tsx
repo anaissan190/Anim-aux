@@ -19,7 +19,7 @@ const mutatePortal = vi.fn()
 vi.mock('@/hooks/useData', () => ({
   useCurrentDoctor: () => ({ data: state.doctor }),
   useMyClinic: () => ({ data: state.clinic }),
-  useDoctorHasPro: () => ({ data: state.hasPro }),
+  useDoctorQuota: () => ({ data: state.hasPro === undefined ? undefined : { paid: state.hasPro, used: 0, quota: 10 } }),
   useMySubscriptions: () => ({ data: state.subscriptions }),
   useStartCheckout: () => ({ mutate: mutateCheckout, isPending: false, error: null }),
   useOpenBillingPortal: () => ({ mutate: mutatePortal, isPending: false, error: null }),

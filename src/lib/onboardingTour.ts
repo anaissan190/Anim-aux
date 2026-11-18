@@ -65,9 +65,9 @@ interface ShouldShowInput {
   // (constaté le 06/10/2026).
   doctorVerified?: boolean
   // Praticien : `true` seulement s'il a toutes les fonctionnalités (abonnement actif,
-  // ou cabinet payé). En offre gratuite, la plupart des onglets sont verrouillés : la
-  // visite n'aurait rien à montrer. Elle se lance donc à l'activation de l'abonnement
-  // (décision d'Anaïs, 14/10/2026), à la première arrivée sur le tableau de bord.
+  // ou cabinet payé) OU s'il est encore dans ses rendez-vous offerts (migration 139). Une fois le
+  // quota atteint sans abonnement, la visite ne se lance pas : elle montre des réservations
+  // qui ne sont plus possibles.
   doctorHasPro?: boolean
 }
 

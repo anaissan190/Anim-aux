@@ -35,10 +35,12 @@ export default function PrelaunchPanel({ onBack }: { onBack: () => void }) {
 
   const [dateInput, setDateInput] = useState('')
   const [thresholdInput, setThresholdInput] = useState('')
+  const [quotaInput, setQuotaInput] = useState('')
   const [notice, setNotice] = useState('')
   const [exporting, setExporting] = useState(false)
 
   useEffect(() => { setDateInput(settings?.publicLaunchDate ?? '') }, [settings?.publicLaunchDate])
+  useEffect(() => { if (adminSettings) setQuotaInput(String(adminSettings.bookingQuota)) }, [adminSettings?.bookingQuota])
   useEffect(() => { setThresholdInput(adminSettings?.threshold ? String(adminSettings.threshold) : '') }, [adminSettings?.threshold])
 
   const isOpen = settings?.phase !== 'prelaunch'
@@ -46,7 +48,7 @@ export default function PrelaunchPanel({ onBack }: { onBack: () => void }) {
   const progress = stats ? thresholdProgress(stats.total, threshold) : null
   const remaining = daysUntil(settings?.publicLaunchDate ?? null)
 
-  async function save(key: 'launch_phase' | 'public_launch_date' | 'prelaunch_threshold', value: string, ok: string) {
+  async function save(key: 'launch_phase' | 'public_launch_date' | 'prelaunch_threshold' | 'free_appointment_quota', value: string, ok: string) {
     setNotice('')
     try {
       await setSetting.mutateAsync({ key, value })
@@ -147,6 +149,24 @@ export default function PrelaunchPanel({ onBack }: { onBack: () => void }) {
                 Enregistrer
               </button>
             </div>
+          </div>
+        </div>
+
+        <div className="card p-5 mb-4">
+          <label htmlFor="booking-quota" className="block text-sm font-semibold text-gray-900 mb-1">Rendez-vous offerts par praticien</label>
+          <p className="text-xs text-gray-500 mb-3">
+            Tant qu'un praticien non abonné a moins de rendez-vous que ce nombre (pris via l'application, annulés exclus, séjours inclus),
+            il a toutes les fonctionnalités. Au-delà, les nouvelles réservations sont suspendues jusqu'à son abonnement.
+            Le changement s'applique à tous, tout de suite.
+          </p>
+          <div className="flex gap-2 max-w-xs">
+            <input id="booking-quota" type="number" min={1} max={9999} className="input"
+              value={quotaInput} onChange={e => setQuotaInput(e.target.value)} />
+            <button className="btn-secondary"
+              disabled={setSetting.isPending || !/^\d{1,4}$/.test(quotaInput) || Number(quotaInput) < 1 || quotaInput === String(adminSettings?.bookingQuota ?? '')}
+              onClick={() => save('free_appointment_quota', quotaInput, 'Quota enregistré.')}>
+              Enregistrer
+            </button>
           </div>
         </div>
 

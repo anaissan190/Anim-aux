@@ -8,11 +8,12 @@ import { parisDateKey, parisDayOfWeek, parisTimeToUtc, parisStartOfWeekKey, addD
 import Navbar from '@/components/ui/Navbar'
 import PushNotificationBanner from '@/components/ui/PushNotificationBanner'
 import PrelaunchPlanBanner from '@/components/doctor/PrelaunchPlanBanner'
+import BookingQuotaBanner from '@/components/doctor/BookingQuotaBanner'
 import DoctorMobileTabBar from '@/components/mobile/DoctorMobileTabBar'
 import RichTextEditor from '@/components/ui/RichTextEditor'
 import { supabase } from '@/lib/supabase'
 import AppointmentCard from '@/components/appointment/AppointmentCard'
-import { useCurrentDoctor, useDoctorAppointments, useAvailabilities, useDoctorReviews, useReplyToReview, useMyClinic, useClinicMembers, useClinicAppointments, useCreateClinic, useJoinClinic, useClinicServices, useAddClinicService, useDeleteClinicService, useDoctorServices, useAddDoctorService, useDeleteDoctorService, useUpdateClinic, useConversation, useSendMessage, useConversationPartners, useMarkConversationRead, useDoctorPatientAnimals, useCreateAvailability, useDeleteAvailability, useBlockedSlots, useCreateBlockedSlot, useDeleteBlockedSlot, useUpdateProfile, useUpdateDoctor, useDeleteAccount, useRemoveClinicMember, useClinicAvailabilities, useClinicBlockedSlotsAll, useAppointmentDocuments, useInviteClinicSecretary, useClinicStaffList, useExportMyData, useMyWaitlistCount, useDeleteClinic, useRemoveClinicSecretary, useSignedDocumentUrls, useDoctorHasPro, useMySubscriptions, useClinicReviews,
+import { useCurrentDoctor, useDoctorAppointments, useAvailabilities, useDoctorReviews, useReplyToReview, useMyClinic, useClinicMembers, useClinicAppointments, useCreateClinic, useJoinClinic, useClinicServices, useAddClinicService, useDeleteClinicService, useDoctorServices, useAddDoctorService, useDeleteDoctorService, useUpdateClinic, useConversation, useSendMessage, useConversationPartners, useMarkConversationRead, useDoctorPatientAnimals, useCreateAvailability, useDeleteAvailability, useBlockedSlots, useCreateBlockedSlot, useDeleteBlockedSlot, useUpdateProfile, useUpdateDoctor, useDeleteAccount, useRemoveClinicMember, useClinicAvailabilities, useClinicBlockedSlotsAll, useAppointmentDocuments, useInviteClinicSecretary, useClinicStaffList, useExportMyData, useMyWaitlistCount, useDeleteClinic, useRemoveClinicSecretary, useSignedDocumentUrls, useDoctorHasPro, useDoctorQuota, useMySubscriptions, useClinicReviews,
   useDoctorVerificationDocuments, useUploadVerificationDocument, useDeleteVerificationDocument, useMyVerificationRejectedReason, useAcceptEthicsCharter,
   usePushSubscriptionStatus, useEnablePushNotifications, useDisablePushNotifications, useMessagingRealtime,
   useCalendarFeedToken, useRegenerateCalendarFeedToken, useReceivedReferrals } from '@/hooks/useData'
@@ -67,6 +68,7 @@ export default function DoctorDashboard() {
   const { data: doctor, isLoading: doctorLoading } = useCurrentDoctor()
   // Offre : `false` = offre gratuite (fiche seulement) ; `undefined` tant que la base n'a pas répondu.
   const { data: hasPro } = useDoctorHasPro(doctor?.id)
+  const { data: quota } = useDoctorQuota(doctor?.id)
   const { data: mySubscriptions = [] } = useMySubscriptions()
   // Exemple de placeholder pour "Nom de prestation" adapté au métier réel
   // plutôt que systématiquement "Vaccination" — sans rapport pour un
@@ -239,7 +241,7 @@ export default function DoctorDashboard() {
 
   const { data: verificationDocuments = [] } = useDoctorVerificationDocuments(doctor?.id)
   // En-tête de l'onglet Profil : offre en cours et jauge « Profil complété ».
-  const profilePlanLabel = hasPro === undefined ? '' : hasPro === false ? PLAN_LABEL.free : clinic?.plan === 'cabinet' ? CLINIC_PLAN_LABEL.cabinet : PLAN_LABEL.pro
+  const profilePlanLabel = !quota ? '' : !quota.paid ? PLAN_LABEL.free : clinic?.plan === 'cabinet' ? CLINIC_PLAN_LABEL.cabinet : PLAN_LABEL.pro
   const completeness = profileCompleteness({
     avatarUrl: profile?.avatar_url,
     specialties: doctor?.specialties,
@@ -827,10 +829,7 @@ export default function DoctorDashboard() {
         {/* ── ACCUEIL ── */}
         {tab === 'home' && (
           <>
-            {hasPro === false && (
-              <UpgradePanel title="Ouvrez votre agenda aux réservations"
-                body="Vos patients voient déjà votre fiche. Avec l'abonnement, ils réservent en ligne, vous écrivent, et vous suivez votre activité." />
-            )}
+            <BookingQuotaBanner doctorId={doctor?.id} />
             <div className="flex items-start justify-between mb-8">
               <div>
                 <h1 className="text-2xl font-bold text-gray-900">
@@ -842,11 +841,8 @@ export default function DoctorDashboard() {
               </div>
             </div>
 
-            {/* Les alertes promises (rendez-vous, messages) n'existent pas en offre
-                gratuite : la bannière ne lui est pas proposée. La cloche reste, elle
-                porte le résultat de la vérification du dossier et les nouveaux avis. */}
             <PrelaunchPlanBanner />
-            {hasPro !== false && <PushNotificationBanner />}
+            <PushNotificationBanner />
 
             {nextAppt && (
               <div className="bg-sage-500 text-white rounded-2xl p-5 mb-6 flex items-center justify-between">
@@ -2379,13 +2375,6 @@ export default function DoctorDashboard() {
                 description={
                   <>
                     <span className="block">Facultatif : désactivez-la si vous préférez le téléphone.</span>
-                    {hasPro === false && (
-                      <span className="block mt-1">
-                        {canSellSubscriptions()
-                          ? 'La messagerie est réservée à l’abonnement : ce réglage s’appliquera dès que vous y passerez.'
-                          : 'La messagerie n’est pas disponible avec votre offre actuelle.'}
-                      </span>
-                    )}
                     {!profileForm.messaging_enabled && (
                       <span className="block mt-1">
                         Les patients ne pourront plus vous envoyer de nouveaux messages. Vos conversations déjà en cours restent visibles.
@@ -2435,8 +2424,10 @@ export default function DoctorDashboard() {
                 <div>
                   <h2 className="font-semibold text-gray-900">Mon abonnement</h2>
                   <p className="text-xs text-gray-500 mt-0.5">
-                    {hasPro === false
-                      ? "Vous êtes en offre gratuite : votre fiche est visible, sans réservation en ligne."
+                    {quota && !quota.paid
+                      ? (quota.used >= quota.quota
+                        ? `Vos ${quota.quota} rendez-vous offerts sont utilisés : les nouvelles réservations sont suspendues.`
+                        : `Offre gratuite : ${quota.used} rendez-vous sur ${quota.quota} offerts utilisés.`)
                       : canSellSubscriptions()
                         ? "Consultez votre offre, vos factures et gérez votre abonnement."
                         : "Votre abonnement est actif."}

@@ -11,9 +11,11 @@ describe('PLAN_OFFERS', () => {
     expect(PLAN_OFFERS.cabinet.priceHt).toBe('95,90')
   })
 
-  it("l'offre gratuite n'inclut ni réservation, ni agenda, ni messagerie, ni statistiques", () => {
+  it("l'offre gratuite offre les premiers rendez-vous et exclut seulement les nouvelles réservations ensuite", () => {
+    const included = PLAN_OFFERS.free.features.filter(f => f.included).map(f => f.label)
     const excluded = PLAN_OFFERS.free.features.filter(f => !f.included).map(f => f.label)
-    expect(excluded).toEqual(expect.arrayContaining(['Réservation en ligne', 'Agenda et rappels', 'Messagerie patients', 'Dossiers et statistiques']))
+    expect(included).toContain('Vos premiers rendez-vous offerts, avec toutes les fonctions')
+    expect(excluded).toEqual(['Nouvelles réservations une fois les rendez-vous offerts utilisés'])
   })
 
   it("les offres payantes n'excluent rien et le cabinet annonce ses 5 praticiens", () => {

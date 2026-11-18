@@ -55,6 +55,7 @@ function setup(over: { owner?: boolean; hasPro?: boolean } = {}) {
   h.overrides = {
     useCurrentDoctor: () => ({ data: doctor, isLoading: false }),
     useDoctorHasPro: () => ({ data: over.hasPro ?? true }),
+    useDoctorQuota: () => ({ data: { paid: over.hasPro ?? true, used: 0, quota: 10 } }),
     useMyClinic: () => ({ data: { ...clinic, owner_id: owner ? 'u1' : 'u9' }, isLoading: false }),
     useClinicMembers: () => ({ data: members }),
     useClinicAppointments: () => ({ data: [appt('d1', 'completed'), appt('d2', 'completed'), appt('d2', 'confirmed')] }),
