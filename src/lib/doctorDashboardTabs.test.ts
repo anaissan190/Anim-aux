@@ -26,10 +26,21 @@ describe('doctorDashboardTabs — intégrité des données', () => {
   })
 })
 
-describe('doctorDashboardTabs — rendez-vous offerts', () => {
-  it("ne verrouille aucun onglet : un praticien qui a atteint le quota garde son espace", () => {
-    for (const tab of ALL_DOCTOR_TAB_IDS) {
+describe('doctorDashboardTabs — offre gratuite après les rendez-vous offerts', () => {
+  it('verrouille agenda, patients, tarifs et statistiques', () => {
+    for (const tab of ['patients', 'tarifs', 'disponibilites', 'stats']) {
+      expect(isTabLocked(tab, false)).toBe(true)
+    }
+  })
+
+  it('laisse ouverts Mon espace, Avis, Profil, Cabinet et la messagerie (pour répondre)', () => {
+    for (const tab of ['home', 'avis', 'profil', 'cabinet', 'messages']) {
       expect(isTabLocked(tab, false)).toBe(false)
+    }
+  })
+
+  it("ne verrouille rien pour un praticien qui a l'accès, ni tant que l'état n'est pas connu", () => {
+    for (const tab of ALL_DOCTOR_TAB_IDS) {
       expect(isTabLocked(tab, true)).toBe(false)
       expect(isTabLocked(tab, undefined)).toBe(false)
     }

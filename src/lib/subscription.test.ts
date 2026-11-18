@@ -11,11 +11,13 @@ describe('PLAN_OFFERS', () => {
     expect(PLAN_OFFERS.cabinet.priceHt).toBe('95,90')
   })
 
-  it("l'offre gratuite offre les premiers rendez-vous et exclut seulement les nouvelles réservations ensuite", () => {
+  it("l'offre gratuite offre les premiers rendez-vous, puis exclut les nouvelles réservations, l'agenda, les dossiers et les statistiques", () => {
     const included = PLAN_OFFERS.free.features.filter(f => f.included).map(f => f.label)
     const excluded = PLAN_OFFERS.free.features.filter(f => !f.included).map(f => f.label)
     expect(included).toContain('Vos premiers rendez-vous offerts, avec toutes les fonctions')
-    expect(excluded).toEqual(['Nouvelles réservations une fois les rendez-vous offerts utilisés'])
+    expect(excluded).toHaveLength(2)
+    expect(excluded.join(' ')).toMatch(/Nouvelles réservations/)
+    expect(excluded.join(' ')).toMatch(/Agenda, dossiers des animaux et statistiques/)
   })
 
   it("les offres payantes n'excluent rien et le cabinet annonce ses 5 praticiens", () => {

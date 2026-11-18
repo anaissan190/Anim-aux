@@ -22,8 +22,9 @@ export const PLAN_OFFERS: Record<PlanOffer['id'], PlanOffer> = {
     features: [
       { label: 'Fiche dans la recherche, avis et coordonnées', included: true },
       { label: 'Vos premiers rendez-vous offerts, avec toutes les fonctions', included: true },
-      { label: 'Accès à vos rendez-vous, patients et messages déjà reçus', included: true },
-      { label: 'Nouvelles réservations une fois les rendez-vous offerts utilisés', included: false },
+      { label: 'Réponse aux messages déjà reçus', included: true },
+      { label: 'Nouvelles réservations et liste d\'attente, une fois les rendez-vous offerts utilisés', included: false },
+      { label: 'Agenda, dossiers des animaux et statistiques, une fois les rendez-vous offerts utilisés', included: false },
     ],
   },
   pro: {

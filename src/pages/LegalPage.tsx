@@ -166,7 +166,7 @@ export default function LegalPage() {
               <strong>Professionnels.</strong> L'abonnement est destiné à un usage strictement professionnel : le droit de rétractation prévu pour les consommateurs ne s'applique pas.
             </p>
             <p className="text-sm text-gray-600 leading-relaxed mt-2">
-              <strong>Offre gratuite.</strong> Chaque praticien bénéficie gratuitement de toutes les fonctionnalités pour ses premiers rendez-vous pris via l'application (les rendez-vous annulés ne sont pas comptés). Une fois ce nombre atteint, et tant qu'il n'est pas abonné, sa fiche reste visible avec ses avis et ses coordonnées et il conserve l'accès à ses rendez-vous, patients et messages, mais les nouvelles réservations en ligne, la liste d'attente et les nouveaux messages de patients ne sont plus possibles.
+              <strong>Offre gratuite.</strong> Chaque praticien bénéficie gratuitement de toutes les fonctionnalités pour ses premiers rendez-vous pris via l'application (les rendez-vous annulés ne sont pas comptés). Une fois ce nombre atteint, et tant qu'il n'est pas abonné, sa fiche reste visible avec ses avis et ses coordonnées et il peut répondre aux messages déjà reçus, mais la réservation en ligne, la liste d'attente, l'agenda, les dossiers des animaux et les statistiques ne sont plus disponibles, et les patients ne peuvent plus lui écrire. Les rendez-vous déjà pris restent valides.
             </p>
           </section>
 

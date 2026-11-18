@@ -65,15 +65,15 @@ export function quotaMessage(state: QuotaState, canSell: boolean): QuotaMessage 
       return {
         title: `Plus que ${remaining} rendez-vous offert${plural(remaining)}`,
         body: canSell
-          ? "Ensuite, l'abonnement est nécessaire pour recevoir de nouvelles réservations. Vos rendez-vous déjà pris ne changent pas."
+          ? "Ensuite, l'abonnement sera nécessaire pour recevoir de nouvelles réservations et garder l'agenda, les dossiers patients et les statistiques. Vos rendez-vous déjà pris ne changent pas."
           : 'Ensuite, les nouvelles réservations seront suspendues. Vos rendez-vous déjà pris ne changent pas.',
       }
     case 'exhausted':
       return {
         title: `Vous avez utilisé vos ${state.quota} rendez-vous offerts`,
         body: canSell
-          ? "Les nouvelles réservations sont suspendues jusqu'à votre abonnement. Vos rendez-vous déjà pris, vos patients et vos messages restent accessibles."
-          : 'Les nouvelles réservations sont suspendues. Vos rendez-vous déjà pris, vos patients et vos messages restent accessibles.',
+          ? "Les nouvelles réservations sont suspendues jusqu'à votre abonnement, et l'agenda, les dossiers patients, les tarifs et les statistiques sont fermés. Vos rendez-vous déjà pris restent valides et vous pouvez répondre à vos messages."
+          : "Les nouvelles réservations sont suspendues, et l'agenda, les dossiers patients, les tarifs et les statistiques ne sont plus disponibles avec votre offre actuelle. Vos rendez-vous déjà pris restent valides et vous pouvez répondre à vos messages.",
       }
   }
 }

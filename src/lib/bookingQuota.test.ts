@@ -63,7 +63,8 @@ describe('quotaMessage', () => {
     const m = quotaMessage(state(10), true)!
     expect(m.title).toBe('Vous avez utilisé vos 10 rendez-vous offerts')
     expect(m.body).toMatch(/suspendues jusqu'à votre abonnement/)
-    expect(m.body).toMatch(/messages restent accessibles/)
+    expect(m.body).toMatch(/agenda, les dossiers patients, les tarifs et les statistiques sont fermés/)
+    expect(m.body).toMatch(/répondre à vos messages/)
   })
   it("n'invite pas à s'abonner dans l'application native", () => {
     expect(quotaMessage(state(10), false)!.body).not.toMatch(/abonnement/)

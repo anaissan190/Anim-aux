@@ -99,7 +99,7 @@ describe('Navbar — praticien', () => {
   })
 })
 
-describe('Navbar — praticien sans accès aux nouvelles réservations', () => {
+describe('Navbar — praticien et offre gratuite', () => {
   // Le praticien est lu dans `doctors`, son offre via la RPC doctor_has_pro.
   function renderDoctorNavbar(hasPro: boolean) {
     useAuthStore.setState({ user: fakeUser({ role: 'doctor' }) })
@@ -119,12 +119,15 @@ describe('Navbar — praticien sans accès aux nouvelles réservations', () => {
 
   const lockOf = (label: string) => screen.getByText(label).closest('a')!.querySelector('[title="Réservé à l\'abonnement"]')
 
-  it("ne met aucun cadenas, même sans accès : un praticien qui a atteint son quota garde son espace", async () => {
+  it('met un cadenas sur Mes patients, Tarifs, RDV et Statistiques, pas sur Mon espace ni Avis', async () => {
     renderDoctorNavbar(false)
-    await waitFor(() => expect(vi.mocked(supabase.rpc).mock.calls.some(c => c[0] === 'doctor_has_pro')).toBe(true))
-    for (const label of ['Mon espace', 'Mes patients', 'Tarifs', 'RDV', 'Statistiques', 'Avis']) {
-      expect(lockOf(label)).toBeNull()
-    }
+    await waitFor(() => expect(lockOf('Mes patients')).not.toBeNull())
+    expect(lockOf('Tarifs')).not.toBeNull()
+    expect(lockOf('RDV')).not.toBeNull()
+    expect(lockOf('Statistiques')).not.toBeNull()
+    expect(lockOf('Mon espace')).toBeNull()
+    expect(lockOf('Avis')).toBeNull()
+    // Les onglets restent cliquables : la page explique l'abonnement.
     expect(screen.getByText('Mes patients').closest('a')).toHaveAttribute('href', '/dashboard/doctor?tab=patients')
   })
 

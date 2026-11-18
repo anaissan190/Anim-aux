@@ -88,11 +88,11 @@ Remplace « abonnement dès l'inscription » : un praticien a **toutes les fonct
 
 - Décidé avec la community manager : une commission sur les prestations a été écartée (le paiement se fait sur place, l'application ne voit pas l'argent) ; l'abonnement reste le modèle, après un essai mesuré en rendez-vous.
 - Comptent : rendez-vous pris par des clients (en attente, confirmés, tenus) et séjours (demandés ou confirmés). Ne comptent pas : annulés, absences, ce qu'un praticien se réserve à lui-même.
-- Après le quota (sans abonnement) : nouvelles réservations, liste d'attente, séjours et nouveaux messages de patients refusés côté base ; le praticien garde agenda, patients, statistiques et peut répondre à ses messages. Rendez-vous déjà pris inchangés.
+- Après le quota (sans abonnement), décidé le 18/11 : retour à l'offre gratuite — nouvelles réservations, liste d'attente, séjours refusés côté base ; agenda, patients, tarifs et statistiques fermés (cadenas) ; les patients ne peuvent plus écrire au praticien, qui peut encore répondre à ses messages. Rendez-vous déjà pris inchangés.
 - Écrans : bandeau sur Mon espace (essai, « plus que 2 », quota atteint), pastille « 7 / 10 RDV » dans l'admin pour les praticiens non abonnés, textes de l'offre gratuite et des CGU mis à jour (**CGU à faire relire**).
-- [ ] Appliquer `supabase/migrations/139_free_booking_quota.sql` (copier avec `LC_ALL=en_US.UTF-8 pbcopy`) puis vérifier via REST.
-- [ ] À venir : email d'avertissement au 8ᵉ rendez-vous.
-- Attention : les comptes de démonstration (Gary) deviennent « essai » comme les autres ; ils n'ont plus de statut fondateur spécial une fois repassés en offre gratuite.
+- [ ] Appliquer `139_free_booking_quota.sql` PUIS `140_quota_warning.sql` (copier avec `LC_ALL=en_US.UTF-8 pbcopy`), puis vérifier via REST.
+- Avertissement (140 + fonction `send-quota-warning`, déployée par GitHub Actions) : email + SMS au praticien quand il ne lui reste que 2 rendez-vous offerts, une seule fois par valeur de quota. Test réel à faire avec un compte jetable à 8 rendez-vous (secret Vault `push_trigger_secret` requis, sinon rien n'est envoyé).
+- Attention : les comptes de démonstration (Gary) deviennent « essai » comme les autres une fois repassés en offre gratuite.
 
 ## 4. Juridique
 - [ ] Faire relire **CGU, politique de confidentialité et mentions légales** par un professionnel du droit (ou un service juridique en ligne).

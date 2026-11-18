@@ -50,6 +50,6 @@ describe('BookingQuotaBanner', () => {
     state.quota = { paid: false, used: 10, quota: 10 }
     renderBanner()
     expect(screen.queryByText(/Voir l.abonnement/)).toBeNull()
-    expect(screen.getByText(/Les nouvelles réservations sont suspendues/)).toBeTruthy()
+    expect(screen.getByText(/ne sont plus disponibles avec votre offre actuelle/)).toBeTruthy()
   })
 })
