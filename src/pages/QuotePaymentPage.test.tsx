@@ -70,7 +70,7 @@ describe('QuotePaymentPage', () => {
     state.offer = null
     renderPage()
     expect(screen.getByText(/associé à un autre compte/)).toBeInTheDocument()
-    expect(screen.getByText(/contact\.animeaux@gmail\.com/)).toBeInTheDocument()
+    expect(screen.getByText(/contact@banimak\.fr/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Payer par carte' })).not.toBeInTheDocument()
   })
 

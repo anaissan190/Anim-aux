@@ -127,6 +127,6 @@ describe('emails', () => {
 
 describe('adresse de réception', () => {
   it("les demandes arrivent dans la boîte de Banimak indiquée par Anaïs", () => {
-    expect(NOTIFY_EMAIL_DEFAULT).toBe('contact.animeaux@gmail.com')
+    expect(NOTIFY_EMAIL_DEFAULT).toBe('contact@banimak.fr')
   })
 })

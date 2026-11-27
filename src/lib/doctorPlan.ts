@@ -19,7 +19,7 @@ export const MAX_CLINIC_PRACTITIONERS = 5
 // par praticien viendra si la demande se confirme.
 // Boîte professionnelle créée pour l'application (Anaïs, 15/10/2026) : mentions légales,
 // droits RGPD, offre sur mesure et réception des demandes de devis.
-export const CONTACT_EMAIL = 'contact.animeaux@gmail.com'
+export const CONTACT_EMAIL = 'contact@banimak.fr'
 
 export const PLAN_LABEL: Record<DoctorPlan, string> = {
   free: 'Offre gratuite',

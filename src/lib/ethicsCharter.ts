@@ -16,4 +16,4 @@ export const ETHICS_CHARTER_CLAUSES: string[] = [
 ]
 
 export const ETHICS_CHARTER_DISCLAIMER =
-  "Cet engagement est une déclaration sur l'honneur du praticien. Banimak vérifie l'identité et, selon les métiers, les diplômes déclarés, mais ne contrôle pas les méthodes de travail employées au quotidien. Tout signalement d'un manquement à cet engagement peut être adressé à contact.animeaux@gmail.com et fera l'objet d'une vérification."
+  "Cet engagement est une déclaration sur l'honneur du praticien. Banimak vérifie l'identité et, selon les métiers, les diplômes déclarés, mais ne contrôle pas les méthodes de travail employées au quotidien. Tout signalement d'un manquement à cet engagement peut être adressé à contact@banimak.fr et fera l'objet d'une vérification."

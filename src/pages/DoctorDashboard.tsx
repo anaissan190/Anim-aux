@@ -712,7 +712,7 @@ export default function DoctorDashboard() {
               <h1 className="text-xl font-bold text-gray-900 mb-2">Profil praticien introuvable</h1>
               <p className="text-sm text-gray-500">
                 Un problème empêche de charger votre profil praticien. Contactez-nous à{' '}
-                <a href="mailto:contact.animeaux@gmail.com" className="text-sage-600 underline">contact.animeaux@gmail.com</a>{' '}
+                <a href="mailto:contact@banimak.fr" className="text-sage-600 underline">contact@banimak.fr</a>{' '}
                 pour qu'on puisse le résoudre.
               </p>
             </div>
