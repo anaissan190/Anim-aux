@@ -231,9 +231,9 @@ Deno.serve(async (req) => {
 
     if (resendKey && patientEmail) {
       const html = `
-        <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
+        <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f1f17;">
           <div style="text-align: center; margin-bottom: 16px;">
-            <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
+            <img src="https://agjuakrtqfddkfoocbof.supabase.co/storage/v1/object/public/email-assets/banimak_logo_fond_clair.png" width="160" alt="Banimak" style="display: inline-block; height: auto;" />
           </div>
           <h2 style="color: #14281f;">À demain ! 🐾</h2>
           <p>Bonjour ${escapeHtml(patientProfile?.first_name ?? '')},</p>
@@ -244,11 +244,11 @@ Deno.serve(async (req) => {
             ${appt.reason ? `<li><strong>Motif :</strong> ${escapeHtml(appt.reason)}</li>` : ''}
           </ul>
           <p style="margin-top: 20px;">
-            <a href="https://banimak.fr/confirmer-presence/${appt.id}" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+            <a href="https://banimak.fr/confirmer-presence/${appt.id}" style="background: #14281f; color: #fff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 500;">
               ✓ Je confirme ma présence
             </a>
           </p>
-          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
+          <p style="color: #566a5c; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
         </div>
       `
       await sendReminderEmail(resendKey, patientEmail, 'À demain ! Rappel de votre RDV', html)
@@ -330,9 +330,9 @@ Deno.serve(async (req) => {
       // balises — échappés avant interpolation dans l'email HTML, même
       // raison que pour `reason` en haut de fichier.
       const html = `
-        <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
+        <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f1f17;">
           <div style="text-align: center; margin-bottom: 16px;">
-            <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
+            <img src="https://agjuakrtqfddkfoocbof.supabase.co/storage/v1/object/public/email-assets/banimak_logo_fond_clair.png" width="160" alt="Banimak" style="display: inline-block; height: auto;" />
           </div>
           <h2 style="color: #14281f;">Rappel de ${escapeHtml(label)} 🐾</h2>
           <p>Bonjour ${escapeHtml(ownerProfile?.first_name ?? '')},</p>
@@ -342,11 +342,11 @@ Deno.serve(async (req) => {
             <li><strong>À faire avant le :</strong> ${dueDateStr}</li>
           </ul>
           <p style="margin-top: 20px;">
-            <a href="https://banimak.fr/search" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+            <a href="https://banimak.fr/search" style="background: #14281f; color: #fff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 500;">
               Prendre RDV
             </a>
           </p>
-          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
+          <p style="color: #566a5c; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
         </div>
       `
       await sendReminderEmail(resendKey, ownerEmail, `${animal?.name ?? 'Votre animal'} a un rappel de ${label} à prévoir`, html)
@@ -412,19 +412,19 @@ Deno.serve(async (req) => {
 
     if (resendKey && patientEmail) {
       const html = `
-        <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
+        <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f1f17;">
           <div style="text-align: center; margin-bottom: 16px;">
-            <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
+            <img src="https://agjuakrtqfddkfoocbof.supabase.co/storage/v1/object/public/email-assets/banimak_logo_fond_clair.png" width="160" alt="Banimak" style="display: inline-block; height: auto;" />
           </div>
           <h2 style="color: #14281f;">Un avis sur votre RDV ? 🐾</h2>
           <p>Bonjour ${escapeHtml(patientProfile?.first_name ?? '')},</p>
           <p>Votre rendez-vous avec <strong>${doctorNameHtml}</strong> est terminé. Deux minutes pour partager votre avis ? Ça aide les autres propriétaires d'animaux à choisir un praticien.</p>
           <p style="margin-top: 20px;">
-            <a href="https://banimak.fr/doctor/${appt.doctor_id}" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+            <a href="https://banimak.fr/doctor/${appt.doctor_id}" style="background: #14281f; color: #fff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 500;">
               Laisser un avis
             </a>
           </p>
-          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
+          <p style="color: #566a5c; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
         </div>
       `
       await sendReminderEmail(resendKey, patientEmail, `Comment s'est passé votre RDV avec ${doctorName} ?`, html)
@@ -487,19 +487,19 @@ Deno.serve(async (req) => {
 
     if (resendKey && patientEmail) {
       const html = `
-        <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
+        <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f1f17;">
           <div style="text-align: center; margin-bottom: 16px;">
-            <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
+            <img src="https://agjuakrtqfddkfoocbof.supabase.co/storage/v1/object/public/email-assets/banimak_logo_fond_clair.png" width="160" alt="Banimak" style="display: inline-block; height: auto;" />
           </div>
           <h2 style="color: #14281f;">Ça fait un moment ! 🐾</h2>
           <p>Bonjour ${escapeHtml(patientProfile?.first_name ?? '')},</p>
           <p>Cela fait quelques mois que vous n'avez pas pris rendez-vous sur Banimak. Un bilan de santé s'impose peut-être pour votre compagnon ?</p>
           <p style="margin-top: 20px;">
-            <a href="https://banimak.fr/search" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+            <a href="https://banimak.fr/search" style="background: #14281f; color: #fff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 500;">
               Prendre rendez-vous
             </a>
           </p>
-          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
+          <p style="color: #566a5c; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
         </div>
       `
       await sendReminderEmail(resendKey, patientEmail, 'Ça fait un moment ! Reprenez rendez-vous quand vous voulez', html)

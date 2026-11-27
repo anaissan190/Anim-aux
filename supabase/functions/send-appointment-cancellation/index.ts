@@ -194,9 +194,9 @@ Deno.serve(async (req) => {
 
   if (resendKey && patientEmail) {
     const html = `
-      <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
+      <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f1f17;">
         <div style="text-align: center; margin-bottom: 16px;">
-          <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
+          <img src="https://agjuakrtqfddkfoocbof.supabase.co/storage/v1/object/public/email-assets/banimak_logo_fond_clair.png" width="160" alt="Banimak" style="display: inline-block; height: auto;" />
         </div>
         <h2 style="color: #14281f;">Rendez-vous annulé</h2>
         <p>Bonjour ${escapeHtml(patientProfile?.first_name ?? '')},</p>
@@ -204,12 +204,12 @@ Deno.serve(async (req) => {
         <p>Toutes nos excuses pour la gêne occasionnée.</p>
         <p>Besoin d'un nouveau créneau ?</p>
         <p style="margin-top: 20px;">
-          <a href="https://banimak.fr/search" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+          <a href="https://banimak.fr/search" style="background: #14281f; color: #fff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 500;">
             Reprendre un RDV
           </a>
         </p>
         <p>Prenez soin de vous et de votre compagnon 🐾</p>
-        <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
+        <p style="color: #566a5c; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
       </div>
     `
     // Même garde-fou timeout + try/catch que sendOvhSms ci-dessus, appliqué

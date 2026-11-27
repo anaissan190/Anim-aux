@@ -31,20 +31,20 @@ export function quotaWarningTexts({ firstName, used, quota }: QuotaWarningInput)
   const greeting = firstName?.trim() ? `Bonjour ${escapeHtml(firstName.trim())},` : 'Bonjour,'
 
   const html = `
-    <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
+    <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f1f17;">
       <div style="text-align: center; margin-bottom: 16px;">
-        <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
+        <img src="https://agjuakrtqfddkfoocbof.supabase.co/storage/v1/object/public/email-assets/banimak_logo_fond_clair.png" width="160" alt="Banimak" style="display: inline-block; height: auto;" />
       </div>
       <h2 style="color: #14281f;">Plus que ${remaining} rendez-vous offert${plural}</h2>
       <p>${greeting}</p>
       <p>Vous avez déjà reçu <strong>${used} rendez-vous sur ${quota}</strong> via Banimak : bravo !</p>
       <p>Il vous reste <strong>${remaining} rendez-vous offert${plural}</strong>. Ensuite, un abonnement sera nécessaire pour continuer à recevoir de nouvelles réservations et garder l'agenda, les dossiers des animaux et les statistiques. Vos rendez-vous déjà pris ne changent pas.</p>
       <p style="margin-top: 20px;">
-        <a href="${SUBSCRIPTION_URL}" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+        <a href="${SUBSCRIPTION_URL}" style="background: #14281f; color: #fff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 500;">
           Voir l'abonnement
         </a>
       </p>
-      <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
+      <p style="color: #566a5c; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
     </div>
   `
 

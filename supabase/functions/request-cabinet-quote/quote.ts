@@ -105,7 +105,7 @@ export function tooManyRequests(countLast24h: number): boolean {
 }
 
 const row = (label: string, value: string) =>
-  `<tr><td style="padding: 4px 12px 4px 0; color: #6b7280; vertical-align: top; white-space: nowrap;">${escapeHtml(label)}</td>`
+  `<tr><td style="padding: 4px 12px 4px 0; color: #566a5c; vertical-align: top; white-space: nowrap;">${escapeHtml(label)}</td>`
   + `<td style="padding: 4px 0;">${value}</td></tr>`
 
 export interface QuoteEmailInput {
@@ -130,20 +130,20 @@ export function buildAdminEmail({ value, requesterName, requesterEmail, adminUrl
     row('Contact', `${escapeHtml(name)}<br />${escapeHtml(requesterEmail)}${v.phone ? `<br />${escapeHtml(v.phone)}` : ''}`),
   ].join('')
   const messageBlock = v.message
-    ? `<p style="margin: 16px 0 4px; color: #6b7280; font-size: 13px;">Message</p>
-       <p style="background: #f9fafb; border-radius: 10px; padding: 12px 16px; margin: 0; white-space: pre-wrap;">${escapeHtml(v.message)}</p>`
+    ? `<p style="margin: 16px 0 4px; color: #566a5c; font-size: 13px;">Message</p>
+       <p style="background: #f4f7ec; border: 1px solid #e6f1bf; border-radius: 10px; padding: 12px 16px; margin: 0; white-space: pre-wrap;">${escapeHtml(v.message)}</p>`
     : ''
   const html = `
-    <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; color: #1f2937;">
+    <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; color: #0f1f17;">
       <h2 style="color: #14281f;">Nouvelle demande de devis — grand cabinet</h2>
       <table style="border-collapse: collapse; font-size: 15px;">${rows}</table>
       ${messageBlock}
       <p style="margin-top: 20px;">
-        <a href="${escapeHtml(url)}" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+        <a href="${escapeHtml(url)}" style="background: #14281f; color: #fff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 500;">
           Ouvrir l'administration
         </a>
       </p>
-      <p style="color: #6b7280; font-size: 13px; margin-top: 20px;">Répondez directement à cet email pour écrire au cabinet.</p>
+      <p style="color: #566a5c; font-size: 13px; margin-top: 20px;">Répondez directement à cet email pour écrire au cabinet.</p>
     </div>
   `
   return { subject: `Demande de devis : ${v.clinicName} (${v.practitionerCount} praticiens)`, html }
@@ -153,15 +153,15 @@ export function buildAdminEmail({ value, requesterName, requesterEmail, adminUrl
 export function buildConfirmationEmail({ value, requesterName }: Pick<QuoteEmailInput, 'value' | 'requesterName'>): { subject: string; html: string } {
   const hello = requesterName?.trim() ? `Bonjour ${escapeHtml(requesterName.trim())},` : 'Bonjour,'
   const html = `
-    <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
+    <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f1f17;">
       <div style="text-align: center; margin-bottom: 16px;">
-        <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
+        <img src="https://agjuakrtqfddkfoocbof.supabase.co/storage/v1/object/public/email-assets/banimak_logo_fond_clair.png" width="160" alt="Banimak" style="display: inline-block; height: auto;" />
       </div>
       <h2 style="color: #14281f;">Nous avons bien reçu votre demande</h2>
       <p>${hello}</p>
       <p>Merci pour votre demande de devis pour <strong>${escapeHtml(value.clinicName)}</strong> (${value.practitionerCount} praticiens).</p>
       <p>Nous étudions votre situation et revenons vers vous par email avec une proposition adaptée à la taille de votre équipe. Aucun paiement n'est demandé d'ici là.</p>
-      <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
+      <p style="color: #566a5c; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
     </div>
   `
   return { subject: 'Votre demande de devis Banimak', html }

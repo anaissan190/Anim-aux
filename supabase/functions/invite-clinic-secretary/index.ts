@@ -161,9 +161,9 @@ Deno.serve(async (req) => {
 
     if (resendKey) {
       const safeClinicName = escapeHtml(clinic.name)
-      const html = '<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">'
+      const html = '<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f1f17;">'
         + '<div style="text-align: center; margin-bottom: 16px;">'
-        + '<img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />'
+        + '<img src="https://agjuakrtqfddkfoocbof.supabase.co/storage/v1/object/public/email-assets/banimak_logo_fond_clair.png" width="160" alt="Banimak" style="display: inline-block; height: auto;" />'
         + '</div>'
         + '<h2 style="color: #14281f;">Acces a l espace cabinet</h2>'
         + '<p>Bonjour,</p>'
@@ -172,9 +172,9 @@ Deno.serve(async (req) => {
         + '<li><strong>Identifiant de connexion :</strong> ' + loginIdentifier + '</li>'
         + '<li><strong>Mot de passe :</strong> ' + password + '</li>'
         + '</ul>'
-        + '<p style="color: #6b7280; font-size: 13px;">A saisir dans le champ "Email" de la page de connexion : ce n est pas une adresse email, c est l identifiant propre a cet acces cabinet.</p>'
+        + '<p style="color: #566a5c; font-size: 13px;">A saisir dans le champ "Email" de la page de connexion : ce n est pas une adresse email, c est l identifiant propre a cet acces cabinet.</p>'
         + '<p><a href="' + loginUrl + '" style="color: #14281f;">Se connecter a Banimak</a></p>'
-        + '<p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Le proprietaire du cabinet est en copie de cet email.</p>'
+        + '<p style="color: #566a5c; font-size: 13px; margin-top: 24px;">Le proprietaire du cabinet est en copie de cet email.</p>'
         + '</div>'
 
       const resendRes = await fetch('https://api.resend.com/emails', {

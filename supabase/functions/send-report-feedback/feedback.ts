@@ -71,27 +71,27 @@ export function buildFeedbackEmail(input: FeedbackInput): { subject: string; htm
   const url = input.reviewsUrl ?? 'https://banimak.fr/dashboard/doctor?tab=avis'
 
   const reviewBlock = input.review
-    ? `<p style="margin: 18px 0 4px; color: #6b7280; font-size: 13px;">Avis concerné</p>
-       <p style="background: #f9fafb; border-radius: 10px; padding: 12px 16px; margin: 0;">
+    ? `<p style="margin: 18px 0 4px; color: #566a5c; font-size: 13px;">Avis concerné</p>
+       <p style="background: #f4f7ec; border: 1px solid #e6f1bf; border-radius: 10px; padding: 12px 16px; margin: 0;">
          <span style="color: #f59e0b;">${stars(input.review.rating)}</span>
          ${input.review.comment ? `<br />« ${escapeHtml(excerpt(input.review.comment))} »` : ''}
        </p>`
     : ''
 
   const reasonBlock = input.reason?.trim()
-    ? `<p style="margin: 14px 0 4px; color: #6b7280; font-size: 13px;">Votre motif</p>
+    ? `<p style="margin: 14px 0 4px; color: #566a5c; font-size: 13px;">Votre motif</p>
        <p style="margin: 0;">${escapeHtml(excerpt(input.reason, 400))}</p>`
     : ''
 
   const commentBlock = comment
-    ? `<p style="margin: 18px 0 4px; color: #6b7280; font-size: 13px;">Le message de l'équipe Banimak</p>
+    ? `<p style="margin: 18px 0 4px; color: #566a5c; font-size: 13px;">Le message de l'équipe Banimak</p>
        <p style="background: #e6f1bf; border-radius: 10px; padding: 12px 16px; margin: 0; white-space: pre-wrap;">${escapeHtml(comment)}</p>`
     : ''
 
   const html = `
-    <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
+    <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f1f17;">
       <div style="text-align: center; margin-bottom: 16px;">
-        <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
+        <img src="https://agjuakrtqfddkfoocbof.supabase.co/storage/v1/object/public/email-assets/banimak_logo_fond_clair.png" width="160" alt="Banimak" style="display: inline-block; height: auto;" />
       </div>
       <h2 style="color: #14281f;">Retour sur votre signalement</h2>
       <p>${hello}</p>
@@ -102,11 +102,11 @@ export function buildFeedbackEmail(input: FeedbackInput): { subject: string; htm
       ${reviewBlock}
       ${reasonBlock}
       <p style="margin-top: 22px;">
-        <a href="${escapeHtml(url)}" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+        <a href="${escapeHtml(url)}" style="background: #14281f; color: #fff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 500;">
           Voir mes avis
         </a>
       </p>
-      <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
+      <p style="color: #566a5c; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
     </div>
   `
   return { subject: "Votre signalement d'avis : retour de Banimak", html }
