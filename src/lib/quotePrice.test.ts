@@ -45,7 +45,7 @@ describe('formatCents / parseEuros', () => {
 
 describe('quotePaymentUrl', () => {
   it("construit le lien envoyé au cabinet", () => {
-    expect(quotePaymentUrl('abc')).toBe('https://monanimeaux.fr/paiement-devis/abc')
+    expect(quotePaymentUrl('abc')).toBe('https://banimak.fr/paiement-devis/abc')
     expect(quotePaymentUrl('abc', 'http://localhost:3000')).toBe('http://localhost:3000/paiement-devis/abc')
   })
 })

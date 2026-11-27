@@ -125,7 +125,7 @@ function AnimalDesktopCard({ animal, colorIndex, careStatus }: { animal: any; co
       )}
 
       <div className="absolute inset-x-0 bottom-0 px-3.5 pt-8 pb-3"
-        style={{ background: 'linear-gradient(transparent, rgba(58,46,34,.6))' }}>
+        style={{ background: 'linear-gradient(transparent, rgba(15,31,23,.6))' }}>
         <p className="font-serif font-semibold text-[15px] text-white truncate">
           {animal.name}{genderSymbol ? ` ${genderSymbol}` : ''}
         </p>
@@ -413,7 +413,7 @@ export default function AnimalsPage() {
 
         {/* Mobile : alignée sur l'identité desktop depuis le 07/09/2026 —
             fond crème (au lieu du pêche de la coquille "Wow / Aurora"). */}
-        <div className="md:hidden pb-28 min-h-screen bg-[#FFFAF0] animate-mobile-slide-in">
+        <div className="md:hidden pb-28 min-h-screen bg-cream animate-mobile-slide-in">
           <MobileHeader className="bg-sage-100/60">
             <h1 className="font-playfair text-2xl font-bold text-gray-900">Mes animaux</h1>
             <p className="text-sm text-gray-500 mt-0.5">Carnet de santé & rappels</p>

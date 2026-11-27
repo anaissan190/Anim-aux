@@ -122,7 +122,7 @@ function frDate(iso: string): string {
 
 // Phrase d'état affichée sur la carte « Votre abonnement ».
 export function describeSubscription(sub: SubscriptionRow | null): { tone: 'ok' | 'warning' | 'neutral'; text: string } {
-  if (!sub) return { tone: 'neutral', text: 'Abonnement offert par Animéaux.' }
+  if (!sub) return { tone: 'neutral', text: 'Abonnement offert par Banimak.' }
   const end = sub.current_period_end ? frDate(sub.current_period_end) : null
   if (sub.status === 'past_due') {
     return { tone: 'warning', text: "Le dernier paiement n'a pas abouti : mettez à jour votre carte depuis « Gérer mon abonnement » pour éviter la coupure." }

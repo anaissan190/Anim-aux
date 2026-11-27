@@ -149,7 +149,7 @@ describe('SubscriptionPage', () => {
     state.hasPro = true
     state.doctor = { id: 'doc-1', verification_status: 'verified', plan: 'pro' }
     renderPage()
-    expect(screen.getByText(/offert par Animéaux/)).toBeInTheDocument()
+    expect(screen.getByText(/offert par Banimak/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Gérer mon abonnement' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: "Revenir à l'offre gratuite" })).not.toBeInTheDocument()
   })

@@ -182,7 +182,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-sage-50 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex"><img src={logoNavbar} alt="Animéaux" className="h-10 w-auto" /></Link>
+          <Link to="/" className="inline-flex"><img src={logoNavbar} alt="Banimak" className="h-8 w-auto" /></Link>
           <h1 className="text-xl font-bold text-gray-900 mt-4">Connexion</h1>
         </div>
         <div className="card p-8">

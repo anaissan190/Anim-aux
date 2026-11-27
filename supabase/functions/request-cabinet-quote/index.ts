@@ -39,7 +39,7 @@ async function sendEmail(to: string, subject: string, html: string, replyTo?: st
       method: 'POST',
       headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: Deno.env.get('EMAIL_FROM') ?? 'Animéaux <onboarding@resend.dev>',
+        from: Deno.env.get('EMAIL_FROM') ?? 'Banimak <onboarding@resend.dev>',
         to: [to],
         subject,
         html,

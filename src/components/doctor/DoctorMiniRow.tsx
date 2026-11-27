@@ -5,7 +5,7 @@
 // dupliquer le rendu entre les deux listes.
 import { Link } from 'react-router-dom'
 
-const AVATAR_COLORS = ['bg-sage-500', 'bg-moss-500', 'bg-[#c96406]']
+const AVATAR_COLORS = ['bg-sage-500', 'bg-moss-500', 'bg-sage-400']
 
 interface Props { doctor: any; colorIndex: number; isLast: boolean; mobile?: boolean }
 

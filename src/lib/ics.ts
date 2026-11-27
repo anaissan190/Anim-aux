@@ -30,13 +30,13 @@ export function generateAppointmentIcs(appt: IcsAppointmentInput): string {
   const location = [appt.address, appt.city].filter(Boolean).join(', ')
   const descriptionParts = [
     appt.reason ? `Motif : ${appt.reason}` : null,
-    'Pris via Animéaux',
+    'Pris via Banimak',
   ].filter(Boolean) as string[]
 
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Animéaux//FR',
+    'PRODID:-//Banimak//FR',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
     `UID:appointment-${appt.id}@monanimeaux.fr`,

@@ -124,7 +124,7 @@ export default function AppointmentCard({ appointment, showPatient }: Props) {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `rdv-animeaux-${appointment.id}.ics`
+    a.download = `rdv-banimak-${appointment.id}.ics`
     a.click()
     URL.revokeObjectURL(url)
   }

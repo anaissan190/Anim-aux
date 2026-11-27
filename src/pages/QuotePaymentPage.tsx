@@ -101,7 +101,7 @@ export default function QuotePaymentPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-md mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-gray-900 text-center mb-1">Votre abonnement Grand cabinet</h1>

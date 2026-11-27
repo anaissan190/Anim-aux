@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="max-w-4xl mx-auto px-4 py-12">
         <div className="grid sm:grid-cols-3 gap-10">
           <div>
-            <img src={logoNavbar} alt="Animéaux" className="h-8 w-auto mb-3" />
+            <img src={logoNavbar} alt="Banimak" className="h-7 w-auto mb-3" />
             <p className="text-sm text-gray-500 leading-relaxed">
               La plateforme qui met en relation propriétaires d'animaux et praticiens du secteur animalier.
             </p>
@@ -33,7 +33,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-gray-100 text-xs text-gray-400">
-          © {new Date().getFullYear()} Animéaux — Tous droits réservés
+          © {new Date().getFullYear()} Banimak — Tous droits réservés
         </div>
       </div>
     </footer>

@@ -1,4 +1,4 @@
-# Mes questions avant de lancer les abonnements d'Animéaux
+# Mes questions avant de lancer les abonnements d'Banimak
 
 Bientôt, les professionnels qui utilisent mon site (vétérinaires, toiletteurs, comportementalistes…) pourront souscrire un abonnement payant. Avant de l'ouvrir, je veux être sûre d'être en règle. Voici mes questions, des plus importantes aux moins urgentes. Les réponses vont me servir à régler les prix, les factures et les textes légaux du site.
 
@@ -30,7 +30,7 @@ Bientôt, les professionnels qui utilisent mon site (vétérinaires, toiletteurs
      b. Si oui, est-ce à faire avant le premier paiement ? Et cette formulation conviendrait-elle : « …, et vente aux praticiens d'abonnements donnant accès à des services de gestion en ligne (agenda, réservation, messagerie, statistiques). » ?
      c. Mon code d'activité 63.12Z est-il toujours le bon, ou en faut-il un autre ?
 4. **Les factures.** Stripe envoie automatiquement une facture à chaque paiement. Est-ce que ça suffit, ou est-ce que je dois faire mes propres factures ? Quelles informations doivent obligatoirement y figurer ?
-   - Sur l'exemple joint (essai du 14/10/2026), on voit : un numéro de facture, la période payée (14 octobre au 14 novembre), la ligne « Abonnement Animéaux », 39,90 € et le nom du client.
+   - Sur l'exemple joint (essai du 14/10/2026), on voit : un numéro de facture, la période payée (14 octobre au 14 novembre), la ligne « Abonnement Banimak », 39,90 € et le nom du client.
    - Ce qui manque pour l'instant : mon numéro SIRET, mon adresse, la mention sur la TVA (soit « TVA non applicable », soit le taux) et mon statut d'entrepreneur individuel. Tout en haut, il est écrit « environnement de test » : c'est normal, c'était un essai.
    - La facture indique « Montant dû » avec un lien « Payer en ligne », alors qu'elle est déjà payée par carte. Est-ce qu'elle doit afficher « payée » ? Est-ce que je dois régler ça dans Stripe avant de commencer pour de vrai ?
 5. **Ma comptabilité.** Comment enregistrer ce que Stripe m'envoie ? Le virement que je reçois est plus petit que ce que les clients ont payé, parce que Stripe garde ses frais. Comment noter le montant total payé par les clients, les frais de Stripe et le virement reçu ? Sur quel compte bancaire professionnel Stripe doit-il virer l'argent ?

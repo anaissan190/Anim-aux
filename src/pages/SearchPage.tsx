@@ -144,7 +144,7 @@ export default function SearchPage() {
     : doctorsWithDistance
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       {isPatient ? <div className="hidden md:block"><Navbar /></div> : <Navbar />}
 
       {isPatient && (
@@ -331,7 +331,7 @@ export default function SearchPage() {
                         </Suspense>
                         <div className="flex items-center gap-4 text-xs text-gray-500 mt-3 flex-wrap">
                           <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-sage-500" />Praticien</span>
-                          <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full" style={{ background: '#4d7c0f' }} />Cabinet</span>
+                          <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full" style={{ background: '#6f9a52' }} />Cabinet</span>
                           {withoutCoordinates > 0 && <span>{withoutCoordinates} résultat{withoutCoordinates > 1 ? 's' : ''} non localisable{withoutCoordinates > 1 ? 's' : ''} — visible{withoutCoordinates > 1 ? 's' : ''} en vue Liste</span>}
                         </div>
                       </>

@@ -45,7 +45,7 @@ export default function Navbar() {
             de praticien, etc.) — même connecté. Pour revenir à son dashboard,
             le praticien a l'onglet "Mon espace" juste à côté. */}
         <Link to="/" className="flex items-center flex-shrink-0">
-          <img src={logoNavbar} alt="Animéaux" className="w-auto h-12" />
+          <img src={logoNavbar} alt="Banimak" className="w-auto h-8 sm:h-10" />
         </Link>
 
         {/* Praticien : les catégories du dashboard (Accueil, Mes patients,

@@ -56,7 +56,7 @@ export default function DoctorPage() {
   }
 
   if (isLoading) return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 py-8 animate-pulse space-y-4">
         <div className="h-48 bg-gray-200 rounded-2xl" />
@@ -66,7 +66,7 @@ export default function DoctorPage() {
   )
 
   if (!doctor) return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 py-16 text-center">
         <p className="text-gray-500">Praticien introuvable.</p>
@@ -80,7 +80,7 @@ export default function DoctorPage() {
   // sauf pour le praticien lui-même, qui doit pouvoir se prévisualiser.
   const isOwnProfile = user?.id === doctor.user_id
   if (!isPubliclyListed(doctor) && !isOwnProfile) return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 py-16 text-center">
         <p className="text-gray-500">Ce profil n&apos;est pas encore disponible.</p>
@@ -95,7 +95,7 @@ export default function DoctorPage() {
     : 'Praticien'
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 py-8">
         <BackButton fallback="/search" />

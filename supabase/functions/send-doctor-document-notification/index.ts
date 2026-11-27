@@ -89,17 +89,17 @@ Deno.serve(async (req) => {
       const html = `
         <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
           <div style="text-align: center; margin-bottom: 16px;">
-            <img src="https://monanimeaux.fr/pwa-192.png" width="56" height="56" alt="Animéaux" style="border-radius: 14px; display: inline-block;" />
+            <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
           </div>
-          <h2 style="color: #d9670b;">Document à vérifier</h2>
+          <h2 style="color: #14281f;">Document à vérifier</h2>
           <p><strong>${doctorNameHtml}</strong> a déposé un document justificatif :</p>
           <p style="background: #f9fafb; border-radius: 10px; padding: 12px 16px;">📄 ${docTypeHtml}${docLabelHtml}</p>
           <p style="margin-top: 20px;">
-            <a href="https://monanimeaux.fr/dashboard/admin" style="background: #d9670b; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+            <a href="https://banimak.fr/dashboard/admin" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
               Examiner le dossier
             </a>
           </p>
-          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Animéaux — Votre animal, notre priorité.</p>
+          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
         </div>
       `
       const resendRes = await fetch('https://api.resend.com/emails', {
@@ -109,7 +109,7 @@ Deno.serve(async (req) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: Deno.env.get('EMAIL_FROM') ?? 'Animéaux <onboarding@resend.dev>',
+          from: Deno.env.get('EMAIL_FROM') ?? 'Banimak <onboarding@resend.dev>',
           to: adminEmails,
           subject: `Document à vérifier — ${doctorName}`,
           html,

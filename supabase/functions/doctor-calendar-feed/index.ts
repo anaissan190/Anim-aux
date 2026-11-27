@@ -111,10 +111,10 @@ Deno.serve(async (req) => {
   const calendar = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Animéaux//FR',
+    'PRODID:-//Banimak//FR',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    `X-WR-CALNAME:${escapeIcsText(`Animéaux — ${doctorName}`)}`,
+    `X-WR-CALNAME:${escapeIcsText(`Banimak — ${doctorName}`)}`,
     // Suggestion de fréquence de rafraîchissement pour les clients qui la
     // respectent (Apple Calendar notamment) ; Google Calendar ignore cet
     // en-tête et applique son propre intervalle, généralement ~24h.

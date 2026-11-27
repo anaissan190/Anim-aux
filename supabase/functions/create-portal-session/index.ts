@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
     }
     if (!customer) return json({ ok: false, error: 'no_customer' }, 404)
 
-    const appUrl = Deno.env.get('APP_URL') || 'https://monanimeaux.fr'
+    const appUrl = Deno.env.get('APP_URL') || 'https://banimak.fr'
     const params = new URLSearchParams({
       customer: customer.stripe_customer_id,
       return_url: `${appUrl}/abonnement`,

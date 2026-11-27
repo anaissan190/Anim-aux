@@ -1,4 +1,4 @@
-# Lancement d'Animéaux — liste à suivre
+# Lancement de Banimak — liste à suivre
 
 Ce qui reste à faire **en dehors du code** pour ouvrir l'application au public, puis un scénario de test complet.
 À cocher au fur et à mesure. Dernière mise à jour : 14/10/2026.
@@ -143,10 +143,29 @@ Une fonction (`purge-orphan-files`) supprime chaque dimanche les fichiers de sto
 
 ## 8. Application native (App Store / Google Play, décidé le 29/10/2026)
 - [x] **Compte Apple Developer payé le 29/10/2026** (99 €/an, type « Individual / Sole Proprietor », identifiant Apple propre à Animéaux, commande W1498536204, e-mail de confirmation reçu). Activation en attente (jusqu'à 48 h). Le nom légal d'Anaïs San Biagio sera le nom du vendeur sur l'App Store. Renouvellement automatique à vérifier dans le compte.
-- [ ] Après activation : vérification d'identité si Apple la demande, puis créer l'identifiant `fr.monanimeaux.app` et la fiche de l'app dans App Store Connect.
+- [ ] Après activation : vérification d'identité si Apple la demande, puis créer l'identifiant `fr.banimak.app` et la fiche de l'app dans App Store Connect.
 - [ ] Déclarer le statut de « professionnel » (adresse, téléphone, e-mail publics sur l'App Store européen) : choisir quelle adresse afficher.
 - [ ] Compte Google Play Console (≈ 25 $, une fois). Compte personnel : test fermé de 12 testeurs (adresse Gmail) pendant 14 jours avant la publication ; l'application Android doit exister avant (Android Studio à installer).
 - [ ] Textes de fiche des deux stores, politique de confidentialité vérifiée, compte de test pour le relecteur Apple, captures d'écran des écrans définitifs.
 - [ ] Notifications push natives (clés Apple APNs / Google Firebase) après ouverture des comptes.
 - [ ] Charte graphique et pack community manager : dossier `Bureau/ANIMÉAUX/Pack community manager` (logo du site et icône en PNG transparent et SVG, charte importable dans Canva).
 
+
+## 9. Passage à Banimak (nom + domaine `banimak.fr`, acheté chez OVH le 25/11/2026)
+
+Le code est prêt sur la branche `rebrand-banimak` (identité visuelle, nom affiché, liens en `banimak.fr`). **Ne fusionner dans `main` qu'une fois les étapes 1 à 5 faites** : sinon les emails et les liens pointent vers un domaine qui ne répond pas encore.
+
+1. [ ] **OVH → DNS de `banimak.fr`** : A `76.76.21.21` (ou CNAME `cname.vercel-dns.com.` pour `www`), comme pour l'ancien domaine.
+2. [ ] **Vercel → Domains** : ajouter `banimak.fr` (principal) et `www.banimak.fr` ; faire rediriger `monanimeaux.fr` et `www.monanimeaux.fr` vers `banimak.fr` en 308 (les anciens liens des emails déjà envoyés doivent continuer à marcher).
+3. [ ] **Supabase → Authentication → URL Configuration** : *Site URL* = `https://banimak.fr` ; *Redirect URLs* = `https://banimak.fr/**` **en gardant** `https://monanimeaux.fr/**` pendant la transition (+ `http://localhost:3000/**`).
+4. [ ] **Cloudflare Turnstile** : ajouter `banimak.fr` aux domaines autorisés du widget (sinon plus de connexion ni d'inscription).
+5. [ ] **Supabase → Edge Functions → Secrets** : si `APP_URL` est défini, le passer à `https://banimak.fr`.
+6. [ ] **Stripe** : liens CGU / confidentialité de la page de paiement (voir `STRIPE.md`), nom de l'entreprise affiché sur le reçu.
+7. [ ] **Supabase → modèles d'emails** (confirmation d'inscription, mot de passe oublié) : recoller `supabase/email-templates/*.html` (nouveau nom, couleur, logo).
+8. [ ] **Emails d'envoi (Resend) et boîte de contact** : `contact.animeaux@gmail.com` et l'expéditeur `EMAIL_FROM` restent pour l'instant (à revoir une fois une adresse en `@banimak.fr` créée ; vérifier alors le domaine chez Resend).
+9. [ ] **SMS OVH** : expéditeur « MonAnimeaux » à faire valider au nom « Banimak » (le texte des SMS dit déjà Banimak).
+10. [ ] **Mentions légales, CGU, confidentialité** (`LegalPage.tsx`) : nom de l'entreprise et adresse du site, quand le changement de nom est officiel.
+11. [ ] **UptimeRobot** : moniteur sur `banimak.fr`.
+12. [ ] **Stores** : le nom d'affichage est déjà Banimak ; l'identifiant est devenu `fr.banimak.app` (changé le 27/11/2026, avant toute publication : à créer tel quel chez Apple et Google ; ajouter `fr.banimak.app://**` aux Redirect URLs de Supabase si l'ancien schéma y figurait).
+
+Volontairement conservés : l'identifiant `UID:appointment-…@monanimeaux.fr` des événements d'agenda (un changement dupliquerait les rendez-vous chez les praticiens déjà abonnés à leur agenda) et les clés `localStorage` `animeaux-*`.

@@ -1,5 +1,5 @@
 // src/components/ui/ReportButton.tsx
-// Signalement à l'équipe Animéaux, traité ensuite depuis l'admin (vue
+// Signalement à l'équipe Banimak, traité ensuite depuis l'admin (vue
 // « Signalements »). Deux usages, avec des auteurs différents (règle imposée
 // côté base par create_report, migration 130) :
 //   - targetType « doctor » : un utilisateur connecté signale un praticien

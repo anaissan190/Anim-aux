@@ -57,7 +57,7 @@ export default function CabinetQuotePage() {
 
   if (sent) {
     return (
-      <div className="min-h-screen bg-[#FFFAF0]">
+      <div className="min-h-screen bg-cream">
         <Navbar />
         <div className="max-w-xl mx-auto px-4 py-12 text-center">
           <div className="card p-8">
@@ -77,7 +77,7 @@ export default function CabinetQuotePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-xl mx-auto px-4 py-8">
         <BackButton fallback="/abonnement" />

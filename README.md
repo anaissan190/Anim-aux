@@ -1,10 +1,10 @@
-# 🐾 Animéaux
+# 🐾 Banimak
 
 Application web (installable, PWA) de prise de rendez-vous avec des praticiens du secteur animalier :
 vétérinaires, ostéopathes, comportementalistes, toiletteurs, etc. Trois espaces : propriétaire d'animal,
 praticien (avec cabinets et secrétariat) et administrateur.
 
-Documentation fonctionnelle et technique complète : **`cahier_des_charges_animeaux.docx`** (tenu à jour à chaque évolution).
+Documentation fonctionnelle et technique complète : **`cahier_des_charges_banimak.docx`** (tenu à jour à chaque évolution).
 Consignes pour travailler dans le code : **`CLAUDE.md`**.
 
 ## Stack

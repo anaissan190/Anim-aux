@@ -136,7 +136,7 @@ async function sendReminderEmail(resendKey: string, to: string, subject: string,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: Deno.env.get('EMAIL_FROM') ?? 'Animéaux <onboarding@resend.dev>',
+        from: Deno.env.get('EMAIL_FROM') ?? 'Banimak <onboarding@resend.dev>',
         to, subject, html,
       }),
       signal: AbortSignal.timeout(10_000),
@@ -232,9 +232,9 @@ Deno.serve(async (req) => {
       const html = `
         <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
           <div style="text-align: center; margin-bottom: 16px;">
-            <img src="https://monanimeaux.fr/pwa-192.png" width="56" height="56" alt="Animéaux" style="border-radius: 14px; display: inline-block;" />
+            <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
           </div>
-          <h2 style="color: #d9670b;">À demain ! 🐾</h2>
+          <h2 style="color: #14281f;">À demain ! 🐾</h2>
           <p>Bonjour ${escapeHtml(patientProfile?.first_name ?? '')},</p>
           <p>On se voit demain ! Petit récap :</p>
           <ul style="line-height: 1.8;">
@@ -243,11 +243,11 @@ Deno.serve(async (req) => {
             ${appt.reason ? `<li><strong>Motif :</strong> ${escapeHtml(appt.reason)}</li>` : ''}
           </ul>
           <p style="margin-top: 20px;">
-            <a href="https://monanimeaux.fr/confirmer-presence/${appt.id}" style="background: #d9670b; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+            <a href="https://banimak.fr/confirmer-presence/${appt.id}" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
               ✓ Je confirme ma présence
             </a>
           </p>
-          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Animéaux — Votre animal, notre priorité.</p>
+          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
         </div>
       `
       await sendReminderEmail(resendKey, patientEmail, 'À demain ! Rappel de votre RDV', html)
@@ -259,7 +259,7 @@ Deno.serve(async (req) => {
         dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris',
       })
       await sendOvhSms(
-        `Animeaux: rappel RDV avec ${doctorName} le ${shortDate}.`,
+        `Banimak: rappel RDV avec ${doctorName} le ${shortDate}.`,
         patientPhone
       )
     }
@@ -331,9 +331,9 @@ Deno.serve(async (req) => {
       const html = `
         <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
           <div style="text-align: center; margin-bottom: 16px;">
-            <img src="https://monanimeaux.fr/pwa-192.png" width="56" height="56" alt="Animéaux" style="border-radius: 14px; display: inline-block;" />
+            <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
           </div>
-          <h2 style="color: #d9670b;">Rappel de ${escapeHtml(label)} 🐾</h2>
+          <h2 style="color: #14281f;">Rappel de ${escapeHtml(label)} 🐾</h2>
           <p>Bonjour ${escapeHtml(ownerProfile?.first_name ?? '')},</p>
           <p><strong>${escapeHtml(animal?.name ?? 'Votre animal')}</strong> doit recevoir un rappel :</p>
           <ul style="line-height: 1.8;">
@@ -341,11 +341,11 @@ Deno.serve(async (req) => {
             <li><strong>À faire avant le :</strong> ${dueDateStr}</li>
           </ul>
           <p style="margin-top: 20px;">
-            <a href="https://monanimeaux.fr/search" style="background: #d9670b; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+            <a href="https://banimak.fr/search" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
               Prendre RDV
             </a>
           </p>
-          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Animéaux — Votre animal, notre priorité.</p>
+          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
         </div>
       `
       await sendReminderEmail(resendKey, ownerEmail, `${animal?.name ?? 'Votre animal'} a un rappel de ${label} à prévoir`, html)
@@ -354,7 +354,7 @@ Deno.serve(async (req) => {
     const ownerPhone = toE164(ownerProfile?.phone)
     if (ownerPhone) {
       await sendOvhSms(
-        `Animeaux: rappel de ${label} (${careItem.name}) pour ${animal?.name ?? 'votre animal'} avant le ${dueDateStr}.`,
+        `Banimak: rappel de ${label} (${careItem.name}) pour ${animal?.name ?? 'votre animal'} avant le ${dueDateStr}.`,
         ownerPhone
       )
     }
@@ -413,17 +413,17 @@ Deno.serve(async (req) => {
       const html = `
         <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
           <div style="text-align: center; margin-bottom: 16px;">
-            <img src="https://monanimeaux.fr/pwa-192.png" width="56" height="56" alt="Animéaux" style="border-radius: 14px; display: inline-block;" />
+            <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
           </div>
-          <h2 style="color: #d9670b;">Un avis sur votre RDV ? 🐾</h2>
+          <h2 style="color: #14281f;">Un avis sur votre RDV ? 🐾</h2>
           <p>Bonjour ${escapeHtml(patientProfile?.first_name ?? '')},</p>
           <p>Votre rendez-vous avec <strong>${doctorNameHtml}</strong> est terminé. Deux minutes pour partager votre avis ? Ça aide les autres propriétaires d'animaux à choisir un praticien.</p>
           <p style="margin-top: 20px;">
-            <a href="https://monanimeaux.fr/doctor/${appt.doctor_id}" style="background: #d9670b; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+            <a href="https://banimak.fr/doctor/${appt.doctor_id}" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
               Laisser un avis
             </a>
           </p>
-          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Animéaux — Votre animal, notre priorité.</p>
+          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
         </div>
       `
       await sendReminderEmail(resendKey, patientEmail, `Comment s'est passé votre RDV avec ${doctorName} ?`, html)
@@ -432,7 +432,7 @@ Deno.serve(async (req) => {
     const patientPhone = toE164(patientProfile?.phone)
     if (patientPhone) {
       await sendOvhSms(
-        `Animeaux: votre RDV avec ${doctorName} est termine. Donnez votre avis sur l'appli !`,
+        `Banimak: votre RDV avec ${doctorName} est termine. Donnez votre avis sur l'appli !`,
         patientPhone
       )
     }
@@ -488,17 +488,17 @@ Deno.serve(async (req) => {
       const html = `
         <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
           <div style="text-align: center; margin-bottom: 16px;">
-            <img src="https://monanimeaux.fr/pwa-192.png" width="56" height="56" alt="Animéaux" style="border-radius: 14px; display: inline-block;" />
+            <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
           </div>
-          <h2 style="color: #d9670b;">Ça fait un moment ! 🐾</h2>
+          <h2 style="color: #14281f;">Ça fait un moment ! 🐾</h2>
           <p>Bonjour ${escapeHtml(patientProfile?.first_name ?? '')},</p>
-          <p>Cela fait quelques mois que vous n'avez pas pris rendez-vous sur Animéaux. Un bilan de santé s'impose peut-être pour votre compagnon ?</p>
+          <p>Cela fait quelques mois que vous n'avez pas pris rendez-vous sur Banimak. Un bilan de santé s'impose peut-être pour votre compagnon ?</p>
           <p style="margin-top: 20px;">
-            <a href="https://monanimeaux.fr/search" style="background: #d9670b; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+            <a href="https://banimak.fr/search" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
               Prendre rendez-vous
             </a>
           </p>
-          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Animéaux — Votre animal, notre priorité.</p>
+          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
         </div>
       `
       await sendReminderEmail(resendKey, patientEmail, 'Ça fait un moment ! Reprenez rendez-vous quand vous voulez', html)
@@ -507,7 +507,7 @@ Deno.serve(async (req) => {
     const patientPhone = toE164(patientProfile?.phone)
     if (patientPhone) {
       await sendOvhSms(
-        'Animeaux: ca fait un moment ! Reprenez RDV quand vous voulez sur monanimeaux.fr',
+        'Banimak: ca fait un moment ! Reprenez RDV quand vous voulez sur banimak.fr',
         patientPhone
       )
     }

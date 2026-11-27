@@ -1,32 +1,32 @@
 <!--
-  Email "Confirmer l'inscription" — Animéaux
+  Email "Confirmer l'inscription" — Banimak
   À coller dans : Supabase Dashboard → Authentication → Emails → Templates → Confirm signup
-    - Champ "Subject" : Confirmez votre adresse email — Animéaux
+    - Champ "Subject" : Confirmez votre adresse email — Banimak
     - Champ "Message body" : tout le contenu ci-dessous (à partir de <div>)
 
   Refait le 25/09/2026 : l'email réellement envoyé en production avait un sujet
   bilingue ("Confirm your email address (Confirmez votre adresse e-mail)") et un
   "lien" qui n'en était pas un (texte simple, non cliquable) — jamais aligné sur
   ce fichier. Même style que les emails transactionnels (logo pwa-192, orange
-  #d9670b). Le lien brut est répété en clair sous le bouton : certains clients
+  #14281f). Le lien brut est répété en clair sous le bouton : certains clients
   mail (ou une traduction automatique) neutralisent les boutons, jamais l'URL.
 -->
 <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
   <div style="text-align: center; margin-bottom: 16px;">
-    <img src="https://monanimeaux.fr/pwa-192.png" width="56" height="56" alt="Animéaux" style="border-radius: 14px; display: inline-block;" />
+    <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
   </div>
-  <h2 style="color: #d9670b;">Bienvenue sur Animéaux 🐾</h2>
+  <h2 style="color: #14281f;">Bienvenue sur Banimak 🐾</h2>
   <p>Bonjour,</p>
   <p>Merci de vous être inscrit·e ! Il ne reste qu'une étape : confirmer votre adresse email pour activer votre compte.</p>
   <p style="margin: 24px 0;">
-    <a href="{{ .ConfirmationURL }}" style="background: #d9670b; color: #ffffff; padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: 500; display: inline-block;">
+    <a href="{{ .ConfirmationURL }}" style="background: #14281f; color: #ffffff; padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: 500; display: inline-block;">
       Confirmer mon adresse email
     </a>
   </p>
   <p style="color: #6b7280; font-size: 13px;">
     Le bouton ne fonctionne pas ? Copiez ce lien dans votre navigateur :<br />
-    <a href="{{ .ConfirmationURL }}" style="color: #d9670b; word-break: break-all;">{{ .ConfirmationURL }}</a>
+    <a href="{{ .ConfirmationURL }}" style="color: #14281f; word-break: break-all;">{{ .ConfirmationURL }}</a>
   </p>
   <p style="color: #6b7280; font-size: 13px;">Ce lien expire au bout d'un certain temps. Si vous n'êtes pas à l'origine de cette inscription, vous pouvez ignorer cet email.</p>
-  <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Animéaux — Votre animal, notre priorité.</p>
+  <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
 </div>

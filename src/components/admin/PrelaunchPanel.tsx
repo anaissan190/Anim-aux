@@ -94,7 +94,7 @@ export default function PrelaunchPanel({ onBack }: { onBack: () => void }) {
   const dateValid = dateInput === '' || isValidIsoDate(dateInput)
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-5xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">
@@ -227,7 +227,7 @@ export default function PrelaunchPanel({ onBack }: { onBack: () => void }) {
                     <XAxis dataKey="semaine" tick={{ fontSize: 10 }} />
                     <YAxis tick={{ fontSize: 10 }} allowDecimals={false} width={24} />
                     <Tooltip />
-                    <Area type="monotone" dataKey="Praticiens" stroke="#f2820f" fill="#f2820f" fillOpacity={0.15} strokeWidth={2} />
+                    <Area type="monotone" dataKey="Praticiens" stroke="#14281f" fill="#14281f" fillOpacity={0.15} strokeWidth={2} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>

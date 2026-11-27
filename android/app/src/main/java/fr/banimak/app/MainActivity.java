@@ -1,4 +1,4 @@
-package fr.monanimeaux.app;
+package fr.banimak.app;
 
 import com.getcapacitor.BridgeActivity;
 

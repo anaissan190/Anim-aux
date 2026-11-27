@@ -94,7 +94,7 @@ Deno.serve(async (req) => {
     if (!customer.ok) return json({ ok: false, error: 'stripe_error' }, 502)
     const customerId = customer.customerId
 
-    const appUrl = Deno.env.get('APP_URL') || 'https://monanimeaux.fr'
+    const appUrl = Deno.env.get('APP_URL') || 'https://banimak.fr'
     const params = buildCheckoutParams({
       customerId, priceId, kind, targetId, userId: user.id,
       successUrl: `${appUrl}/abonnement?paiement=succes`,

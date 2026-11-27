@@ -144,7 +144,7 @@ export default function BookPage() {
   // même par lien direct : la RLS laisse encore sa fiche visible à un patient qui
   // a déjà un rendez-vous avec lui (migration 126).
   if (doctor && (!isPubliclyListed(doctor) || hasPro === false) && doctor.user_id !== user?.id) return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
         <p className="text-gray-500">Ce praticien n&apos;accepte pas de nouvelles réservations pour le moment.</p>
@@ -154,7 +154,7 @@ export default function BookPage() {
   )
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-2xl mx-auto px-4 py-8">
 

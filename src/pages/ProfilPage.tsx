@@ -88,7 +88,7 @@ export default function ProfilPage() {
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = `animeaux-mes-donnees-${new Date().toISOString().slice(0, 10)}.json`
+      a.download = `banimak-mes-donnees-${new Date().toISOString().slice(0, 10)}.json`
       a.click()
       URL.revokeObjectURL(url)
     } catch (e: any) {
@@ -222,7 +222,7 @@ export default function ProfilPage() {
   const isPatient = user?.role === 'patient'
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       {/* Sur mobile, seul le rôle patient bascule vers la nouvelle coquille
           "Wow / Aurora" (MobileHeader/MobileTabBar) — les autres rôles
           gardent Navbar/BackButton classiques à toutes les largeurs. */}
@@ -475,7 +475,7 @@ export default function ProfilPage() {
                 {pushError && <p className="text-red-500 text-xs mb-3">{pushError}</p>}
                 <Toggle checked={!!pushStatus.subscribed} disabled={enablePush.isPending || disablePush.isPending}
                   onChange={() => handleTogglePush()} label="🔔 Notifications sur cet appareil"
-                  description="Recevez une notification même quand Animéaux n'est pas ouvert (nouveau message, RDV confirmé, avis...). S'applique tout de suite, sans bouton Enregistrer." />
+                  description="Recevez une notification même quand Banimak n'est pas ouvert (nouveau message, RDV confirmé, avis...). S'applique tout de suite, sans bouton Enregistrer." />
               </>
             ) : (
               <p className="text-sm text-gray-500">Les notifications ne sont pas disponibles sur cet appareil ou ce navigateur.</p>

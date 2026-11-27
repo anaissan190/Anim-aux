@@ -1,6 +1,6 @@
 // src/lib/authDeepLink.ts
 // Lecture des liens d'email (confirmation d'inscription, mot de passe oublié)
-// qui rouvrent l'application : fr.monanimeaux.app://reset-password#access_token=…
+// qui rouvrent l'application : fr.banimak.app://reset-password#access_token=…
 // Fonction pure, testée (authDeepLink.test.ts).
 import { NATIVE_SCHEME } from '@/lib/nativeApp'
 

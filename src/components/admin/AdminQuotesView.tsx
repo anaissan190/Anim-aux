@@ -161,7 +161,7 @@ function QuoteCard({ q, onStatusChanged }: { q: QuoteRequestRow; onStatusChanged
         </div>
       </div>
 
-      {q.message && <p className="text-sm text-gray-700 bg-[#fff6e6] rounded-xl px-4 py-3 mb-3 whitespace-pre-wrap">{q.message}</p>}
+      {q.message && <p className="text-sm text-gray-700 bg-sage-50 rounded-xl px-4 py-3 mb-3 whitespace-pre-wrap">{q.message}</p>}
       {!q.admin_notified_at && (
         <p className="text-xs text-amber-700 mb-3">
           L&apos;email de notification n&apos;a pas pu être envoyé pour cette demande : elle n&apos;est visible qu&apos;ici.
@@ -199,7 +199,7 @@ export default function AdminQuotesView({ onBack }: { onBack: () => void }) {
   const newCount = quotes.filter(q => q.status === 'new').length
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">

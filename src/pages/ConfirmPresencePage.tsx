@@ -35,7 +35,7 @@ export default function ConfirmPresencePage() {
   return (
     <div className="min-h-screen bg-sage-50 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md text-center">
-        <Link to="/" className="inline-flex mb-8"><img src={logoNavbar} alt="Animéaux" className="h-10 w-auto" /></Link>
+        <Link to="/" className="inline-flex mb-8"><img src={logoNavbar} alt="Banimak" className="h-8 w-auto" /></Link>
         <div className="card p-8">
           {state.step === 'loading' && (
             <p className="text-gray-500 text-sm">Confirmation en cours...</p>

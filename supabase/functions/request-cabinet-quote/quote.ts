@@ -120,7 +120,7 @@ export interface QuoteEmailInput {
 export function buildAdminEmail({ value, requesterName, requesterEmail, adminUrl }: QuoteEmailInput): { subject: string; html: string } {
   const v = value
   const name = requesterName?.trim() || 'Non renseigné'
-  const url = adminUrl ?? 'https://monanimeaux.fr/dashboard/admin'
+  const url = adminUrl ?? 'https://banimak.fr/dashboard/admin'
   const rows = [
     row('Cabinet', escapeHtml(v.clinicName)),
     row('Ville', v.city ? escapeHtml(v.city) : 'Non renseignée'),
@@ -135,11 +135,11 @@ export function buildAdminEmail({ value, requesterName, requesterEmail, adminUrl
     : ''
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; color: #1f2937;">
-      <h2 style="color: #d9670b;">Nouvelle demande de devis — grand cabinet</h2>
+      <h2 style="color: #14281f;">Nouvelle demande de devis — grand cabinet</h2>
       <table style="border-collapse: collapse; font-size: 15px;">${rows}</table>
       ${messageBlock}
       <p style="margin-top: 20px;">
-        <a href="${escapeHtml(url)}" style="background: #d9670b; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+        <a href="${escapeHtml(url)}" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
           Ouvrir l'administration
         </a>
       </p>
@@ -155,14 +155,14 @@ export function buildConfirmationEmail({ value, requesterName }: Pick<QuoteEmail
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
       <div style="text-align: center; margin-bottom: 16px;">
-        <img src="https://monanimeaux.fr/pwa-192.png" width="56" height="56" alt="Animéaux" style="border-radius: 14px; display: inline-block;" />
+        <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
       </div>
-      <h2 style="color: #d9670b;">Nous avons bien reçu votre demande</h2>
+      <h2 style="color: #14281f;">Nous avons bien reçu votre demande</h2>
       <p>${hello}</p>
       <p>Merci pour votre demande de devis pour <strong>${escapeHtml(value.clinicName)}</strong> (${value.practitionerCount} praticiens).</p>
       <p>Nous étudions votre situation et revenons vers vous par email avec une proposition adaptée à la taille de votre équipe. Aucun paiement n'est demandé d'ici là.</p>
-      <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Animéaux — Votre animal, notre priorité.</p>
+      <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
     </div>
   `
-  return { subject: 'Votre demande de devis Animéaux', html }
+  return { subject: 'Votre demande de devis Banimak', html }
 }

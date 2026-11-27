@@ -73,7 +73,7 @@ export default function DoctorStatsPanel({
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
     const a = document.createElement('a')
     a.href = url
-    a.download = `animeaux-consultations-${exportMonth}.csv`
+    a.download = `banimak-consultations-${exportMonth}.csv`
     a.click()
     URL.revokeObjectURL(url)
   }

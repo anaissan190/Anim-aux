@@ -21,21 +21,34 @@ export default {
           800: '#166534',
           900: '#14532d',
         },
-        // Palette "Animéaux" (moodboard : orange chaleureux). Le nom du
-        // token (sage) est conservé tel quel pour ne pas avoir à renommer
-        // les ~150 classes bg-sage-*/text-sage-*/etc. déjà utilisées dans
-        // toute l'appli — seules les valeurs hex changent.
+        // Palette "Banimak" B1 (vert sapin et citron, charte du 11/11/2026).
+        // Le nom du token (sage) est conservé tel quel pour ne pas avoir à
+        // renommer les ~150 classes bg-sage-*/text-sage-*/etc. déjà utilisées
+        // dans toute l'appli — seules les valeurs hex changent (c'était
+        // l'ancien orange). 600 = vert sapin #14281F (couleur forte :
+        // boutons, liens, accents), 100 = fond doux #E6F1BF, 50 = fond #F4F7EC.
+        // Le citron (lime) ne se pose qu'en accent sur fond sapin : seul, il
+        // est illisible sur blanc.
         sage: {
-          50:  '#fff6e6',
-          100: '#fce9c6',
-          200: '#f8dba0',
-          300: '#f5c275',
-          400: '#f5a056',
-          500: '#f2820f',
-          600: '#d9670b',
-          700: '#b8560a',
-          800: '#8c4308',
-          900: '#5a3a22',
+          50:  '#f4f7ec',
+          100: '#e6f1bf',
+          200: '#d4e89a',
+          300: '#b4cf6b',
+          400: '#6f9a52',
+          500: '#2b4a3a',
+          600: '#14281f',
+          700: '#0f1f17',
+          800: '#0b1812',
+          900: '#08110c',
+        },
+        lime: {
+          DEFAULT: '#d2ec55',
+          soft:    '#e6f1bf',
+        },
+        // Fond de page : #F4F7EC (fond) et #E6F1BF (fond doux) de la charte.
+        cream: {
+          DEFAULT: '#f4f7ec',
+          soft:    '#e6f1bf',
         },
         // Vert sage : deuxième couleur "de données" à côté de l'orange
         // (sage-*) et du beige, pour remplacer les bleus/violets ponctuels.
@@ -48,24 +61,34 @@ export default {
           700: '#566844',
           800: '#3f4d32',
         },
-        // Neutre chaud (beige) pour les bordures/séparateurs — remplace le
-        // gray-* par défaut de Tailwind, trop froid pour la palette orange/
-        // sauge de l'appli (refonte visuelle du 07/09/2026).
+        // Neutres teintés de vert (charte Banimak) : remplacent le gris froid
+        // par défaut de Tailwind pour les textes, fonds et bordures ; 900 =
+        // texte #0F1F17 de la charte. sand-* sert aux bordures/séparateurs.
+        gray: {
+          50:  '#f6f8f1',
+          100: '#eef1e6',
+          200: '#e0e6d4',
+          300: '#c7cfbb',
+          400: '#99a38d',
+          500: '#6b7563',
+          600: '#4f5949',
+          700: '#3a4334',
+          800: '#252c21',
+          900: '#0f1f17',
+        },
         sand: {
-          100: '#f3ead9',
-          200: '#e8ddc7',
+          100: '#ebf0de',
+          200: '#dde5ca',
         },
       },
       fontFamily: {
-        // Refonte visuelle du 07/09/2026 : Public Sans remplace Inter pour
-        // le corps de texte, Lora habille les titres desktop (voir la règle
-        // h1-h2 dans index.css), Playfair Display les entêtes mobile —
-        // toutes auto-hébergées, pas de CDN tiers. Remplace l'ancienne
-        // identité mobile Fredoka/Nunito de la coquille "Wow / Aurora"
-        // (retirée le 07/09/2026, plus aucun usage dans le code).
+        // Charte Banimak (11/11/2026) : Poppins Bold pour les titres, Public
+        // Sans pour les textes — auto-hébergées, pas de CDN tiers. Les noms
+        // serif et playfair sont conservés (utilisés par les titres desktop
+        // et les entêtes mobile) mais pointent désormais vers Poppins.
         sans: ['Public Sans', 'system-ui', 'sans-serif'],
-        serif: ['Lora', 'serif'],
-        playfair: ['Playfair Display', 'serif'],
+        serif: ['Poppins', 'system-ui', 'sans-serif'],
+        playfair: ['Poppins', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         '2xl': '1rem',
@@ -86,8 +109,8 @@ export default {
           '50%':      { opacity: '1', transform: 'scale(1.15) rotate(15deg)' },
         },
         'fab-pulse': {
-          '0%, 100%': { boxShadow: '0 8px 18px -4px rgba(217,103,11,.55)' },
-          '50%':      { boxShadow: '0 8px 26px -2px rgba(217,103,11,.85), 0 0 0 7px rgba(242,130,15,.14)' },
+          '0%, 100%': { boxShadow: '0 8px 18px -4px rgba(20,40,31,.45)' },
+          '50%':      { boxShadow: '0 8px 26px -2px rgba(20,40,31,.7), 0 0 0 7px rgba(210,236,85,.35)' },
         },
         'rise-in': {
           from: { opacity: '0', transform: 'translateY(16px)' },

@@ -26,7 +26,7 @@ export function parseEuros(input: string): number | null {
   return Math.round(Number(clean) * 100)
 }
 
-export function quotePaymentUrl(token: string, origin = 'https://monanimeaux.fr'): string {
+export function quotePaymentUrl(token: string, origin = 'https://banimak.fr'): string {
   return `${origin}/paiement-devis/${token}`
 }
 

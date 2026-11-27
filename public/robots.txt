@@ -15,4 +15,4 @@ Disallow: /register
 Disallow: /forgot-password
 Disallow: /reset-password
 
-Sitemap: https://monanimeaux.fr/sitemap.xml
+Sitemap: https://banimak.fr/sitemap.xml

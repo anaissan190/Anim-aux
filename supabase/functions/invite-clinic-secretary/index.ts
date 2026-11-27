@@ -65,7 +65,7 @@ const SECRETARY_AUTH_DOMAIN = 'secretariat.animeaux.internal'
 // clinic.name est un texte libre choisi par le proprietaire du cabinet,
 // interpole tel quel dans un email HTML contenant un mot de passe : sans
 // echappement, un nom de cabinet contenant du HTML/JS pouvait rendre un
-// lien ou un script arbitraire dans un email officiel Animeaux, ouvrant la
+// lien ou un script arbitraire dans un email officiel Banimak, ouvrant la
 // porte a du phishing credible visant la secretaire destinataire.
 function escapeHtml(input: string) {
   return input
@@ -157,23 +157,23 @@ Deno.serve(async (req) => {
     // invitée ne reçoit jamais son lien de connexion, sans aucune trace.
     if (!resendKey) console.error('invite-clinic-secretary: RESEND_API_KEY manquant')
     let emailSent = false
-    const loginUrl = (Deno.env.get('APP_URL') || 'https://monanimeaux.fr') + '/login'
+    const loginUrl = (Deno.env.get('APP_URL') || 'https://banimak.fr') + '/login'
 
     if (resendKey) {
       const safeClinicName = escapeHtml(clinic.name)
       const html = '<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">'
         + '<div style="text-align: center; margin-bottom: 16px;">'
-        + '<img src="https://monanimeaux.fr/pwa-192.png" width="56" height="56" alt="Animeaux" style="border-radius: 14px; display: inline-block;" />'
+        + '<img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />'
         + '</div>'
-        + '<h2 style="color: #d9670b;">Acces a l espace cabinet</h2>'
+        + '<h2 style="color: #14281f;">Acces a l espace cabinet</h2>'
         + '<p>Bonjour,</p>'
-        + '<p>Un acces dedie au cabinet <strong>' + safeClinicName + '</strong> vient d etre cree sur Animeaux.</p>'
+        + '<p>Un acces dedie au cabinet <strong>' + safeClinicName + '</strong> vient d etre cree sur Banimak.</p>'
         + '<ul style="line-height: 1.8;">'
         + '<li><strong>Identifiant de connexion :</strong> ' + loginIdentifier + '</li>'
         + '<li><strong>Mot de passe :</strong> ' + password + '</li>'
         + '</ul>'
         + '<p style="color: #6b7280; font-size: 13px;">A saisir dans le champ "Email" de la page de connexion : ce n est pas une adresse email, c est l identifiant propre a cet acces cabinet.</p>'
-        + '<p><a href="' + loginUrl + '" style="color: #d9670b;">Se connecter a Animeaux</a></p>'
+        + '<p><a href="' + loginUrl + '" style="color: #14281f;">Se connecter a Banimak</a></p>'
         + '<p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Le proprietaire du cabinet est en copie de cet email.</p>'
         + '</div>'
 
@@ -184,7 +184,7 @@ Deno.serve(async (req) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: Deno.env.get('EMAIL_FROM') || 'Animeaux <onboarding@resend.dev>',
+          from: Deno.env.get('EMAIL_FROM') || 'Banimak <onboarding@resend.dev>',
           to: email,
           cc: user.email ? [user.email] : undefined,
           subject: 'Vos acces a l espace cabinet ' + clinic.name,

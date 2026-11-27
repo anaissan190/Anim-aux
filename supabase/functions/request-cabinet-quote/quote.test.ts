@@ -113,7 +113,7 @@ describe('emails', () => {
 
   it("l'accusé de réception rassure : pas de paiement, réponse par email", () => {
     const { subject, html } = buildConfirmationEmail({ value, requesterName: 'Léa' })
-    expect(subject).toBe('Votre demande de devis Animéaux')
+    expect(subject).toBe('Votre demande de devis Banimak')
     expect(html).toContain('Bonjour Léa,')
     expect(html).toContain('Clinique des Lilas')
     expect(html).toContain("Aucun paiement n'est demandé")
@@ -126,7 +126,7 @@ describe('emails', () => {
 })
 
 describe('adresse de réception', () => {
-  it("les demandes arrivent dans la boîte d'Animéaux indiquée par Anaïs", () => {
+  it("les demandes arrivent dans la boîte de Banimak indiquée par Anaïs", () => {
     expect(NOTIFY_EMAIL_DEFAULT).toBe('contact.animeaux@gmail.com')
   })
 })

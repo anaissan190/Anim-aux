@@ -19,7 +19,7 @@ export default function RemindersPage() {
   const careReminders = data?.careReminders ?? []
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <BackButton fallback="/dashboard/patient" />

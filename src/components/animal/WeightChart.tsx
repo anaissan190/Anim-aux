@@ -25,7 +25,7 @@ export default function WeightChart({ weights, species }: { weights: any[]; spec
           (dataMax: number) => Math.max(dataMax, SPECIES_MAX_WEIGHT[species] ?? 50)
         ]} />
         <Tooltip formatter={(v: any) => [`${v} kg`, 'Poids']} />
-        <Line type="monotone" dataKey="poids" stroke="#f2820f" strokeWidth={2} dot={{ fill: '#f2820f', r: 4 }} />
+        <Line type="monotone" dataKey="poids" stroke="#14281f" strokeWidth={2} dot={{ fill: '#14281f', r: 4 }} />
       </LineChart>
     </ResponsiveContainer>
   )

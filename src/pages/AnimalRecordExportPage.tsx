@@ -42,7 +42,7 @@ export default function AnimalRecordExportPage() {
       <div className="max-w-3xl mx-auto px-6 py-10 print:px-0 print:py-0">
         <header className="flex items-start justify-between border-b border-gray-200 pb-6 mb-6">
           <div>
-            <p className="text-sm text-sage-600 font-medium">Carnet de santé — Animéaux</p>
+            <p className="text-sm text-sage-600 font-medium">Carnet de santé — Banimak</p>
             <h1 className="text-2xl font-bold text-gray-900 mt-1">{emoji} {animal.name}</h1>
             <p className="text-sm text-gray-500 mt-1">
               {animal.species}{animal.breed ? ` — ${animal.breed}` : ''}{animal.gender ? ` — ${animal.gender}` : ''}

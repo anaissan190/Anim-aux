@@ -4,29 +4,29 @@ import { authRedirectUrl, isMobileBrowser, openInAppUrl, shouldOfferOpenInApp } 
 
 describe('parseAuthDeepLink', () => {
   it('lit la session d\'un lien de réinitialisation de mot de passe', () => {
-    expect(parseAuthDeepLink('fr.monanimeaux.app://reset-password#access_token=AAA&refresh_token=BBB&type=recovery'))
+    expect(parseAuthDeepLink('fr.banimak.app://reset-password#access_token=AAA&refresh_token=BBB&type=recovery'))
       .toEqual({ kind: 'session', flow: 'recovery', accessToken: 'AAA', refreshToken: 'BBB' })
   })
 
   it('lit la session d\'un lien de confirmation d\'inscription', () => {
-    expect(parseAuthDeepLink('fr.monanimeaux.app://auth#access_token=AAA&refresh_token=BBB&type=signup'))
+    expect(parseAuthDeepLink('fr.banimak.app://auth#access_token=AAA&refresh_token=BBB&type=signup'))
       .toEqual({ kind: 'session', flow: 'signup', accessToken: 'AAA', refreshToken: 'BBB' })
   })
 
   it('signale un lien expiré', () => {
-    expect(parseAuthDeepLink('fr.monanimeaux.app://reset-password#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid'))
+    expect(parseAuthDeepLink('fr.banimak.app://reset-password#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid'))
       .toEqual({ kind: 'error', flow: 'recovery', message: 'Ce lien a expiré. Demandez-en un nouveau.' })
   })
 
   it('signale un autre lien invalide', () => {
-    const r = parseAuthDeepLink('fr.monanimeaux.app://auth#error=access_denied')
+    const r = parseAuthDeepLink('fr.banimak.app://auth#error=access_denied')
     expect(r).toEqual({ kind: 'error', flow: 'signup', message: "Ce lien n'est plus valide. Demandez-en un nouveau." })
   })
 
   it('ignore ce qui n\'est pas un lien de l\'application ou n\'a pas de jeton', () => {
-    expect(parseAuthDeepLink('https://monanimeaux.fr/reset-password#access_token=AAA&refresh_token=BBB')).toBeNull()
-    expect(parseAuthDeepLink('fr.monanimeaux.app://auth')).toBeNull()
-    expect(parseAuthDeepLink('fr.monanimeaux.app://auth#access_token=AAA')).toBeNull()
+    expect(parseAuthDeepLink('https://banimak.fr/reset-password#access_token=AAA&refresh_token=BBB')).toBeNull()
+    expect(parseAuthDeepLink('fr.banimak.app://auth')).toBeNull()
+    expect(parseAuthDeepLink('fr.banimak.app://auth#access_token=AAA')).toBeNull()
   })
 })
 
@@ -35,8 +35,8 @@ describe('authRedirectUrl', () => {
     expect(authRedirectUrl('/reset-password', false)).toBe(`${window.location.origin}/reset-password`)
   })
   it('renvoie vers une page du site, marquée « venue de l\'application », dans l\'application', () => {
-    expect(authRedirectUrl('/reset-password', true)).toBe('https://monanimeaux.fr/reset-password?from=app')
-    expect(authRedirectUrl('/auth/confirm', true)).toBe('https://monanimeaux.fr/auth/confirm?from=app')
+    expect(authRedirectUrl('/reset-password', true)).toBe('https://banimak.fr/reset-password?from=app')
+    expect(authRedirectUrl('/auth/confirm', true)).toBe('https://banimak.fr/auth/confirm?from=app')
   })
 })
 
@@ -65,7 +65,7 @@ describe('shouldOfferOpenInApp', () => {
 
 describe('openInAppUrl', () => {
   it('reporte les jetons du lien d\'email vers le schéma de l\'application', () => {
-    expect(openInAppUrl('reset-password', '#access_token=A')).toBe('fr.monanimeaux.app://reset-password#access_token=A')
+    expect(openInAppUrl('reset-password', '#access_token=A')).toBe('fr.banimak.app://reset-password#access_token=A')
   })
   it('reconnaît les navigateurs de téléphone', () => {
     expect(isMobileBrowser('Mozilla/5.0 (Linux; Android 14)')).toBe(true)

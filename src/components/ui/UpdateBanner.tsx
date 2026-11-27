@@ -44,7 +44,7 @@ export default function UpdateBanner() {
   return (
     <div role="status"
       className="fixed left-4 right-4 bottom-24 md:bottom-6 md:left-auto md:right-6 md:w-80 z-[90] bg-white border border-sage-200 shadow-xl rounded-2xl px-4 py-3 flex items-center gap-3">
-      <p className="text-sm text-gray-700 flex-1">Une nouvelle version d'Animéaux est disponible.</p>
+      <p className="text-sm text-gray-700 flex-1">Une nouvelle version de Banimak est disponible.</p>
       <button onClick={() => window.location.reload()} className="btn-primary text-sm px-4 py-2 whitespace-nowrap">
         Recharger
       </button>

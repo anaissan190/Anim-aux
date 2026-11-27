@@ -16,7 +16,7 @@ export default function OpenInAppBanner({ path }: { path: 'auth' | 'reset-passwo
 
   return (
     <a href={openInAppUrl(path, initialUrlHash)} className="btn-primary block text-center w-full mb-4">
-      Ouvrir dans l'application Animéaux
+      Ouvrir dans l'application Banimak
     </a>
   )
 }

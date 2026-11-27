@@ -37,7 +37,7 @@ export default function SecretaryDashboard() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
 
       <div className="max-w-4xl mx-auto px-4 py-6">

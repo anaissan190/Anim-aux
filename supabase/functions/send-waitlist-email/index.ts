@@ -85,16 +85,16 @@ Deno.serve(async (req) => {
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
       <div style="text-align: center; margin-bottom: 16px;">
-        <img src="https://monanimeaux.fr/pwa-192.png" width="56" height="56" alt="Animéaux" style="border-radius: 14px; display: inline-block;" />
+        <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
       </div>
-      <h2 style="color: #d9670b;">${notification.title} 🐾</h2>
+      <h2 style="color: #14281f;">${notification.title} 🐾</h2>
       <p>${notification.body}</p>
       <p style="margin-top: 20px;">
-        <a href="https://monanimeaux.fr/search" style="background: #d9670b; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+        <a href="https://banimak.fr/search" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
           Voir les disponibilités
         </a>
       </p>
-      <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Animéaux — Votre animal, notre priorité.</p>
+      <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
     </div>
   `
 
@@ -105,7 +105,7 @@ Deno.serve(async (req) => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: Deno.env.get('EMAIL_FROM') ?? 'Animéaux <onboarding@resend.dev>',
+      from: Deno.env.get('EMAIL_FROM') ?? 'Banimak <onboarding@resend.dev>',
       to: recipient.email,
       subject: notification.title,
       html,

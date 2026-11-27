@@ -214,9 +214,9 @@ Deno.serve(async (req) => {
       const html = `
         <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
           <div style="text-align: center; margin-bottom: 16px;">
-            <img src="https://monanimeaux.fr/pwa-192.png" width="56" height="56" alt="Animéaux" style="border-radius: 14px; display: inline-block;" />
+            <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
           </div>
-          <h2 style="color: #d9670b;">C'est confirmé 🐾</h2>
+          <h2 style="color: #14281f;">C'est confirmé 🐾</h2>
           <p>Bonjour ${escapeHtml(patientProfile?.first_name ?? '')},</p>
           <p>Tout est en ordre ! Voici les détails de votre rendez-vous :</p>
           <ul style="line-height: 1.8;">
@@ -226,12 +226,12 @@ Deno.serve(async (req) => {
             ${price ? `<li><strong>Tarif :</strong> ${price} €</li>` : ''}
           </ul>
           <p style="margin-top: 20px;">
-            <a href="https://monanimeaux.fr/rendez-vous" style="background: #d9670b; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+            <a href="https://banimak.fr/rendez-vous" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
               Voir mes rendez-vous
             </a>
           </p>
           <p>Prenez soin de vous et de votre compagnon d'ici là 🐾</p>
-          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Animéaux — Votre animal, notre priorité.</p>
+          <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
         </div>
       `
       const resendRes = await fetch('https://api.resend.com/emails', {
@@ -241,7 +241,7 @@ Deno.serve(async (req) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: Deno.env.get('EMAIL_FROM') ?? 'Animéaux <onboarding@resend.dev>',
+          from: Deno.env.get('EMAIL_FROM') ?? 'Banimak <onboarding@resend.dev>',
           to: patientEmail,
           subject: `C'est confirmé : RDV le ${subjectDateStr} 🐾`,
           html,
@@ -266,7 +266,7 @@ Deno.serve(async (req) => {
         dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris',
       })
       smsSent = await sendOvhSms(
-        `Animeaux: RDV confirme avec ${doctorName} le ${shortDate}. A bientot !`,
+        `Banimak: RDV confirme avec ${doctorName} le ${shortDate}. A bientot !`,
         patientPhone
       )
     }

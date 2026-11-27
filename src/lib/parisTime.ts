@@ -1,6 +1,6 @@
 // src/lib/parisTime.ts
 // Ancre la génération/l'affichage des créneaux de rendez-vous sur le fuseau
-// Europe/Paris, plutôt que sur celui de l'appareil du visiteur — Animéaux
+// Europe/Paris, plutôt que sur celui de l'appareil du visiteur — Banimak
 // est un marché exclusivement français, et la validation serveur des
 // créneaux (migration 088, trigger validate_patient_appointment_slot) est
 // elle-même ancrée sur Europe/Paris. Mais tout le calcul client

@@ -235,7 +235,7 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-sage-50 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex"><img src={logoNavbar} alt="Animéaux" className="h-10 w-auto" /></Link>
+          <Link to="/" className="inline-flex"><img src={logoNavbar} alt="Banimak" className="h-8 w-auto" /></Link>
           <h1 className="text-xl font-bold text-gray-900 mt-4">{prelaunch ? 'Pré-inscription praticien' : 'Créer un compte'}</h1>
           {prelaunch && <p className="text-sm text-gray-500 mt-1">{launchLabel(launch?.publicLaunchDate ?? null)} · gratuit, sans engagement</p>}
         </div>
@@ -341,7 +341,7 @@ export default function RegisterPage() {
                       className="text-sage-600 font-medium hover:underline">
                       Charte bien-être animal
                     </button>{' '}
-                    d'Animéaux
+                    de Banimak
                   </span>
                 </label>
                 {/* Résumé visible sans avoir à ouvrir la charte complète —

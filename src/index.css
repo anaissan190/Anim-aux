@@ -2,42 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Lora/Public Sans : refonte visuelle du 07/09/2026 (voir tailwind.config.js
-   fontFamily). Auto-hébergées (pas de CDN Google Fonts) pour ne pas envoyer
-   l'IP des visiteurs à un tiers. */
+/* Poppins (titres) et Public Sans (textes) : charte Banimak du 11/11/2026
+   (voir tailwind.config.js fontFamily). Auto-hébergées (pas de CDN Google
+   Fonts) pour ne pas envoyer l'IP des visiteurs à un tiers. */
 @font-face {
-  font-family: 'Lora';
-  font-weight: 400 700;
+  font-family: 'Poppins';
+  font-weight: 600;
   font-display: swap;
-  src: url('./assets/fonts/lora.woff2') format('woff2');
+  src: url('./assets/fonts/poppins-600.woff2') format('woff2');
 }
-/* Italique — utilisé pour l'instant seulement sur "Bonjour, {prénom}" de
-   l'accueil patient (choisi par Anaïs le 07/09/2026 parmi plusieurs
-   propositions de police). Même famille 'Lora' : le navigateur choisit
-   automatiquement cette face dès qu'un élément applique font-style:italic,
-   sans classe dédiée à poser à la main. */
 @font-face {
-  font-family: 'Lora';
-  font-style: italic;
-  font-weight: 400 700;
+  font-family: 'Poppins';
+  font-weight: 700;
   font-display: swap;
-  src: url('./assets/fonts/lora-italic.woff2') format('woff2');
+  src: url('./assets/fonts/poppins-700.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Public Sans';
   font-weight: 400 800;
   font-display: swap;
   src: url('./assets/fonts/publicsans.woff2') format('woff2');
-}
-/* Playfair Display : entêtes des écrans mobile (Bonjour {prénom}, Mes
-   animaux, Mes rendez-vous, Réserver, Messages) — choisie par Anaïs le
-   07/09/2026 parmi plusieurs propositions pour reprendre le mobile,
-   distincte de Lora (desktop) mais dans le même esprit éditorial. */
-@font-face {
-  font-family: 'Playfair Display';
-  font-weight: 600 700;
-  font-display: swap;
-  src: url('./assets/fonts/playfairdisplay.woff2') format('woff2');
 }
 
 @layer base {
@@ -57,16 +41,16 @@
      débordement horizontal sans créer ce conteneur, sticky reste intact. */
   html, body { overflow-x: clip; }
   html { font-family: 'Public Sans', system-ui, sans-serif; }
-  body { @apply bg-gray-50 text-gray-900 antialiased; }
-  /* Seuls les vrais titres (h1/h2) passent en Lora (sérif chaud) — h3-h6
+  body { @apply bg-cream text-gray-900 antialiased; }
+  /* Seuls les vrais titres (h1/h2) passent en Poppins Bold (charte Banimak) — h3-h6
      servent presque partout dans l'appli de petits libellés de section
      (11-14px, souvent en majuscules, ex. "Actions rapides", "Coordonnées"
-     dans l'admin) : un sérif y rend mal, retour de config du 07/09/2026
+     dans l'admin) : un titre en Poppins Bold y est trop lourd, retour de config du 07/09/2026
      suite au retour d'Anaïs sur "Derniers praticiens consultés". Une classe
      font-playfair/font-serif posée sur l'élément l'emporte (spécificité CSS
-     classe > type) — c'est ainsi que les entêtes mobile (Playfair Display)
-     et l'italique de l'accueil patient (Lora italique) s'appliquent. */
-  h1, h2 { font-family: 'Lora', serif; }
+     classe > type) — c'est ainsi que les entêtes mobile (Poppins)
+     s'appliquent. */
+  h1, h2 { font-family: 'Poppins', system-ui, sans-serif; font-weight: 700; }
 }
 
 @layer components {
@@ -114,13 +98,13 @@
 @keyframes tour-head-in { 0%, 75% { opacity: 0 } 100% { opacity: 1 } }
 @keyframes tour-pop { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: translateY(0) } }
 .tour-line {
-  fill: none; stroke: #FFF1DC; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: #E6F1BF; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 1; stroke-dashoffset: 1;
 }
 .tour-ring { animation: tour-draw .6s ease-out forwards; }
 .tour-arrow { animation: tour-draw .7s ease-in-out .45s forwards; }
 .tour-head {
-  fill: none; stroke: #FFF1DC; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: #E6F1BF; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
   opacity: 0; animation: tour-head-in 1.15s ease-out forwards;
 }
 .tour-bubble { animation: tour-pop .35s ease-out .5s both; }

@@ -32,7 +32,7 @@ export default function MyStaysPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-2xl mx-auto px-4 py-8">
         <BackButton fallback="/rendez-vous" />

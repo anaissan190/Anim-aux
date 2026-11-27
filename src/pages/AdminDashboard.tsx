@@ -37,7 +37,7 @@ const APPT_STATUS_LABEL: Record<string, string> = {
   cancelled: 'Annulés', no_show: 'Absences',
 }
 const APPT_STATUS_COLOR: Record<string, string> = {
-  pending: '#d1d5db', confirmed: '#8fa377', completed: '#f2820f',
+  pending: '#d1d5db', confirmed: '#6f9a52', completed: '#14281f',
   cancelled: '#ef4444', no_show: '#fca5a5',
 }
 const APPT_STATUS_BADGE: Record<string, string> = {
@@ -227,7 +227,7 @@ function AdminOverview({ onSelectDoctor, onViewReviews, onViewPatients, onViewCl
     : []
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-5xl mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-gray-900 mb-1">Administration</h1>
@@ -269,7 +269,7 @@ function AdminOverview({ onSelectDoctor, onViewReviews, onViewPatients, onViewCl
                 <XAxis dataKey="semaine" tick={{ fontSize: 10 }} />
                 <YAxis tick={{ fontSize: 10 }} allowDecimals={false} width={24} />
                 <Tooltip />
-                <Area type="monotone" dataKey="Praticiens" stroke="#f2820f" fill="#f2820f" fillOpacity={0.12} strokeWidth={2} />
+                <Area type="monotone" dataKey="Praticiens" stroke="#14281f" fill="#14281f" fillOpacity={0.12} strokeWidth={2} />
                 <Area type="monotone" dataKey="Propriétaires" stroke="#8fa377" fill="#8fa377" fillOpacity={0.1} strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
@@ -472,7 +472,7 @@ function AdminReviewsView({ onBack }: { onBack: () => void }) {
   const negativeCount = reviews.filter((r: any) => r.rating <= 2).length
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">
@@ -575,7 +575,7 @@ function AdminPatientsView({ onBack, onSelectPatient }: { onBack: () => void; on
     : patients
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">
@@ -650,7 +650,7 @@ function AdminPatientDetail({ userId, onBack }: { userId: string; onBack: () => 
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">
@@ -778,7 +778,7 @@ function AdminClinicsView({ onBack, onSelectClinic }: { onBack: () => void; onSe
     : clinics
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">
@@ -867,7 +867,7 @@ function AdminClinicDetail({ clinicId, onBack, onSelectDoctor }: {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">
@@ -985,7 +985,7 @@ function AdminSecretariesView({ onBack, onSelectClinic }: { onBack: () => void; 
     : secretaries
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">
@@ -1051,7 +1051,7 @@ function AdminAppointmentsView({ onBack, initialFilter }: { onBack: () => void; 
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">
@@ -1182,7 +1182,7 @@ function AdminDoctorDetail({ doctorId, onBack }: { doctorId: string; onBack: () 
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">
@@ -1437,7 +1437,7 @@ function AdminReportsView({ onBack, onSelectDoctor }: { onBack: () => void; onSe
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">
@@ -1577,7 +1577,7 @@ function AdminActionsLogView({ onBack }: { onBack: () => void }) {
   const { data: entries = [], isLoading } = useAdminActionsLog()
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-sage-600 transition-colors mb-4">

@@ -221,7 +221,7 @@ export default function MessagesPage() {
   const isPatient = user?.role === 'patient'
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0] flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       {/* Sur mobile, seul le rôle patient bascule vers la nouvelle coquille
           "Wow / Aurora" — les autres rôles (admin/secrétariat) gardent
           Navbar/BackButton classiques à toutes les largeurs. */}

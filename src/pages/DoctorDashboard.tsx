@@ -285,7 +285,7 @@ export default function DoctorDashboard() {
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = `animeaux-mes-donnees-${new Date().toISOString().slice(0, 10)}.json`
+      a.download = `banimak-mes-donnees-${new Date().toISOString().slice(0, 10)}.json`
       a.click()
       URL.revokeObjectURL(url)
     } catch (e: any) {
@@ -790,7 +790,7 @@ export default function DoctorDashboard() {
   }
 
   return (
-    <div className={`relative min-h-screen ${tab === 'home' ? 'bg-sage-50' : 'bg-[#FFFAF0]'}`}>
+    <div className={`relative min-h-screen ${tab === 'home' ? 'bg-sage-50' : 'bg-cream'}`}>
       <div className="relative z-10">
       {/* La barre d'onglets (Accueil, Mes patients, Tarifs, Disponibilités,
           Avis) est affichée dans la Navbar elle-même, à la suite du logo —
@@ -807,7 +807,7 @@ export default function DoctorDashboard() {
         {doctor && !doctor.ethics_charter_accepted_at && (
           <div className="rounded-2xl p-4 mb-6 text-sm bg-moss-50 border border-moss-100 text-moss-800">
             <p className="font-medium mb-2">🐾 Engagement bien-être animal</p>
-            <p className="mb-2">En continuant à utiliser Animéaux, je m'engage à :</p>
+            <p className="mb-2">En continuant à utiliser Banimak, je m'engage à :</p>
             <ul className="list-disc list-inside space-y-1 mb-3">
               {ETHICS_CHARTER_CLAUSES.map(clause => <li key={clause}>{clause}</li>)}
             </ul>
@@ -990,7 +990,7 @@ export default function DoctorDashboard() {
                         </span>
                       )}
                       <div className="absolute inset-x-0 bottom-0 px-2 pt-6 pb-1.5"
-                        style={{ background: 'linear-gradient(transparent, rgba(58,46,34,.6))' }}>
+                        style={{ background: 'linear-gradient(transparent, rgba(15,31,23,.6))' }}>
                         <p className="font-serif font-semibold text-[12px] text-white truncate">{a.name}</p>
                         <p className="text-[10px] text-white/85 truncate">{a.ownerName}</p>
                         {a.ownerAppointmentCount > 0 && (
@@ -2519,7 +2519,7 @@ export default function DoctorDashboard() {
               <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                 <h2 className="font-semibold text-gray-900 mb-1">🔔 Notifications</h2>
                 <p className="text-xs text-gray-500 mb-4">
-                  Recevez une notification sur cet appareil même quand Animéaux n'est pas ouvert
+                  Recevez une notification sur cet appareil même quand Banimak n'est pas ouvert
                   (nouveau message, RDV, avis...).
                 </p>
                 {pushError && <p className="text-red-500 text-xs mb-3">{pushError}</p>}

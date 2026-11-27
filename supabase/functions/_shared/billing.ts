@@ -224,8 +224,8 @@ export function buildQuoteCheckoutParams(i: QuoteCheckoutInput): URLSearchParams
   // Sans effet tant que la TVA n'est pas appliquée (franchise en base, décidé le 15/10/2026) ; à
   // revoir avec Stripe Tax le jour où le seuil de la franchise est dépassé.
   p.set('line_items[0][price_data][tax_behavior]', 'exclusive')
-  p.set('line_items[0][price_data][product_data][name]', `Abonnement Animéaux — Grand cabinet (${i.maxPractitioners} praticiens)`)
-  p.set('line_items[0][price_data][product_data][description]', "Accès de toute l'équipe du cabinet à l'ensemble des fonctionnalités d'Animéaux")
+  p.set('line_items[0][price_data][product_data][name]', `Abonnement Banimak — Grand cabinet (${i.maxPractitioners} praticiens)`)
+  p.set('line_items[0][price_data][product_data][description]', "Accès de toute l'équipe du cabinet à l'ensemble des fonctionnalités de Banimak")
   p.set('line_items[0][quantity]', '1')
   p.set('success_url', i.successUrl)
   p.set('cancel_url', i.cancelUrl)

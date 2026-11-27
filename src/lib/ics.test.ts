@@ -44,12 +44,12 @@ describe('generateAppointmentIcs', () => {
 
   it('inclut le motif dans la description quand fourni', () => {
     const ics = generateAppointmentIcs({ ...base, reason: 'Vaccination annuelle' })
-    expect(ics).toContain('DESCRIPTION:Motif : Vaccination annuelle\\nPris via Animéaux')
+    expect(ics).toContain('DESCRIPTION:Motif : Vaccination annuelle\\nPris via Banimak')
   })
 
   it('la description ne mentionne que la provenance sans motif', () => {
     const ics = generateAppointmentIcs(base)
-    expect(ics).toContain('DESCRIPTION:Pris via Animéaux')
+    expect(ics).toContain('DESCRIPTION:Pris via Banimak')
   })
 
   it('utilise des fins de ligne CRLF (RFC 5545)', () => {

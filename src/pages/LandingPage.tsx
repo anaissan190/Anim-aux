@@ -69,7 +69,7 @@ export default function LandingPage() {
           </section>
 
           {/* Comment ça marche */}
-          <section className="py-16 px-4 bg-[#FFFAF0]">
+          <section className="py-16 px-4 bg-cream">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-2xl font-bold text-gray-900 text-center mb-10">
                 Comment ça marche ?
@@ -112,11 +112,11 @@ export default function LandingPage() {
               connectés : un patient ou un praticien déjà connecté n'a pas à
               voir cette proposition de création de compte. */}
           {!user && (
-            <section className="py-16 px-4 bg-[#FFFAF0]">
+            <section className="py-16 px-4 bg-cream">
               <div className="max-w-2xl mx-auto text-center">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4">Vous êtes praticien ?</h2>
                 <p className="text-gray-500 mb-6">
-                  Rejoignez Animéaux et gérez votre agenda en ligne. Vos premiers rendez-vous sont offerts.
+                  Rejoignez Banimak et gérez votre agenda en ligne. Vos premiers rendez-vous sont offerts.
                 </p>
                 <Link to="/register?role=doctor" className="btn-primary inline-flex items-center gap-2">
                   Créer mon profil praticien →
@@ -135,19 +135,19 @@ export default function LandingPage() {
           recherche en une carte, double CTA) mais avec les couleurs/polices
           du reste de la refonte plutôt que Fredoka/Nunito et le fond orange.
           Toujours volontairement épuré : rien sous le bloc recherche/CTA. */}
-      <div className="md:hidden min-h-screen bg-[#FFFAF0]">
+      <div className="md:hidden min-h-screen bg-cream">
         {/* "Se connecter" / "Créer un compte" ici, en haut — retiré du bas
             de l'écran (retour d'Anaïs du 07/09/2026). Même ligne que le
             logo (h-12, taille validée), alignés à droite — boutons
             resserrés pour tenir à côté du logo à 375px. */}
         <div className="flex items-center justify-between gap-1.5 px-4 pt-4 pb-1">
-          <img src={logoNavbar} alt="Animéaux" className="h-12 w-auto flex-shrink-0" />
+          <img src={logoNavbar} alt="Banimak" className="h-9 w-auto flex-shrink-0" />
           <div className="flex items-center gap-1 flex-shrink-0">
-            <Link to="/register" className="whitespace-nowrap text-[11px] font-medium text-gray-900 bg-white border border-sand-200 rounded-full px-2 py-1.5">
-              Créer un compte
+            <Link to="/register" className="whitespace-nowrap text-[13px] font-medium text-gray-900 bg-white border border-sand-200 rounded-full px-3 py-2.5">
+              S&apos;inscrire
             </Link>
-            <Link to="/login" className="whitespace-nowrap text-[11px] font-medium text-white bg-sage-500 hover:bg-sage-600 rounded-full px-2 py-1.5 transition-colors">
-              Se connecter
+            <Link to="/login" className="whitespace-nowrap text-[13px] font-medium text-white bg-sage-500 hover:bg-sage-600 rounded-full px-3 py-2.5 transition-colors">
+              Connexion
             </Link>
           </div>
         </div>

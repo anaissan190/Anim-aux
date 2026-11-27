@@ -64,7 +64,7 @@ export default function StayBookPage() {
 
   if (done) {
     return (
-      <div className="min-h-screen bg-[#FFFAF0]">
+      <div className="min-h-screen bg-cream">
         <Navbar />
         <div className="max-w-md mx-auto px-4 py-16">
           <div className="card p-8 text-center" data-testid="stay-sent">
@@ -83,7 +83,7 @@ export default function StayBookPage() {
 
   if (!offersLoading && offers.length === 0) {
     return (
-      <div className="min-h-screen bg-[#FFFAF0]">
+      <div className="min-h-screen bg-cream">
         <Navbar />
         <div className="max-w-md mx-auto px-4 py-16 text-center">
           <p className="text-gray-500 mb-4">{doctorName} ne propose pas de réservation de séjour en ligne pour le moment.</p>
@@ -94,7 +94,7 @@ export default function StayBookPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-5xl mx-auto px-4 py-8">
         <BackButton fallback={`/doctor/${doctorId}`} />

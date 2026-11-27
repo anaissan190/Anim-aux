@@ -68,7 +68,7 @@ export function buildFeedbackEmail(input: FeedbackInput): { subject: string; htm
   const { title, body } = outcomeText(input.outcome)
   const comment = adminComment(input.note)
   const hello = input.firstName?.trim() ? `Bonjour ${escapeHtml(input.firstName.trim())},` : 'Bonjour,'
-  const url = input.reviewsUrl ?? 'https://monanimeaux.fr/dashboard/doctor?tab=avis'
+  const url = input.reviewsUrl ?? 'https://banimak.fr/dashboard/doctor?tab=avis'
 
   const reviewBlock = input.review
     ? `<p style="margin: 18px 0 4px; color: #6b7280; font-size: 13px;">Avis concerné</p>
@@ -84,16 +84,16 @@ export function buildFeedbackEmail(input: FeedbackInput): { subject: string; htm
     : ''
 
   const commentBlock = comment
-    ? `<p style="margin: 18px 0 4px; color: #6b7280; font-size: 13px;">Le message de l'équipe Animéaux</p>
-       <p style="background: #fff6e6; border-radius: 10px; padding: 12px 16px; margin: 0; white-space: pre-wrap;">${escapeHtml(comment)}</p>`
+    ? `<p style="margin: 18px 0 4px; color: #6b7280; font-size: 13px;">Le message de l'équipe Banimak</p>
+       <p style="background: #e6f1bf; border-radius: 10px; padding: 12px 16px; margin: 0; white-space: pre-wrap;">${escapeHtml(comment)}</p>`
     : ''
 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
       <div style="text-align: center; margin-bottom: 16px;">
-        <img src="https://monanimeaux.fr/pwa-192.png" width="56" height="56" alt="Animéaux" style="border-radius: 14px; display: inline-block;" />
+        <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
       </div>
-      <h2 style="color: #d9670b;">Retour sur votre signalement</h2>
+      <h2 style="color: #14281f;">Retour sur votre signalement</h2>
       <p>${hello}</p>
       <p>Vous nous avez signalé un avis sur votre fiche. Voici la suite donnée :</p>
       <p style="margin: 14px 0 4px; font-weight: bold;">${escapeHtml(title)}</p>
@@ -102,12 +102,12 @@ export function buildFeedbackEmail(input: FeedbackInput): { subject: string; htm
       ${reviewBlock}
       ${reasonBlock}
       <p style="margin-top: 22px;">
-        <a href="${escapeHtml(url)}" style="background: #d9670b; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
+        <a href="${escapeHtml(url)}" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
           Voir mes avis
         </a>
       </p>
-      <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Animéaux — Votre animal, notre priorité.</p>
+      <p style="color: #6b7280; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
     </div>
   `
-  return { subject: "Votre signalement d'avis : retour d'Animéaux", html }
+  return { subject: "Votre signalement d'avis : retour de Banimak", html }
 }

@@ -101,7 +101,7 @@ export default function StaysPage() {
   const nameOf = (s: (typeof stays)[number]) => `${s.profiles?.first_name ?? ''} ${s.profiles?.last_name ?? ''}`.trim() || 'Client'
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-5xl mx-auto px-4 py-8">
         <BackButton fallback="/dashboard/doctor?tab=tarifs" />

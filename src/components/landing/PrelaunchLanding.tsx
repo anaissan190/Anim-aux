@@ -27,7 +27,7 @@ export default function PrelaunchLanding({ launchDate }: { launchDate: string | 
           </span>
           <h1 className="text-3xl sm:text-5xl font-bold text-gray-900 leading-tight mb-4">
             Rejoignez les premiers praticiens<br />
-            <span className="text-sage-600">d&apos;Animéaux</span>
+            <span className="text-sage-600">de Banimak</span>
           </h1>
           <p className="text-base sm:text-lg text-gray-500 mb-8 max-w-xl mx-auto">
             Créez votre profil dès maintenant, préparez votre agenda et soyez prêt le jour de l&apos;ouverture aux
@@ -40,7 +40,7 @@ export default function PrelaunchLanding({ launchDate }: { launchDate: string | 
         </div>
       </section>
 
-      <section className="py-14 px-4 bg-[#FFFAF0]">
+      <section className="py-14 px-4 bg-cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-900 text-center mb-10">Comment ça marche ?</h2>
           <div className="grid sm:grid-cols-3 gap-8">
@@ -81,7 +81,7 @@ export default function PrelaunchLanding({ launchDate }: { launchDate: string | 
         </div>
       </section>
 
-      <section className="py-14 px-4 bg-[#FFFAF0] text-center">
+      <section className="py-14 px-4 bg-cream text-center">
         <h2 className="text-2xl font-bold text-gray-900 mb-5">Prêt à faire partie des premiers ?</h2>
         <Link to="/register?role=doctor" className="btn-primary inline-block">Je me pré-inscris</Link>
       </section>

@@ -20,7 +20,7 @@ export default function ClinicPage() {
   const isLoading = clinicLoading || teamLoading
 
   if (isLoading) return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 py-8 animate-pulse space-y-4">
         <div className="h-32 bg-gray-200 rounded-2xl" />
@@ -30,7 +30,7 @@ export default function ClinicPage() {
   )
 
   if (!clinic) return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 py-16 text-center">
         <p className="text-gray-500">Cabinet introuvable.</p>
@@ -40,7 +40,7 @@ export default function ClinicPage() {
   )
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 py-8">
         <BackButton fallback="/search" />

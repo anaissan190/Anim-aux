@@ -1,5 +1,9 @@
 {
-	"appId": "fr.monanimeaux.app",
-	"appName": "Animéaux",
-	"webDir": "dist"
+	"appId": "fr.banimak.app",
+	"appName": "Banimak",
+	"webDir": "dist",
+	"ios": {
+		"contentInset": "automatic",
+		"backgroundColor": "#F4F7EC"
+	}
 }

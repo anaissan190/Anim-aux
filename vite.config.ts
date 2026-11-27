@@ -17,14 +17,14 @@ export default defineConfig({
       filename: 'sw.ts',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'Animéaux',
-        short_name: 'Animéaux',
+        name: 'Banimak',
+        short_name: 'Banimak',
         description: "Trouvez un praticien du secteur animalier et prenez rendez-vous en ligne",
         lang: 'fr',
         start_url: '/',
         display: 'standalone',
-        background_color: '#ffffff',
-        theme_color: '#F2820F',
+        background_color: '#F4F7EC',
+        theme_color: '#14281F',
         icons: [
           { src: '/pwa-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/pwa-512.png', sizes: '512x512', type: 'image/png' },

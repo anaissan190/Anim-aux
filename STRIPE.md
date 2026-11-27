@@ -18,14 +18,14 @@ Ne jamais coller une clé Stripe dans une conversation, un fichier du projet ou 
 ## 2. Créer les deux produits (Catalogue de produits → Ajouter un produit)
 | Produit | Prix | Facturation | Taxe |
 |---|---|---|---|
-| Abonnement Animéaux | 39,90 € | Récurrent, **mensuel** | **Hors taxe** (« exclusive ») |
-| Abonnement cabinet Animéaux | 95,90 € | Récurrent, **mensuel** | **Hors taxe** (« exclusive ») |
+| Abonnement Banimak | 39,90 € | Récurrent, **mensuel** | **Hors taxe** (« exclusive ») |
+| Abonnement cabinet Banimak | 95,90 € | Récurrent, **mensuel** | **Hors taxe** (« exclusive ») |
 
 Après création, ouvre chaque produit et **copie l'identifiant du prix** (il commence par `price_`). Il t'en faut deux.
 
 ## 3. Configurer le portail client (Paramètres → Facturation → Portail client)
 - Activer : **mettre à jour le moyen de paiement**, **voir l'historique des factures**, **résilier l'abonnement** (résiliation **à la fin de la période**).
-- Renseigner les liens vers les conditions générales (`https://monanimeaux.fr/cgu`) et la politique de confidentialité (`https://monanimeaux.fr/confidentialite`).
+- Renseigner les liens vers les conditions générales (`https://banimak.fr/cgu`) et la politique de confidentialité (`https://banimak.fr/confidentialite`).
 
 ## 4. Créer le point de réception des événements (Développeurs → Webhooks → Ajouter un endpoint)
 - **URL** : `https://agjuakrtqfddkfoocbof.supabase.co/functions/v1/stripe-webhook`
@@ -39,8 +39,8 @@ Supabase → **Edge Functions → Secrets** → ajouter ces secrets :
 |---|---|
 | `STRIPE_SECRET_KEY` | la clé secrète de test (`sk_test_…`, Développeurs → Clés API) |
 | `STRIPE_WEBHOOK_SECRET` | le secret de signature de l'étape 4 (`whsec_…`) |
-| `STRIPE_PRICE_PRO` | l'identifiant du prix « Abonnement Animéaux » (`price_…`) |
-| `STRIPE_PRICE_CABINET` | l'identifiant du prix « Abonnement cabinet Animéaux » (`price_…`) |
+| `STRIPE_PRICE_PRO` | l'identifiant du prix « Abonnement Banimak » (`price_…`) |
+| `STRIPE_PRICE_CABINET` | l'identifiant du prix « Abonnement cabinet Banimak » (`price_…`) |
 
 Facultatif, **seulement une fois la TVA confirmée avec le comptable et Stripe Tax configuré** : `STRIPE_AUTOMATIC_TAX` = `true`.
 Les fonctions lisent ces secrets à chaque appel : pas besoin de redéployer.

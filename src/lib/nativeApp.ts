@@ -4,8 +4,8 @@
 // « capacitor://localhost » : un lien d'email construit dessus ne mènerait nulle part.
 import { Capacitor } from '@capacitor/core'
 
-export const WEB_ORIGIN = 'https://monanimeaux.fr'
-export const NATIVE_SCHEME = 'fr.monanimeaux.app://'
+export const WEB_ORIGIN = 'https://banimak.fr'
+export const NATIVE_SCHEME = 'fr.banimak.app://'
 
 export function isNativeApp(): boolean {
   return Capacitor.isNativePlatform()

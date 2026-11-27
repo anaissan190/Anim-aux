@@ -18,7 +18,7 @@ const pin = (color: string) => L.divIcon({
     <circle cx="15" cy="15" r="5.5" fill="white"/></svg>`,
   iconSize: [30, 40], iconAnchor: [15, 40], popupAnchor: [0, -36],
 })
-const ICONS = { doctor: pin('#f2820f'), clinic: pin('#4d7c0f') }
+const ICONS = { doctor: pin('#14281f'), clinic: pin('#6f9a52') }
 
 // Recadre la carte sur l'ensemble des points à chaque changement de résultats.
 function FitBounds({ points }: { points: MapPoint[] }) {

@@ -86,7 +86,7 @@ describe('extractSubscriptionState', () => {
 describe('buildCheckoutParams', () => {
   const input = {
     customerId: 'cus_1', priceId: 'price_pro', kind: 'doctor' as const, targetId: 'doc-1', userId: 'u-1',
-    successUrl: 'https://monanimeaux.fr/abonnement?paiement=succes', cancelUrl: 'https://monanimeaux.fr/abonnement?paiement=annule',
+    successUrl: 'https://banimak.fr/abonnement?paiement=succes', cancelUrl: 'https://banimak.fr/abonnement?paiement=annule',
   }
 
   it("crée un abonnement pour le bon client et le bon prix, en français", () => {
@@ -252,7 +252,7 @@ describe('buildQuoteCheckoutParams', () => {
     expect(p.get('line_items[0][price_data][currency]')).toBe('eur')
     expect(p.get('line_items[0][price_data][recurring][interval]')).toBe('month')
     expect(p.get('line_items[0][price_data][tax_behavior]')).toBe('exclusive')
-    expect(p.get('line_items[0][price_data][product_data][name]')).toBe('Abonnement Animéaux — Grand cabinet (8 praticiens)')
+    expect(p.get('line_items[0][price_data][product_data][name]')).toBe('Abonnement Banimak — Grand cabinet (8 praticiens)')
     expect(p.get('line_items[0][quantity]')).toBe('1')
     expect(p.has('line_items[0][price]')).toBe(false)
   })

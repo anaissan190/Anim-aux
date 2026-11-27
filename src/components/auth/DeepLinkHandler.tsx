@@ -1,6 +1,6 @@
 // src/components/auth/DeepLinkHandler.tsx
 // Dans l'application native uniquement : reçoit les liens d'email
-// (fr.monanimeaux.app://…) et établit la session, comme detectSessionInUrl le
+// (fr.banimak.app://…) et établit la session, comme detectSessionInUrl le
 // fait sur le web. Ne rend rien.
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'

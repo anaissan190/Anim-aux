@@ -32,7 +32,7 @@ export default function LegalPage() {
   const fallback = new URLSearchParams(location.search).get('from') === 'register' ? '/register' : '/'
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-2xl mx-auto px-4 py-8">
         <BackButton fallback={fallback} />
@@ -66,7 +66,7 @@ export default function LegalPage() {
             Supabase Inc. — base de données hébergée dans l'Union européenne (Francfort, Allemagne) — supabase.com
           </p>
           <p>
-            Animéaux est une plateforme de mise en relation : les praticiens inscrits exercent sous leur propre responsabilité, voir les Conditions Générales d'Utilisation ci-dessous.
+            Banimak est une plateforme de mise en relation : les praticiens inscrits exercent sous leur propre responsabilité, voir les Conditions Générales d'Utilisation ci-dessous.
           </p>
         </div>
 
@@ -79,10 +79,10 @@ export default function LegalPage() {
           <section>
             <h2 className="font-semibold text-gray-900 mb-2">1. Objet</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Les présentes Conditions Générales d'Utilisation (ci-après « CGU ») ont pour objet de définir les modalités et conditions d'utilisation de la plateforme Animéaux (ci-après « la Plateforme »), accessible à l'adresse monanimeaux.fr, éditée par Anaïs SAN BIAGIO, entrepreneur individuel, dont le siège est situé 169 avenue Vauban, 93190 Livry-Gargan, immatriculée sous le SIRET 107 512 907 00018.
+              Les présentes Conditions Générales d'Utilisation (ci-après « CGU ») ont pour objet de définir les modalités et conditions d'utilisation de la plateforme Banimak (ci-après « la Plateforme »), accessible à l'adresse banimak.fr, éditée par Anaïs SAN BIAGIO, entrepreneur individuel, dont le siège est situé 169 avenue Vauban, 93190 Livry-Gargan, immatriculée sous le SIRET 107 512 907 00018.
             </p>
             <p className="text-sm text-gray-600 leading-relaxed mt-2">
-              Animéaux est une plateforme de mise en relation entre propriétaires d'animaux et praticiens du secteur animalier (vétérinaires, ostéopathes, toiletteurs, éducateurs canins, et autres professions listées sur la Plateforme), permettant la recherche de praticiens, la prise de rendez-vous en ligne et le suivi du dossier de santé des animaux.
+              Banimak est une plateforme de mise en relation entre propriétaires d'animaux et praticiens du secteur animalier (vétérinaires, ostéopathes, toiletteurs, éducateurs canins, et autres professions listées sur la Plateforme), permettant la recherche de praticiens, la prise de rendez-vous en ligne et le suivi du dossier de santé des animaux.
             </p>
             <p className="text-sm text-gray-600 leading-relaxed mt-2">
               Toute utilisation de la Plateforme implique l'acceptation pleine et entière des présentes CGU.
@@ -90,15 +90,15 @@ export default function LegalPage() {
           </section>
 
           <section>
-            <h2 className="font-semibold text-gray-900 mb-2">2. Rôle d'Animéaux</h2>
+            <h2 className="font-semibold text-gray-900 mb-2">2. Rôle d'Banimak</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Animéaux est un intermédiaire technique de mise en relation. <strong>Animéaux n'est pas praticien, ne dispense aucun soin, conseil médical ou vétérinaire, et n'intervient pas dans la relation contractuelle entre le propriétaire de l'animal et le praticien choisi.</strong>
+              Banimak est un intermédiaire technique de mise en relation. <strong>Banimak n'est pas praticien, ne dispense aucun soin, conseil médical ou vétérinaire, et n'intervient pas dans la relation contractuelle entre le propriétaire de l'animal et le praticien choisi.</strong>
             </p>
             <p className="text-sm text-gray-600 leading-relaxed mt-2">
               Chaque praticien inscrit sur la Plateforme est seul responsable de la qualité, de la conformité réglementaire et de l'exécution des prestations qu'il propose, ainsi que des informations qu'il renseigne sur son profil (qualifications, tarifs, disponibilités).
             </p>
             <p className="text-sm text-gray-600 leading-relaxed mt-2">
-              Animéaux ne garantit pas la disponibilité effective d'un praticien, ni l'exactitude des informations qu'il publie, mais met en place des mécanismes raisonnables de vérification et de signalement (article 6).
+              Banimak ne garantit pas la disponibilité effective d'un praticien, ni l'exactitude des informations qu'il publie, mais met en place des mécanismes raisonnables de vérification et de signalement (article 6).
             </p>
           </section>
 
@@ -120,7 +120,7 @@ export default function LegalPage() {
           <section>
             <h2 className="font-semibold text-gray-900 mb-2">4. Prise de rendez-vous</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La prise de rendez-vous via la Plateforme constitue un engagement entre le propriétaire de l'animal et le praticien concerné. Les conditions d'annulation, de retard ou d'absence sont celles définies par le praticien ; Animéaux ne s'interpose pas dans ces relations, sauf en cas de manquement aux présentes CGU.
+              La prise de rendez-vous via la Plateforme constitue un engagement entre le propriétaire de l'animal et le praticien concerné. Les conditions d'annulation, de retard ou d'absence sont celles définies par le praticien ; Banimak ne s'interpose pas dans ces relations, sauf en cas de manquement aux présentes CGU.
             </p>
           </section>
 
@@ -137,24 +137,24 @@ export default function LegalPage() {
           <section>
             <h2 className="font-semibold text-gray-900 mb-2">6. Signalement et modération</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Tout utilisateur peut signaler un contenu, un profil ou un comportement contraire aux présentes CGU via le bouton « Signaler » disponible sous chaque avis et sur chaque fiche praticien, examiné par l'équipe de modération d'Animéaux. Animéaux se réserve le droit de suspendre ou supprimer tout compte ou contenu en cas de manquement manifeste.
+              Tout utilisateur peut signaler un contenu, un profil ou un comportement contraire aux présentes CGU via le bouton « Signaler » disponible sous chaque avis et sur chaque fiche praticien, examiné par l'équipe de modération d'Banimak. Banimak se réserve le droit de suspendre ou supprimer tout compte ou contenu en cas de manquement manifeste.
             </p>
           </section>
 
           <section>
             <h2 className="font-semibold text-gray-900 mb-2">7. Abonnement des praticiens</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L'inscription, la présence d'une fiche dans la recherche et la consultation des avis sont gratuites. Les fonctionnalités de gestion de l'activité (réservation en ligne, agenda et rappels, messagerie avec les patients, dossiers des animaux, statistiques) sont offertes pour les premiers rendez-vous pris via l'application, puis réservées aux praticiens abonnés. Les patients ne paient jamais Animéaux.
+              L'inscription, la présence d'une fiche dans la recherche et la consultation des avis sont gratuites. Les fonctionnalités de gestion de l'activité (réservation en ligne, agenda et rappels, messagerie avec les patients, dossiers des animaux, statistiques) sont offertes pour les premiers rendez-vous pris via l'application, puis réservées aux praticiens abonnés. Les patients ne paient jamais Banimak.
             </p>
             <ul className="text-sm text-gray-600 leading-relaxed mt-2 list-disc list-inside space-y-1">
               <li><strong>Abonnement individuel</strong> — {PLAN_OFFERS.pro.priceHt} € par mois.</li>
               <li><strong>Abonnement cabinet</strong> — {PLAN_OFFERS.cabinet.priceHt} € par mois, pour un cabinet comptant jusqu'à 5 praticiens. Les accès de secrétariat ne sont pas comptés. L'abonnement est souscrit et géré par le créateur du cabinet. Au-delà de 5 praticiens, une offre sur mesure est étudiée au cas par cas : une demande de devis se fait depuis la page « Mon abonnement » ou par email à {CONTACT_EMAIL}.</li>
             </ul>
             <p className="text-sm text-gray-600 leading-relaxed mt-2">
-              <strong>Prix et taxes.</strong> Les prix sont ceux payés par l'abonné : {VAT_NOTE}. Si Animéaux devient redevable de la TVA (dépassement du seuil de la franchise), elle s'ajoutera au prix à compter de la date où elle est due, après information de l'abonné par email. Animéaux peut modifier ses tarifs ; toute modification ne s'applique qu'aux périodes suivant l'information donnée à l'abonné par email, qui peut résilier avant son application.
+              <strong>Prix et taxes.</strong> Les prix sont ceux payés par l'abonné : {VAT_NOTE}. Si Banimak devient redevable de la TVA (dépassement du seuil de la franchise), elle s'ajoutera au prix à compter de la date où elle est due, après information de l'abonné par email. Banimak peut modifier ses tarifs ; toute modification ne s'applique qu'aux périodes suivant l'information donnée à l'abonné par email, qui peut résilier avant son application.
             </p>
             <p className="text-sm text-gray-600 leading-relaxed mt-2">
-              <strong>Souscription et paiement.</strong> L'abonnement n'est proposé qu'une fois le dossier du praticien validé par Animéaux : aucun paiement n'est demandé avant cette validation. Il est payé par carte bancaire, mensuellement et à l'avance, via le prestataire de paiement Stripe ; Animéaux ne voit ni ne conserve les données de carte. L'abonnement démarre à la confirmation du paiement et se renouvelle automatiquement chaque mois jusqu'à sa résiliation. Les factures sont disponibles depuis la page « Mon abonnement ».
+              <strong>Souscription et paiement.</strong> L'abonnement n'est proposé qu'une fois le dossier du praticien validé par Banimak : aucun paiement n'est demandé avant cette validation. Il est payé par carte bancaire, mensuellement et à l'avance, via le prestataire de paiement Stripe ; Banimak ne voit ni ne conserve les données de carte. L'abonnement démarre à la confirmation du paiement et se renouvelle automatiquement chaque mois jusqu'à sa résiliation. Les factures sont disponibles depuis la page « Mon abonnement ».
             </p>
             <p className="text-sm text-gray-600 leading-relaxed mt-2">
               <strong>Résiliation.</strong> L'abonné peut résilier à tout moment depuis la page « Mon abonnement ». La résiliation prend effet à la fin de la période déjà payée : les fonctionnalités restent accessibles jusqu'à cette date, puis le compte revient à l'offre gratuite. Aucune période commencée n'est remboursée au prorata.
@@ -180,14 +180,14 @@ export default function LegalPage() {
           <section>
             <h2 className="font-semibold text-gray-900 mb-2">9. Responsabilité et disponibilité du service</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Animéaux met en œuvre les moyens raisonnables pour assurer l'accès et le bon fonctionnement de la Plateforme, sans garantie de continuité absolue. Animéaux ne saurait être tenu responsable des dommages résultant de l'utilisation de la Plateforme, ni des actes ou omissions des praticiens ou des autres utilisateurs.
+              Banimak met en œuvre les moyens raisonnables pour assurer l'accès et le bon fonctionnement de la Plateforme, sans garantie de continuité absolue. Banimak ne saurait être tenu responsable des dommages résultant de l'utilisation de la Plateforme, ni des actes ou omissions des praticiens ou des autres utilisateurs.
             </p>
           </section>
 
           <section>
             <h2 className="font-semibold text-gray-900 mb-2">10. Évolution des CGU</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Animéaux se réserve le droit de modifier les présentes CGU à tout moment. Les utilisateurs seront informés de toute modification substantielle par email. La poursuite de l'utilisation après modification vaut acceptation des nouvelles CGU.
+              Banimak se réserve le droit de modifier les présentes CGU à tout moment. Les utilisateurs seront informés de toute modification substantielle par email. La poursuite de l'utilisation après modification vaut acceptation des nouvelles CGU.
             </p>
           </section>
 
@@ -208,7 +208,7 @@ export default function LegalPage() {
           <section>
             <h2 className="font-semibold text-gray-900 mb-2">1. Responsable du traitement</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le responsable du traitement des données à caractère personnel collectées sur Animéaux est Anaïs SAN BIAGIO (entrepreneur individuel, SIRET 107 512 907 00018), 169 avenue Vauban, 93190 Livry-Gargan, contactable à {CONTACT_EMAIL}.
+              Le responsable du traitement des données à caractère personnel collectées sur Banimak est Anaïs SAN BIAGIO (entrepreneur individuel, SIRET 107 512 907 00018), 169 avenue Vauban, 93190 Livry-Gargan, contactable à {CONTACT_EMAIL}.
             </p>
           </section>
 
@@ -260,7 +260,7 @@ export default function LegalPage() {
           <section>
             <h2 className="font-semibold text-gray-900 mb-2">4. Destinataires des données</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Les données d'un utilisateur ne sont accessibles qu'à : l'utilisateur lui-même ; le ou les praticiens avec lesquels un rendez-vous maintenu (confirmé ou terminé) existe, pour le dossier de l'animal concerné, tant que ce rendez-vous date de moins d'un an — l'accès est retiré en cas d'annulation d'un premier rendez-vous, ou après un an sans nouveau rendez-vous ; un praticien à qui le propriétaire a accepté de transmettre le dossier, pour cet animal uniquement ; les membres d'un même cabinet, pour le suivi partagé de la patientèle ; le personnel d'Animéaux en cas de nécessité.
+              Les données d'un utilisateur ne sont accessibles qu'à : l'utilisateur lui-même ; le ou les praticiens avec lesquels un rendez-vous maintenu (confirmé ou terminé) existe, pour le dossier de l'animal concerné, tant que ce rendez-vous date de moins d'un an — l'accès est retiré en cas d'annulation d'un premier rendez-vous, ou après un an sans nouveau rendez-vous ; un praticien à qui le propriétaire a accepté de transmettre le dossier, pour cet animal uniquement ; les membres d'un même cabinet, pour le suivi partagé de la patientèle ; le personnel d'Banimak en cas de nécessité.
             </p>
             <p className="text-sm text-gray-600 leading-relaxed mt-2">
               Les données ne sont ni vendues, ni louées, ni utilisées à des fins publicitaires par des tiers.
@@ -270,7 +270,7 @@ export default function LegalPage() {
           <section>
             <h2 className="font-semibold text-gray-900 mb-2">5. Sous-traitants techniques</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Animéaux fait appel à : <strong>Supabase</strong> (base de données, authentification, stockage des fichiers — hébergé dans l'Union européenne, région Frankfurt) ; <strong>Vercel</strong> (hébergement du site — États-Unis) ; <strong>Stripe</strong> (paiement des abonnements des praticiens — reçoit les données de carte, le nom, l'adresse de facturation et l'email du praticien abonné ; Animéaux ne conserve que l'identifiant client Stripe et l'état de l'abonnement) ; <strong>Resend</strong> (envoi des emails — société américaine) ; <strong>OVH</strong> (envoi des SMS de rendez-vous — société française, reçoit le numéro de téléphone et le texte du message) ; <strong>Cloudflare</strong> (protection anti-robots « Turnstile » aux formulaires de connexion et d'inscription — reçoit des informations techniques du navigateur dont l'adresse IP) ; <strong>Sentry</strong> (suivi des erreurs techniques — société américaine, reçoit des informations techniques sur l'erreur et l'appareil) ; <strong>CARTO</strong> et <strong>OpenStreetMap</strong> (fonds de carte — reçoivent l'adresse IP du visiteur lors de l'affichage d'une carte) ; et l'<strong>API Adresse</strong> du service public français (localisation des adresses de cabinets, qui ne reçoit que l'adresse saisie). Ces prestataires agissent comme sous-traitants au sens du RGPD ; les transferts hors Union européenne s'appuient sur les garanties prévues par le RGPD (clauses contractuelles types ou décision d'adéquation).
+              Banimak fait appel à : <strong>Supabase</strong> (base de données, authentification, stockage des fichiers — hébergé dans l'Union européenne, région Frankfurt) ; <strong>Vercel</strong> (hébergement du site — États-Unis) ; <strong>Stripe</strong> (paiement des abonnements des praticiens — reçoit les données de carte, le nom, l'adresse de facturation et l'email du praticien abonné ; Banimak ne conserve que l'identifiant client Stripe et l'état de l'abonnement) ; <strong>Resend</strong> (envoi des emails — société américaine) ; <strong>OVH</strong> (envoi des SMS de rendez-vous — société française, reçoit le numéro de téléphone et le texte du message) ; <strong>Cloudflare</strong> (protection anti-robots « Turnstile » aux formulaires de connexion et d'inscription — reçoit des informations techniques du navigateur dont l'adresse IP) ; <strong>Sentry</strong> (suivi des erreurs techniques — société américaine, reçoit des informations techniques sur l'erreur et l'appareil) ; <strong>CARTO</strong> et <strong>OpenStreetMap</strong> (fonds de carte — reçoivent l'adresse IP du visiteur lors de l'affichage d'une carte) ; et l'<strong>API Adresse</strong> du service public français (localisation des adresses de cabinets, qui ne reçoit que l'adresse saisie). Ces prestataires agissent comme sous-traitants au sens du RGPD ; les transferts hors Union européenne s'appuient sur les garanties prévues par le RGPD (clauses contractuelles types ou décision d'adéquation).
             </p>
           </section>
 
@@ -320,11 +320,11 @@ export default function LegalPage() {
         <h1 id="engagement" className="text-2xl font-bold text-gray-900 mb-1 scroll-mt-24">
           Engagement bien-être animal
         </h1>
-        <p className="text-sm text-gray-400 mb-8">Accepté par tout praticien à l'inscription sur Animéaux.</p>
+        <p className="text-sm text-gray-400 mb-8">Accepté par tout praticien à l'inscription sur Banimak.</p>
 
         <div className="card p-6 space-y-4">
           <p className="text-sm text-gray-600 leading-relaxed">
-            En rejoignant Animéaux, chaque praticien s'engage à :
+            En rejoignant Banimak, chaque praticien s'engage à :
           </p>
           <ol className="text-sm text-gray-600 leading-relaxed list-decimal list-inside space-y-2">
             {ETHICS_CHARTER_CLAUSES.map(clause => <li key={clause}>{clause}</li>)}

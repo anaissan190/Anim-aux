@@ -77,7 +77,7 @@ describe('buildFeedbackEmail', () => {
     expect(buildFeedbackEmail({ ...base, note: 'Avis supprimé' }).html).not.toContain("Le message de l'équipe")
     expect(buildFeedbackEmail({ ...base, note: '' }).html).not.toContain("Le message de l'équipe")
     const withNote = buildFeedbackEmail({ ...base, note: 'Merci pour votre vigilance.' }).html
-    expect(withNote).toContain("Le message de l'équipe Animéaux")
+    expect(withNote).toContain("Le message de l'équipe Banimak")
     expect(withNote).toContain('Merci pour votre vigilance.')
   })
 

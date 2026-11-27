@@ -225,8 +225,8 @@ export default function AnimalHealthPage() {
     setRecordForm(f => f.professional_name ? f : { ...f, professional_name: doctorName })
   }, [isDoctor, doctorName])
 
-  if (isLoading) return <div className="min-h-screen bg-[#FFFAF0]"><Navbar /><div className="flex items-center justify-center h-64"><p className="text-gray-400">Chargement...</p></div></div>
-  if (!animal) return <div className="min-h-screen bg-[#FFFAF0]"><Navbar /><div className="flex items-center justify-center h-64"><p className="text-gray-400">Animal introuvable</p></div></div>
+  if (isLoading) return <div className="min-h-screen bg-cream"><Navbar /><div className="flex items-center justify-center h-64"><p className="text-gray-400">Chargement...</p></div></div>
+  if (!animal) return <div className="min-h-screen bg-cream"><Navbar /><div className="flex items-center justify-center h-64"><p className="text-gray-400">Animal introuvable</p></div></div>
 
   const lastWeight = weights.length > 0 ? weights[weights.length - 1] : null
   // `care_items` est trié par date_administered décroissante (voir
@@ -380,7 +380,7 @@ export default function AnimalHealthPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0]">
+    <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 py-8">
 
