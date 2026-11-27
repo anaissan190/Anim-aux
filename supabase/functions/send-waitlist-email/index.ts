@@ -10,6 +10,16 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
+// title et body viennent de la notification : on les échappe avant de les mettre dans le HTML.
+function escapeHtml(input: string) {
+  return input
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
   Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -87,8 +97,8 @@ Deno.serve(async (req) => {
       <div style="text-align: center; margin-bottom: 16px;">
         <img src="https://banimak.fr/pwa-192.png" width="56" height="56" alt="Banimak" style="border-radius: 14px; display: inline-block;" />
       </div>
-      <h2 style="color: #14281f;">${notification.title} 🐾</h2>
-      <p>${notification.body}</p>
+      <h2 style="color: #14281f;">${escapeHtml(notification.title ?? '')} 🐾</h2>
+      <p>${escapeHtml(notification.body ?? '')}</p>
       <p style="margin-top: 20px;">
         <a href="https://banimak.fr/search" style="background: #14281f; color: #fff; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 500;">
           Voir les disponibilités

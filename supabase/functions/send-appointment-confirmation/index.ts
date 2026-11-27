@@ -163,6 +163,7 @@ Deno.serve(async (req) => {
     const patientEmail = (appt.patient as any)?.email
     const doctorProfile = (appt.doctors as any)?.profiles
     const doctorSpecialties = (appt.doctors as any)?.specialties ?? []
+    const doctorSpecialty = doctorSpecialties.join(', ')
     // "Dr" est un titre réservé aux vétérinaires (seul métier de la liste
     // practitionerTypes.ts habilité à le porter) — un comportementaliste,
     // un toiletteur ou un éducateur canin n'est jamais un docteur. Dupliqué

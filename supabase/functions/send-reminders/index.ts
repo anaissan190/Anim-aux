@@ -200,6 +200,7 @@ Deno.serve(async (req) => {
     const patientEmail = (appt.patient as any)?.email
     const doctorProfile = (appt.doctors as any)?.profiles
     const doctorSpecialties = (appt.doctors as any)?.specialties ?? []
+    const doctorSpecialty = doctorSpecialties.join(', ')
     // "Dr" réservé aux vétérinaires (voir practitionerTypes.ts côté front,
     // dupliqué ici comme le reste de ce fichier n'important pas src/). Un
     // praticien peut cumuler plusieurs métiers depuis le 23/09/2026.
@@ -289,7 +290,7 @@ Deno.serve(async (req) => {
     .from('care_items')
     .select(`
       id, name, care_type, next_due_date, animal_id,
-      animals!inner(name, owner:users!owner_id(email, profiles(first_name, last_name, phone)))
+      animals!inner(name, owner_id, owner:users!owner_id(email, profiles(first_name, last_name, phone)))
     `)
     .not('next_due_date', 'is', null)
     .is('reminder_sent_at', null)
