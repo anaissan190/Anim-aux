@@ -226,12 +226,12 @@ Deno.serve(async (req) => {
             ${appt.reason ? `<li><strong>Motif :</strong> ${escapeHtml(appt.reason)}</li>` : ''}
             ${price ? `<li><strong>Tarif :</strong> ${price} €</li>` : ''}
           </ul>
-          <p style="margin-top: 20px;">
+          <p>Prenez soin de vous et de votre compagnon d'ici là 🐾</p>
+          <p style="margin: 24px 0;">
             <a href="https://banimak.fr/rendez-vous" style="background: #14281f; color: #fff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 500;">
               Voir mes rendez-vous
             </a>
           </p>
-          <p>Prenez soin de vous et de votre compagnon d'ici là 🐾</p>
           <p style="color: #566a5c; font-size: 13px; margin-top: 24px;">Banimak — Votre animal, notre priorité.</p>
         </div>
       `
