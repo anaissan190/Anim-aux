@@ -163,7 +163,7 @@ Le code est prêt sur la branche `rebrand-banimak` (identité visuelle, nom affi
 6. [ ] **Stripe** : liens CGU / confidentialité de la page de paiement (voir `STRIPE.md`), nom de l'entreprise affiché sur le reçu.
 7. [ ] **Supabase → modèles d'emails** (confirmation d'inscription, mot de passe oublié) : recoller `supabase/email-templates/*.html` (nouveau nom, couleur, logo).
 8. [ ] **Emails d'envoi (Resend) et boîte de contact** : `contact.animeaux@gmail.com` et l'expéditeur `EMAIL_FROM` restent pour l'instant (à revoir une fois une adresse en `@banimak.fr` créée ; vérifier alors le domaine chez Resend).
-9. [ ] **SMS OVH** : expéditeur « MonAnimeaux » à faire valider au nom « Banimak » (le texte des SMS dit déjà Banimak).
+9. [x] **SMS OVH** : expéditeur « Banimak » validé par OVH ; secret Supabase `OVH_SMS_SENDER` passé à `Banimak` le 30/11/2026 (à contrôler avec le premier vrai SMS).
 10. [ ] **Mentions légales, CGU, confidentialité** (`LegalPage.tsx`) : nom de l'entreprise et adresse du site, quand le changement de nom est officiel.
 11. [ ] **UptimeRobot** : moniteur sur `banimak.fr`.
 12. [ ] **Stores** : le nom d'affichage est déjà Banimak ; l'identifiant est devenu `fr.banimak.app` (changé le 27/11/2026, avant toute publication : à créer tel quel chez Apple et Google ; ajouter `fr.banimak.app://**` aux Redirect URLs de Supabase si l'ancien schéma y figurait).
