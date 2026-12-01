@@ -156,7 +156,7 @@ Une fonction (`purge-orphan-files`) supprime chaque dimanche les fichiers de sto
 Terminé : site et application publiés sous Banimak sur `banimak.fr` le 27/11/2026. Le suivi détaillé (et ce qui reste) est dans le tableau « Changement de nom – Banimak (à jour) ».
 
 1. [x] **OVH → DNS de `banimak.fr`** (fait le 27/11/2026) : A `216.198.79.1` chez Vercel, CNAME pour `www`.
-2. [ ] **Vercel → Domains** : `banimak.fr` et `www.banimak.fr` ajoutés ; `www.monanimeaux.fr` redirige en 308 vers `banimak.fr`, mais `monanimeaux.fr` (sans www) répond encore 307 (contrôle du 01/12/2026) : à passer en 308 dans Vercel.
+2. [x] **Vercel → Domains** (fait le 01/12/2026) : `banimak.fr` et `www.banimak.fr` ajoutés ; `monanimeaux.fr` et `www.monanimeaux.fr` redirigent en 308 vers `banimak.fr`, chemins conservés (vérifié le 01/12). Vercel affiche encore « DNS Change Recommended » sur les anciens domaines : facultatif.
 3. [x] **Supabase → Authentication → URL Configuration** (fait le 30/11/2026) : *Site URL* = `https://banimak.fr`, anciennes URL retirées ; `fr.banimak.app://**` ajouté le 01/12/2026 pour l'application.
 4. [x] **Cloudflare Turnstile** (fait le 30/11/2026) : `banimak.fr` ajouté aux domaines autorisés du widget.
 5. [x] **Supabase → Edge Functions → Secrets** (fait le 27/11/2026) : `APP_URL` = `https://banimak.fr`.
