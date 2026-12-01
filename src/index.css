@@ -113,3 +113,16 @@
   .tour-head { opacity: 1; animation: none; }
   .tour-bubble { animation: none; }
 }
+
+/* iPhone : Safari et la WebView de l'application zooment automatiquement sur
+   tout champ dont le texte fait moins de 16 px (nos champs sont en 14 px), et
+   la page reste agrandie et décalée après la saisie. 16 px sur iOS uniquement
+   règle le problème sans bloquer le zoom d'accessibilité (maximum-scale).
+   `-webkit-touch-callout` n'existe que sur iOS. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
