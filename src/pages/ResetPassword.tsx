@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase'
 import { useAuthStore } from '@/lib/authStore'
 import logoNavbar from '@/assets/logo-navbar.webp'
 import PasswordInput from '@/components/ui/PasswordInput'
+import { resetPasswordErrorMessage } from '@/lib/authErrors'
 
 export default function ResetPassword() {
   const navigate = useNavigate()
@@ -48,7 +49,7 @@ export default function ResetPassword() {
     setLoading(false)
 
     if (error) {
-      setError("Le lien a peut-être expiré ou n'est plus valide. Redemandez un nouveau lien de réinitialisation.")
+      setError(resetPasswordErrorMessage(error))
       return
     }
     setSuccess(true)
