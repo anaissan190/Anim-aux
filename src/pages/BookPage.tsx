@@ -1,11 +1,13 @@
 // src/pages/BookPage.tsx
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
 import { useDoctor, useAnimals, useAvailabilities, useDoctorHasPro } from '@/hooks/useData'
 import { useCreateAppointment, useMyWaitlistEntry, useJoinWaitlist, useLeaveWaitlist } from '@/hooks/useData'
 import { supabase } from '@/lib/supabase'
 import { useAuthStore } from '@/lib/authStore'
 import { isPubliclyListed } from '@/lib/doctorVisibility'
+import { classifyBookingError, BOOKING_ERROR_MESSAGES, bookingErrorAllowsAnotherSlot } from '@/lib/bookingErrors'
 import Navbar from '@/components/ui/Navbar'
 import BackButton from '@/components/ui/BackButton'
 import AvailabilityCalendar from '@/components/appointment/AvailabilityCalendar'
@@ -26,6 +28,15 @@ export default function BookPage() {
   const { data: animals = [] } = useAnimals()
   const { data: availabilities = [] } = useAvailabilities(doctorId!)
   const createAppt = useCreateAppointment()
+  const qc = useQueryClient()
+  const bookingErrorKind = classifyBookingError(createAppt.error)
+  // Refus de la base : le praticien n'est (plus) réservable. On relit son état tout de suite : si c'est
+  // confirmé, la page bascule d'elle-même sur l'écran « n'est plus disponible à la réservation ».
+  useEffect(() => {
+    if (bookingErrorKind === 'doctor_unavailable') {
+      qc.invalidateQueries({ queryKey: ['doctor-has-pro', doctorId] })
+    }
+  }, [bookingErrorKind, doctorId, qc])
   const { data: waitlistEntry } = useMyWaitlistEntry(doctorId)
   const joinWaitlist = useJoinWaitlist()
   const leaveWaitlist = useLeaveWaitlist()
@@ -147,7 +158,8 @@ export default function BookPage() {
     <div className="min-h-screen bg-cream">
       <Navbar />
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-        <p className="text-gray-500">Ce praticien n&apos;accepte pas de nouvelles réservations pour le moment.</p>
+        <p className="text-gray-500">Ce praticien n&apos;est plus disponible à la réservation en ligne pour le moment.</p>
+        <p className="text-gray-400 text-sm mt-2">Vous pouvez le contacter directement ou choisir un autre praticien.</p>
         <Link to="/search" className="btn-primary mt-4 inline-block">Retour à la recherche</Link>
       </div>
     </div>
@@ -398,24 +410,19 @@ export default function BookPage() {
                 {createAppt.isPending ? 'Confirmation...' : '✓ Confirmer'}
               </button>
             </div>
-            {createAppt.isError && (
-              <div className="mt-3 text-center">
-                <p className="text-red-500 text-sm">
-                  {(createAppt.error as any)?.code === '23505'
-                    ? 'Ce créneau est déjà pris.'
-                    // P0001 : exception levée par validate_patient_appointment_slot
-                    // (migration 088) — le créneau choisi ne correspond plus à
-                    // une disponibilité réelle du praticien. Jamais le texte
-                    // brut de l'erreur serveur, pas actionnable pour un patient.
-                    : (createAppt.error as any)?.code === 'P0001'
-                    ? "Ce créneau n'est plus disponible."
-                    : "Une erreur est survenue."}
-                  {' '}Veuillez en choisir un autre.
-                </p>
-                <button type="button" className="text-sage-600 text-sm font-medium underline mt-1"
-                  onClick={() => { setSelectedSlot(null); setStep(1) }}>
-                  ← Retour aux disponibilités
-                </button>
+            {createAppt.isError && bookingErrorKind && (
+              <div className="mt-3 text-center" role="alert">
+                <p className="text-red-500 text-sm">{BOOKING_ERROR_MESSAGES[bookingErrorKind]}</p>
+                {bookingErrorAllowsAnotherSlot(bookingErrorKind) ? (
+                  <button type="button" className="text-sage-600 text-sm font-medium underline mt-1"
+                    onClick={() => { setSelectedSlot(null); setStep(1) }}>
+                    ← Retour aux disponibilités
+                  </button>
+                ) : (
+                  <Link to="/search" className="text-sage-600 text-sm font-medium underline mt-1 inline-block">
+                    Retour à la recherche
+                  </Link>
+                )}
               </div>
             )}
           </div>
