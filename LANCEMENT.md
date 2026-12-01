@@ -153,19 +153,19 @@ Une fonction (`purge-orphan-files`) supprime chaque dimanche les fichiers de sto
 
 ## 9. Passage à Banimak (nom + domaine `banimak.fr`, acheté chez OVH le 25/11/2026)
 
-Le code est prêt sur la branche `rebrand-banimak` (identité visuelle, nom affiché, liens en `banimak.fr`). **Ne fusionner dans `main` qu'une fois les étapes 1 à 5 faites** : sinon les emails et les liens pointent vers un domaine qui ne répond pas encore.
+Terminé : site et application publiés sous Banimak sur `banimak.fr` le 27/11/2026. Le suivi détaillé (et ce qui reste) est dans le tableau « Changement de nom – Banimak (à jour) ».
 
-1. [ ] **OVH → DNS de `banimak.fr`** : A `76.76.21.21` (ou CNAME `cname.vercel-dns.com.` pour `www`), comme pour l'ancien domaine.
-2. [ ] **Vercel → Domains** : ajouter `banimak.fr` (principal) et `www.banimak.fr` ; faire rediriger `monanimeaux.fr` et `www.monanimeaux.fr` vers `banimak.fr` en 308 (les anciens liens des emails déjà envoyés doivent continuer à marcher).
-3. [ ] **Supabase → Authentication → URL Configuration** : *Site URL* = `https://banimak.fr` ; *Redirect URLs* = `https://banimak.fr/**` **en gardant** `https://monanimeaux.fr/**` pendant la transition (+ `http://localhost:3000/**`).
-4. [ ] **Cloudflare Turnstile** : ajouter `banimak.fr` aux domaines autorisés du widget (sinon plus de connexion ni d'inscription).
-5. [ ] **Supabase → Edge Functions → Secrets** : si `APP_URL` est défini, le passer à `https://banimak.fr`.
-6. [ ] **Stripe** : liens CGU / confidentialité de la page de paiement (voir `STRIPE.md`), nom de l'entreprise affiché sur le reçu.
-7. [ ] **Supabase → modèles d'emails** (confirmation d'inscription, mot de passe oublié) : recoller `supabase/email-templates/*.html` (nouveau nom, couleur, logo).
-8. [ ] **Emails d'envoi (Resend) et boîte de contact** : `contact.animeaux@gmail.com` et l'expéditeur `EMAIL_FROM` restent pour l'instant (à revoir une fois une adresse en `@banimak.fr` créée ; vérifier alors le domaine chez Resend).
+1. [x] **OVH → DNS de `banimak.fr`** (fait le 27/11/2026) : A `216.198.79.1` chez Vercel, CNAME pour `www`.
+2. [ ] **Vercel → Domains** : `banimak.fr` et `www.banimak.fr` ajoutés ; `www.monanimeaux.fr` redirige en 308 vers `banimak.fr`, mais `monanimeaux.fr` (sans www) répond encore 307 (contrôle du 01/12/2026) : à passer en 308 dans Vercel.
+3. [x] **Supabase → Authentication → URL Configuration** (fait le 30/11/2026) : *Site URL* = `https://banimak.fr`, anciennes URL retirées ; `fr.banimak.app://**` ajouté le 01/12/2026 pour l'application.
+4. [x] **Cloudflare Turnstile** (fait le 30/11/2026) : `banimak.fr` ajouté aux domaines autorisés du widget.
+5. [x] **Supabase → Edge Functions → Secrets** (fait le 27/11/2026) : `APP_URL` = `https://banimak.fr`.
+6. [ ] **Stripe** : renommer les 2 produits, nom public de l'entreprise, libellé sur les relevés, en-tête des factures, liens CGU / confidentialité de la page de paiement (voir `STRIPE.md`).
+7. [x] **Supabase → modèles d'emails** (fait le 30/11/2026) : confirmation d'inscription et mot de passe oublié aux couleurs Banimak (`supabase/email-templates/` n'est qu'une référence).
+8. [x] **Emails d'envoi (Resend) et boîte de contact** (fait les 27 et 30/11/2026) : `contact@banimak.fr` créée et testée ; domaine vérifié chez Resend, expéditeur `noreply@banimak.fr`. L'ancienne adresse Gmail ne reste que dans le dépôt INPI (à remplacer, voir le tableau de suivi).
 9. [x] **SMS OVH** : expéditeur « Banimak » validé par OVH ; secret Supabase `OVH_SMS_SENDER` passé à `Banimak` le 30/11/2026 (à contrôler avec le premier vrai SMS).
-10. [ ] **Mentions légales, CGU, confidentialité** (`LegalPage.tsx`) : nom de l'entreprise et adresse du site, quand le changement de nom est officiel.
-11. [ ] **UptimeRobot** : moniteur sur `banimak.fr`.
-12. [ ] **Stores** : le nom d'affichage est déjà Banimak ; l'identifiant est devenu `fr.banimak.app` (changé le 27/11/2026, avant toute publication : à créer tel quel chez Apple et Google ; ajouter `fr.banimak.app://**` aux Redirect URLs de Supabase si l'ancien schéma y figurait).
+10. [x] **Mentions légales, CGU, confidentialité** (`LegalPage.tsx`, fait le 27/11/2026) : nom de l'entreprise et adresse du site passés à Banimak.
+11. [ ] **UptimeRobot** : passer le moniteur de `monanimeaux.fr` à `banimak.fr` (à faire dans le compte UptimeRobot).
+12. [ ] **Stores** : le nom d'affichage est Banimak, l'identifiant `fr.banimak.app` (changé le 27/11/2026, avant toute publication). Fait le 01/12/2026 : identifiant créé chez Apple, `fr.banimak.app://**` ajouté aux Redirect URLs de Supabase. Reste : Google (identifiant fixé à la création de l'app dans la Play Console), fiche App Store Connect.
 
 Volontairement conservés : l'identifiant `UID:appointment-…@monanimeaux.fr` des événements d'agenda (un changement dupliquerait les rendez-vous chez les praticiens déjà abonnés à leur agenda) et les clés `localStorage` `animeaux-*`.
