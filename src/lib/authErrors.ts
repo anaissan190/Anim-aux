@@ -38,3 +38,12 @@ export function resetPasswordErrorMessage(error: { code?: string; message?: stri
   ) return RESET_PASSWORD_MESSAGES.expiredLink
   return RESET_PASSWORD_MESSAGES.unknown
 }
+
+// Détail technique affiché en petit sous le message : sert à diagnostiquer ce que Supabase a vraiment
+// répondu (code, statut HTTP, texte). Ne contient jamais de donnée personnelle.
+export function authErrorDetail(error: { code?: string; status?: number; message?: string } | null | undefined): string {
+  return [error?.code, error?.status, error?.message]
+    .filter(v => v !== undefined && v !== null && v !== '')
+    .join(' · ')
+    .slice(0, 300)
+}
