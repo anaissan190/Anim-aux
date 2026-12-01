@@ -5,6 +5,7 @@ import { canSellSubscriptions } from '@/lib/nativeApp'
 import { fr } from 'date-fns/locale'
 import { formatInTimeZone } from 'date-fns-tz'
 import { parisDateKey, parisDayOfWeek, parisTimeToUtc, parisStartOfWeekKey, addDaysToDateKey, parisMinutesOfDay, PARIS_TZ } from '@/lib/parisTime'
+import { validateRanges, findConflict, buildAvailabilityRows, suggestNextRange, describeAddition, WEEK_ORDER, WEEKDAYS, DAY_NAMES, type TimeRange } from '@/lib/availabilityRanges'
 import Navbar from '@/components/ui/Navbar'
 import PushNotificationBanner from '@/components/ui/PushNotificationBanner'
 import PrelaunchPlanBanner from '@/components/doctor/PrelaunchPlanBanner'
@@ -15,7 +16,7 @@ import DoctorMobileTabBar from '@/components/mobile/DoctorMobileTabBar'
 import RichTextEditor from '@/components/ui/RichTextEditor'
 import { supabase } from '@/lib/supabase'
 import AppointmentCard from '@/components/appointment/AppointmentCard'
-import { useCurrentDoctor, useDoctorAppointments, useAvailabilities, useDoctorReviews, useReplyToReview, useMyClinic, useClinicMembers, useClinicAppointments, useCreateClinic, useJoinClinic, useClinicServices, useAddClinicService, useDeleteClinicService, useDoctorServices, useAddDoctorService, useDeleteDoctorService, useUpdateClinic, useConversation, useSendMessage, useConversationPartners, useMarkConversationRead, useDoctorPatientAnimals, useCreateAvailability, useDeleteAvailability, useBlockedSlots, useCreateBlockedSlot, useDeleteBlockedSlot, useUpdateProfile, useUpdateDoctor, useDeleteAccount, useRemoveClinicMember, useClinicAvailabilities, useClinicBlockedSlotsAll, useAppointmentDocuments, useInviteClinicSecretary, useClinicStaffList, useExportMyData, useMyWaitlistCount, useDeleteClinic, useRemoveClinicSecretary, useSignedDocumentUrls, useDoctorHasPro, useDoctorQuota, useMyCard, useLaunchSettings, useMySubscriptions, useClinicReviews,
+import { useCurrentDoctor, useDoctorAppointments, useAvailabilities, useDoctorReviews, useReplyToReview, useMyClinic, useClinicMembers, useClinicAppointments, useCreateClinic, useJoinClinic, useClinicServices, useAddClinicService, useDeleteClinicService, useDoctorServices, useAddDoctorService, useDeleteDoctorService, useUpdateClinic, useConversation, useSendMessage, useConversationPartners, useMarkConversationRead, useDoctorPatientAnimals, useCreateAvailabilities, useDeleteAvailability, useBlockedSlots, useCreateBlockedSlot, useDeleteBlockedSlot, useUpdateProfile, useUpdateDoctor, useDeleteAccount, useRemoveClinicMember, useClinicAvailabilities, useClinicBlockedSlotsAll, useAppointmentDocuments, useInviteClinicSecretary, useClinicStaffList, useExportMyData, useMyWaitlistCount, useDeleteClinic, useRemoveClinicSecretary, useSignedDocumentUrls, useDoctorHasPro, useDoctorQuota, useMyCard, useLaunchSettings, useMySubscriptions, useClinicReviews,
   useDoctorVerificationDocuments, useUploadVerificationDocument, useDeleteVerificationDocument, useMyVerificationRejectedReason, useAcceptEthicsCharter,
   usePushSubscriptionStatus, useEnablePushNotifications, useDisablePushNotifications, useMessagingRealtime,
   useCalendarFeedToken, useRegenerateCalendarFeedToken, useReceivedReferrals } from '@/hooks/useData'
@@ -115,10 +116,12 @@ export default function DoctorDashboard() {
     if (!q) return true
     return a.name?.toLowerCase().includes(q) || a.ownerName?.toLowerCase().includes(q)
   })
-  const createAvailability = useCreateAvailability()
+  const createAvailabilities = useCreateAvailabilities()
   const deleteAvailability = useDeleteAvailability()
   const [showAddSlot, setShowAddSlot] = useState(false)
-  const [slotForm, setSlotForm] = useState({ day_of_week: 1, start_time: '09:00', end_time: '18:00' })
+  // Jours cochés (0 = dimanche … 6 = samedi) et plages horaires saisies : voir lib/availabilityRanges.ts.
+  const [slotDays, setSlotDays] = useState<number[]>([1])
+  const [slotRanges, setSlotRanges] = useState<TimeRange[]>([{ start_time: '09:00', end_time: '18:00' }])
   const [slotError, setSlotError] = useState('')
 
   const { data: blockedSlots = [] } = useBlockedSlots(doctor?.id)
@@ -1377,51 +1380,86 @@ export default function DoctorDashboard() {
               <div>
                 <div className="flex justify-end mb-4">
                   <button onClick={() => { setShowAddSlot(true); setSlotError('') }} className="btn-primary text-sm px-4 py-2">
-                    + Ajouter un créneau
+                    + Ajouter des horaires
                   </button>
                 </div>
 
                 {showAddSlot && (
                   <div className="bg-white rounded-2xl p-5 mb-4 border-2 border-sage-200">
-                    <h3 className="font-semibold text-sm text-gray-800 mb-3">Nouveau créneau</h3>
-                    <div className="grid grid-cols-3 gap-3">
-                      <div>
-                        <label className="block text-xs text-gray-500 mb-1">Jour</label>
-                        <select className="input text-sm" value={slotForm.day_of_week}
-                          onChange={e => setSlotForm(f => ({ ...f, day_of_week: Number(e.target.value) }))}>
-                          {DAYS.map((day, i) => (
-                            <option key={day} value={(i + 1) % 7}>{day}</option>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <label className="block text-xs text-gray-500 mb-1">Début</label>
-                        <input type="time" className="input text-sm" value={slotForm.start_time}
-                          onChange={e => setSlotForm(f => ({ ...f, start_time: e.target.value }))} />
-                      </div>
-                      <div>
-                        <label className="block text-xs text-gray-500 mb-1">Fin</label>
-                        <input type="time" className="input text-sm" value={slotForm.end_time}
-                          onChange={e => setSlotForm(f => ({ ...f, end_time: e.target.value }))} />
-                      </div>
+                    <h3 className="font-semibold text-sm text-gray-800 mb-1">Nouveaux horaires</h3>
+                    <p className="text-xs text-gray-500 mb-4">
+                      Cochez les jours concernés, puis indiquez une ou plusieurs plages (par exemple 8h–12h et 14h–18h pour fermer à midi).
+                    </p>
+
+                    <p className="block text-xs text-gray-500 mb-2">Jours</p>
+                    <div className="flex flex-wrap gap-2" role="group" aria-label="Jours concernés">
+                      {WEEK_ORDER.map(d => {
+                        const on = slotDays.includes(d)
+                        return (
+                          <button
+                            key={d}
+                            type="button"
+                            aria-pressed={on}
+                            onClick={() => setSlotDays(cur => on ? cur.filter(x => x !== d) : [...cur, d])}
+                            className={`text-sm px-3 py-1.5 rounded-full border transition-colors capitalize ${on ? 'bg-sage-600 text-white border-sage-600' : 'bg-white text-gray-600 border-gray-200 hover:border-sage-300'}`}
+                          >
+                            {DAY_NAMES[d].slice(0, 3)}.
+                          </button>
+                        )
+                      })}
+                      <button type="button" onClick={() => setSlotDays([...WEEKDAYS])} className="text-xs text-sage-600 underline px-2">
+                        Lundi → vendredi
+                      </button>
                     </div>
+
+                    <p className="block text-xs text-gray-500 mt-4 mb-2">Plages horaires</p>
+                    <div className="space-y-2">
+                      {slotRanges.map((range, idx) => (
+                        <div key={idx} className="flex items-center gap-2">
+                          <input type="time" aria-label={`Début de la plage ${idx + 1}`} className="input text-sm" value={range.start_time}
+                            onChange={e => setSlotRanges(rs => rs.map((x, i) => i === idx ? { ...x, start_time: e.target.value } : x))} />
+                          <span className="text-gray-400 text-sm">à</span>
+                          <input type="time" aria-label={`Fin de la plage ${idx + 1}`} className="input text-sm" value={range.end_time}
+                            onChange={e => setSlotRanges(rs => rs.map((x, i) => i === idx ? { ...x, end_time: e.target.value } : x))} />
+                          {slotRanges.length > 1 && (
+                            <button type="button" aria-label={`Retirer la plage ${idx + 1}`}
+                              onClick={() => setSlotRanges(rs => rs.filter((_, i) => i !== idx))}
+                              className="text-gray-400 hover:text-red-500 transition-colors px-1">✕</button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    {suggestNextRange(slotRanges) && (
+                      <button type="button" onClick={() => setSlotRanges(rs => { const next = suggestNextRange(rs); return next ? [...rs, next] : rs })}
+                        className="text-sm text-sage-600 underline mt-3">
+                        + Ajouter une plage (pause de midi, après-midi…)
+                      </button>
+                    )}
+
                     {slotError && <p className="text-red-500 text-sm mt-3">{slotError}</p>}
+                    {slotDays.length > 0 && <p className="text-xs text-gray-500 mt-3">{describeAddition(slotDays, slotRanges)}</p>}
                     <div className="flex gap-2 mt-4">
                       <button onClick={async () => {
                         if (!doctor?.id) return
-                        if (slotForm.start_time >= slotForm.end_time) {
-                          setSlotError("L'heure de fin doit être après l'heure de début.")
-                          return
-                        }
+                        if (slotDays.length === 0) { setSlotError('Cochez au moins un jour.'); return }
+                        const rangesError = validateRanges(slotRanges)
+                        if (rangesError) { setSlotError(rangesError); return }
+                        const conflict = findConflict(slotDays, slotRanges, availabilities as any)
+                        if (conflict) { setSlotError(conflict); return }
                         setSlotError('')
                         try {
-                          await createAvailability.mutateAsync({ doctor_id: doctor.id, ...slotForm })
+                          await createAvailabilities.mutateAsync({
+                            doctorId: doctor.id,
+                            rows: buildAvailabilityRows(doctor.id, slotDays, slotRanges),
+                          })
                           setShowAddSlot(false)
+                          setSlotDays([1])
+                          setSlotRanges([{ start_time: '09:00', end_time: '18:00' }])
                         } catch (e: any) {
-                          setSlotError(e.message ?? "Erreur lors de l'ajout du créneau.")
+                          setSlotError(e.message ?? "Erreur lors de l'ajout des horaires.")
                         }
-                      }} disabled={createAvailability.isPending} className="btn-primary text-sm px-4 py-2">
-                        {createAvailability.isPending ? 'Ajout...' : 'Ajouter'}
+                      }} disabled={createAvailabilities.isPending} className="btn-primary text-sm px-4 py-2">
+                        {createAvailabilities.isPending ? 'Ajout...' : 'Ajouter'}
                       </button>
                       <button onClick={() => setShowAddSlot(false)} className="btn-secondary text-sm px-4 py-2">Annuler</button>
                     </div>
@@ -1436,7 +1474,7 @@ export default function DoctorDashboard() {
                 ) : (
                   <div className="space-y-3">
                     {DAYS.map((day, i) => {
-                      const slots = availabilities.filter((a: any) => a.day_of_week === (i + 1) % 7)
+                      const slots = availabilities.filter((a: any) => a.day_of_week === (i + 1) % 7).sort((a: any, b: any) => String(a.start_time).localeCompare(String(b.start_time)))
                       return (
                         <div key={day} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex items-center justify-between">
                           <span className="font-medium text-gray-700 w-24">{day}</span>

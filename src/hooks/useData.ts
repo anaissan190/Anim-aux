@@ -531,6 +531,25 @@ export function useCreateAvailability() {
   })
 }
 
+// Plusieurs plages et plusieurs jours en une seule requête : tout est enregistré ou rien
+// (une insertion en plusieurs fois laisserait la semaine à moitié remplie en cas d'erreur).
+export function useCreateAvailabilities() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ rows }: {
+      doctorId: string
+      rows: { doctor_id: string; day_of_week: number; start_time: string; end_time: string }[]
+    }) => {
+      if (rows.length === 0) return
+      const { error } = await supabase
+        .from('availabilities')
+        .insert(rows.map(r => ({ slot_duration_minutes: 30, is_active: true, ...r })))
+      if (error) throw error
+    },
+    onSuccess: (_, vars) => qc.invalidateQueries({ queryKey: ['availabilities', vars.doctorId] }),
+  })
+}
+
 export function useDeleteAvailability() {
   const qc = useQueryClient()
   return useMutation({
