@@ -10,7 +10,7 @@ vi.mock('@/lib/supabase', () => ({ supabase: createSupabaseMock() }))
 
 import { supabase } from '@/lib/supabase'
 import {
-  useCreateAvailability, useDeleteAvailability, useBlockedSlots, useCreateBlockedSlot, useDeleteBlockedSlot,
+  useCreateAvailability, useCreateAvailabilities, useDeleteAvailability, useBlockedSlots, useCreateBlockedSlot, useDeleteBlockedSlot,
   useDoctorPatientAnimals, useClinicAvailabilities, useClinicBlockedSlotsAll, useAnimalOwner, useDoctorReviews,
 } from './useData'
 
@@ -41,6 +41,44 @@ describe('useCreateAvailability', () => {
     const { result } = renderHook(() => useCreateAvailability(), { wrapper })
     await result.current.mutateAsync({ doctor_id: 'doc-1', day_of_week: 1, start_time: '09:00', end_time: '18:00', slot_duration_minutes: 45 })
     expect(builder.insert).toHaveBeenCalledWith(expect.objectContaining({ slot_duration_minutes: 45 }))
+  })
+})
+
+describe('useCreateAvailabilities', () => {
+  it('insère toutes les plages de tous les jours en une seule requête, avec les valeurs par défaut', async () => {
+    const builder = createQueryBuilderMock({ data: null, error: null })
+    vi.mocked(supabase.from).mockReturnValue(builder)
+    const { result } = renderHook(() => useCreateAvailabilities(), { wrapper })
+    await result.current.mutateAsync({
+      doctorId: 'doc-1',
+      rows: [
+        { doctor_id: 'doc-1', day_of_week: 1, start_time: '08:00', end_time: '12:00' },
+        { doctor_id: 'doc-1', day_of_week: 1, start_time: '14:00', end_time: '18:00' },
+      ],
+    })
+    expect(builder.insert).toHaveBeenCalledTimes(1)
+    expect(builder.insert).toHaveBeenCalledWith([
+      { slot_duration_minutes: 30, is_active: true, doctor_id: 'doc-1', day_of_week: 1, start_time: '08:00', end_time: '12:00' },
+      { slot_duration_minutes: 30, is_active: true, doctor_id: 'doc-1', day_of_week: 1, start_time: '14:00', end_time: '18:00' },
+    ])
+  })
+
+  it("n'appelle pas la base quand il n'y a rien à ajouter", async () => {
+    const builder = createQueryBuilderMock({ data: null, error: null })
+    vi.mocked(supabase.from).mockReturnValue(builder)
+    const { result } = renderHook(() => useCreateAvailabilities(), { wrapper })
+    await result.current.mutateAsync({ doctorId: 'doc-1', rows: [] })
+    expect(builder.insert).not.toHaveBeenCalled()
+  })
+
+  it("remonte l'erreur de la base", async () => {
+    const builder = createQueryBuilderMock({ data: null, error: { message: 'refusé' } })
+    vi.mocked(supabase.from).mockReturnValue(builder)
+    const { result } = renderHook(() => useCreateAvailabilities(), { wrapper })
+    await expect(result.current.mutateAsync({
+      doctorId: 'doc-1',
+      rows: [{ doctor_id: 'doc-1', day_of_week: 1, start_time: '08:00', end_time: '12:00' }],
+    })).rejects.toBeTruthy()
   })
 })
 

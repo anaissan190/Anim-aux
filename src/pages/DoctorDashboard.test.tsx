@@ -232,3 +232,68 @@ describe('Profil', () => {
     expect(tab('Mon profil')).toHaveAttribute('aria-selected', 'true')
   })
 })
+
+describe('Disponibilités — plusieurs plages et plusieurs jours', () => {
+  const existing = [{ id: 'a1', doctor_id: 'd1', day_of_week: 1, start_time: '09:00:00', end_time: '12:00:00', slot_duration_minutes: 30, is_active: true }]
+  beforeEach(() => {
+    setup()
+    h.overrides.useAvailabilities = () => ({ data: existing })
+  })
+  const openForm = () => {
+    renderAt('/dashboard/doctor?tab=disponibilites')
+    fireEvent.click(screen.getByRole('button', { name: '+ Ajouter des horaires' }))
+  }
+  const day = (name: string) => screen.getByRole('button', { name })
+
+  it("propose 8h-12h puis 14h-18h pour plusieurs jours, enregistrés en une seule fois", async () => {
+    openForm()
+    fireEvent.click(day('mar.'))
+    fireEvent.click(day('mer.'))
+    fireEvent.click(day('lun.')) // décoche le lundi, coché par défaut
+    fireEvent.change(screen.getByLabelText('Début de la plage 1'), { target: { value: '08:00' } })
+    fireEvent.change(screen.getByLabelText('Fin de la plage 1'), { target: { value: '12:00' } })
+    fireEvent.click(screen.getByRole('button', { name: /Ajouter une plage/ }))
+    expect(screen.getByLabelText('Début de la plage 2')).toHaveValue('14:00')
+    expect(screen.getByLabelText('Fin de la plage 2')).toHaveValue('18:00')
+    expect(screen.getByText('Ajoute 4 plages horaires (2 par jour × 2 jours).')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter' }))
+    await waitFor(() => expect(h.mutateAsync).toHaveBeenCalled())
+    expect(h.mutateAsync.mock.calls[0][0].rows.map((r: any) => [r.day_of_week, r.start_time, r.end_time])).toEqual([
+      [2, '08:00', '12:00'], [2, '14:00', '18:00'],
+      [3, '08:00', '12:00'], [3, '14:00', '18:00'],
+    ])
+  })
+
+  it("refuse une plage qui chevauche un horaire déjà enregistré, sans rien enregistrer", async () => {
+    openForm()
+    fireEvent.change(screen.getByLabelText('Début de la plage 1'), { target: { value: '11:00' } })
+    fireEvent.change(screen.getByLabelText('Fin de la plage 1'), { target: { value: '13:00' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter' }))
+    expect(await screen.findByText(/Le lundi, la plage 11:00–13:00 chevauche 09:00–12:00/)).toBeInTheDocument()
+    expect(h.mutateAsync).not.toHaveBeenCalled()
+  })
+
+  it("refuse deux plages qui se chevauchent, et demande au moins un jour", async () => {
+    openForm()
+    fireEvent.click(screen.getByRole('button', { name: /Ajouter une plage/ }))
+    fireEvent.change(screen.getByLabelText('Début de la plage 2'), { target: { value: '10:00' } })
+    fireEvent.change(screen.getByLabelText('Fin de la plage 2'), { target: { value: '15:00' } })
+    fireEvent.click(day('mar.'))
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter' }))
+    expect(await screen.findByText(/se chevauchent/)).toBeInTheDocument()
+    fireEvent.click(day('lun.'))
+    fireEvent.click(day('mar.'))
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter' }))
+    expect(await screen.findByText('Cochez au moins un jour.')).toBeInTheDocument()
+    expect(h.mutateAsync).not.toHaveBeenCalled()
+  })
+
+  it("« Lundi → vendredi » coche cinq jours et on peut retirer une plage ajoutée", () => {
+    openForm()
+    fireEvent.click(screen.getByRole('button', { name: 'Lundi → vendredi' }))
+    expect(screen.getByText('Ajoute 5 plages horaires (1 par jour × 5 jours).')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Ajouter une plage/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Retirer la plage 2' }))
+    expect(screen.queryByLabelText('Début de la plage 2')).not.toBeInTheDocument()
+  })
+})
