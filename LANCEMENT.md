@@ -160,7 +160,7 @@ Terminé : site et application publiés sous Banimak sur `banimak.fr` le 27/11/2
 3. [x] **Supabase → Authentication → URL Configuration** (fait le 30/11/2026) : *Site URL* = `https://banimak.fr`, anciennes URL retirées ; `fr.banimak.app://**` ajouté le 01/12/2026 pour l'application.
 4. [x] **Cloudflare Turnstile** (fait le 30/11/2026) : `banimak.fr` ajouté aux domaines autorisés du widget.
 5. [x] **Supabase → Edge Functions → Secrets** (fait le 27/11/2026) : `APP_URL` = `https://banimak.fr`.
-6. [ ] **Stripe** : renommer les 2 produits, nom public de l'entreprise, libellé sur les relevés, en-tête des factures, liens CGU / confidentialité de la page de paiement (voir `STRIPE.md`).
+6. [~] **Stripe** (01/12/2026) : fait dans l'environnement de test « Animéaux » (produits renommés, nom public, icône et couleurs, pied de page des factures) et sur les réglages publics du compte réel (libellé sur les relevés, liens CGU / confidentialité, pied de page des factures). Reste avant l'ouverture : revérifier à l'identique les produits et la marque du compte réel, et l'identité du propriétaire (« Nom manquant ») (voir `STRIPE.md`).
 7. [x] **Supabase → modèles d'emails** (fait le 30/11/2026) : confirmation d'inscription et mot de passe oublié aux couleurs Banimak (`supabase/email-templates/` n'est qu'une référence).
 8. [x] **Emails d'envoi (Resend) et boîte de contact** (fait les 27 et 30/11/2026) : `contact@banimak.fr` créée et testée ; domaine vérifié chez Resend, expéditeur `noreply@banimak.fr`. L'ancienne adresse Gmail ne reste que dans le dépôt INPI (à remplacer, voir le tableau de suivi).
 9. [x] **SMS OVH** : expéditeur « Banimak » validé par OVH ; secret Supabase `OVH_SMS_SENDER` passé à `Banimak` le 30/11/2026 (à contrôler avec le premier vrai SMS).
@@ -169,3 +169,17 @@ Terminé : site et application publiés sous Banimak sur `banimak.fr` le 27/11/2
 12. [ ] **Stores** : le nom d'affichage est Banimak, l'identifiant `fr.banimak.app` (changé le 27/11/2026, avant toute publication). Fait le 01/12/2026 : identifiant créé chez Apple, `fr.banimak.app://**` ajouté aux Redirect URLs de Supabase. Reste : Google (identifiant fixé à la création de l'app dans la Play Console), fiche App Store Connect.
 
 Volontairement conservés : l'identifiant `UID:appointment-…@monanimeaux.fr` des événements d'agenda (un changement dupliquerait les rendez-vous chez les praticiens déjà abonnés à leur agenda) et les clés `localStorage` `animeaux-*`.
+
+
+## 10. Test complet avant ouverture (01 et 02/12/2026)
+
+Parcours : `Bureau/ANIMÉAUX/Test complet avant ouverture - Banimak.html` (cases à cocher, parties 1 à 9).
+
+- [x] Parties 1 à 5 validées par Anaïs et son mari en environnement de test Stripe : inscription praticien, carte enregistrée (0 € prélevé), validation admin, réservations, bandeau des rendez-vous offerts, « Lancer mon abonnement » d'un clic (abonnement actif, paiement de 39,90 €, facture au nom de Banimak), 5e réservation possible après abonnement. Un 2e clic sur « Lancer mon abonnement » affiche « déjà un abonnement actif » : c'est la protection anti-doublon (409 `already_subscribed`), pas un bug.
+- [ ] Partie 6 (cartes refusées `4000 0000 0000 0341`, validation bancaire `4000 0025 0000 3155`) : sautée volontairement le 02/12 ; reste facultative, à faire avec un compte test neuf et un quota réglé à 1.
+- [x] Partie 7 : résiliation par le portail (annulation programmée dans Stripe) et suppression d'un compte avec abonnement en cours (non bloquée, abonnement arrêté en fin de période).
+- [ ] Partie 8 (application mobile) : facultative, à faire si l'application est relancée dans Xcode.
+- [ ] Partie 9 (nettoyage) : remettre « Rendez-vous offerts par praticien » à **10** (Admin → Pré-lancement), supprimer les comptes test (jamais l'admin). Les lignes 43, 37, 16 et 15 du tableau de suivi se cochent selon ce qu'Anaïs valide.
+- Corrections issues du test : message du mot de passe identique à l'ancien, message quand un praticien n'est plus réservable, saisie de plusieurs plages horaires par jour.
+- Suite prévue : email au praticien quand son dossier est validé ou refusé (ligne 45), migration du compte admin vers une adresse `@banimak.fr` (ligne 44).
+
