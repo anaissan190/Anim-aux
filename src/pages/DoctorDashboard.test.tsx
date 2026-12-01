@@ -47,7 +47,8 @@ const member = (id: string, doctorId: string, userId: string, first: string, las
   doctors: { id: doctorId, user_id: userId, specialties: ['Vétérinaire'], consultation_price: price, profiles: { first_name: first, last_name: last, avatar_url: null } },
 })
 const members = [member('m1', 'd1', 'u1', 'Léa', 'Martin', 50), member('m2', 'd2', 'u2', 'Karim', 'Ben', 80)]
-const recent = new Date(); recent.setDate(recent.getDate() - 2)
+// Maintenant et non « il y a 2 jours » : le 1er du mois, J-2 tombait le mois précédent et le test échouait.
+const recent = new Date()
 const appt = (doctor_id: string, status: string) => ({ id: `${doctor_id}-${status}`, patient_id: 'p1', doctor_id, start_at: recent.toISOString(), end_at: recent.toISOString(), status, reason: 'Vaccin', animals: [], patientProfile: null })
 
 function setup(over: { owner?: boolean; hasPro?: boolean } = {}) {
