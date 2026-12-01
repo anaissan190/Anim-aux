@@ -210,6 +210,17 @@ describe('Profil patient — cas particuliers', () => {
     await waitFor(() => expect(h.deleteAccount).toHaveBeenCalledWith({ endSubscription: false }))
   })
 
+  it("avec une carte enregistrée mais sans abonnement, supprime par la fonction qui la détache chez Stripe", async () => {
+    h.deleteAccount.mockResolvedValue(undefined)
+    setup()
+    h.overrides.useMyCard = () => ({ data: { brand: 'visa', last4: '4242', expMonth: 8, expYear: 2030 }, isLoading: false })
+    renderAt('/profil?section=donnees')
+    fireEvent.click(screen.getByRole('button', { name: 'Supprimer mon compte' }))
+    fireEvent.change(screen.getByPlaceholderText('SUPPRIMER'), { target: { value: 'SUPPRIMER' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Supprimer définitivement' }))
+    await waitFor(() => expect(h.deleteAccount).toHaveBeenCalledWith({ endSubscription: true }))
+  })
+
   it("un administrateur est annoncé comme tel", () => {
     setup({ isAdmin: true })
     renderAt()

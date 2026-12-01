@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { ensureOwnedClinic, ensureStripeCustomer, hasPaidSubscription, inviteCode, isPrelaunch } from './billingDb'
+import { doctorAlreadySubscribed, ensureOwnedClinic, ensureStripeCustomer, hasPaidSubscription, inviteCode, isPrelaunch, stripeGet, stripePost } from './billingDb'
 
 interface Op { table: string; kind: 'select' | 'insert'; payload?: any; filters: Record<string, unknown> }
 type Result = { data?: any; error?: any }
@@ -140,5 +140,41 @@ describe('isPrelaunch', () => {
   })
   it("lève l'erreur si la lecture échoue (aucun paiement par défaut)", async () => {
     await expect(isPrelaunch(fakeDb(() => ({ error: { message: 'boom' } })).db)).rejects.toThrow('launch_phase')
+  })
+})
+
+describe('doctorAlreadySubscribed', () => {
+  const withSubs = (rows: any[], count = rows.length) => fakeDb(() => ({ data: rows, count })).db
+
+  it('vrai pour un abonnement Stripe en cours', async () => {
+    expect(await doctorAlreadySubscribed(withSubs([{ status: 'active', cancel_at_period_end: false }]), { id: 'd1', plan: 'pro' })).toBe(true)
+  })
+  it("vrai pour l'offre « fondateur » : plan pro sans aucune ligne d'abonnement", async () => {
+    expect(await doctorAlreadySubscribed(withSubs([]), { id: 'd1', plan: 'pro' })).toBe(true)
+  })
+  it("faux pour l'offre gratuite", async () => {
+    expect(await doctorAlreadySubscribed(withSubs([]), { id: 'd1', plan: 'free' })).toBe(false)
+  })
+  it('faux quand un ancien abonnement est terminé ou résilié (on peut se réabonner)', async () => {
+    const rows = [{ status: 'active', cancel_at_period_end: true }]
+    expect(await doctorAlreadySubscribed(withSubs(rows), { id: 'd1', plan: 'pro' })).toBe(false)
+    expect(await doctorAlreadySubscribed(withSubs([{ status: 'canceled', cancel_at_period_end: false }]), { id: 'd1', plan: 'free' })).toBe(false)
+  })
+})
+
+describe('stripePost / stripeGet', () => {
+  it("envoie la clé d'idempotence seulement quand on en donne une", async () => {
+    const spy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 200 }))
+    await stripePost('sk_test_x', 'subscriptions', new URLSearchParams({ a: '1' }), 'cle-1')
+    await stripePost('sk_test_x', 'customers', new URLSearchParams())
+    expect((spy.mock.calls[0][1] as any).headers['Idempotency-Key']).toBe('cle-1')
+    expect((spy.mock.calls[1][1] as any).headers['Idempotency-Key']).toBeUndefined()
+  })
+  it('interroge Stripe en lecture avec les paramètres dans l\'adresse', async () => {
+    const spy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ data: [1] }), { status: 200 }))
+    const res = await stripeGet('sk_test_x', 'customers/cus_1/payment_methods', new URLSearchParams({ type: 'card', limit: '20' }))
+    expect(spy.mock.calls[0][0]).toBe('https://api.stripe.com/v1/customers/cus_1/payment_methods?type=card&limit=20')
+    expect((spy.mock.calls[0][1] as any).method).toBeUndefined()
+    expect(res).toEqual({ ok: true, status: 200, body: { data: [1] } })
   })
 })

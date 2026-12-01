@@ -9,11 +9,13 @@ import Navbar from '@/components/ui/Navbar'
 import PushNotificationBanner from '@/components/ui/PushNotificationBanner'
 import PrelaunchPlanBanner from '@/components/doctor/PrelaunchPlanBanner'
 import BookingQuotaBanner from '@/components/doctor/BookingQuotaBanner'
+import CardOnFileBox, { CardReturnNotice } from '@/components/doctor/CardOnFileBox'
+import OnboardingSteps from '@/components/doctor/OnboardingSteps'
 import DoctorMobileTabBar from '@/components/mobile/DoctorMobileTabBar'
 import RichTextEditor from '@/components/ui/RichTextEditor'
 import { supabase } from '@/lib/supabase'
 import AppointmentCard from '@/components/appointment/AppointmentCard'
-import { useCurrentDoctor, useDoctorAppointments, useAvailabilities, useDoctorReviews, useReplyToReview, useMyClinic, useClinicMembers, useClinicAppointments, useCreateClinic, useJoinClinic, useClinicServices, useAddClinicService, useDeleteClinicService, useDoctorServices, useAddDoctorService, useDeleteDoctorService, useUpdateClinic, useConversation, useSendMessage, useConversationPartners, useMarkConversationRead, useDoctorPatientAnimals, useCreateAvailability, useDeleteAvailability, useBlockedSlots, useCreateBlockedSlot, useDeleteBlockedSlot, useUpdateProfile, useUpdateDoctor, useDeleteAccount, useRemoveClinicMember, useClinicAvailabilities, useClinicBlockedSlotsAll, useAppointmentDocuments, useInviteClinicSecretary, useClinicStaffList, useExportMyData, useMyWaitlistCount, useDeleteClinic, useRemoveClinicSecretary, useSignedDocumentUrls, useDoctorHasPro, useDoctorQuota, useMySubscriptions, useClinicReviews,
+import { useCurrentDoctor, useDoctorAppointments, useAvailabilities, useDoctorReviews, useReplyToReview, useMyClinic, useClinicMembers, useClinicAppointments, useCreateClinic, useJoinClinic, useClinicServices, useAddClinicService, useDeleteClinicService, useDoctorServices, useAddDoctorService, useDeleteDoctorService, useUpdateClinic, useConversation, useSendMessage, useConversationPartners, useMarkConversationRead, useDoctorPatientAnimals, useCreateAvailability, useDeleteAvailability, useBlockedSlots, useCreateBlockedSlot, useDeleteBlockedSlot, useUpdateProfile, useUpdateDoctor, useDeleteAccount, useRemoveClinicMember, useClinicAvailabilities, useClinicBlockedSlotsAll, useAppointmentDocuments, useInviteClinicSecretary, useClinicStaffList, useExportMyData, useMyWaitlistCount, useDeleteClinic, useRemoveClinicSecretary, useSignedDocumentUrls, useDoctorHasPro, useDoctorQuota, useMyCard, useLaunchSettings, useMySubscriptions, useClinicReviews,
   useDoctorVerificationDocuments, useUploadVerificationDocument, useDeleteVerificationDocument, useMyVerificationRejectedReason, useAcceptEthicsCharter,
   usePushSubscriptionStatus, useEnablePushNotifications, useDisablePushNotifications, useMessagingRealtime,
   useCalendarFeedToken, useRegenerateCalendarFeedToken, useReceivedReferrals } from '@/hooks/useData'
@@ -69,6 +71,8 @@ export default function DoctorDashboard() {
   // Offre : `false` = offre gratuite (fiche seulement) ; `undefined` tant que la base n'a pas répondu.
   const { data: hasPro } = useDoctorHasPro(doctor?.id)
   const { data: quota } = useDoctorQuota(doctor?.id)
+  const { data: savedCard } = useMyCard()
+  const { data: launch } = useLaunchSettings()
   const { data: mySubscriptions = [] } = useMySubscriptions()
   // Exemple de placeholder pour "Nom de prestation" adapté au métier réel
   // plutôt que systématiquement "Vaccination" — sans rapport pour un
@@ -296,7 +300,8 @@ export default function DoctorDashboard() {
   async function handleDeleteAccount() {
     setDeleteAccountError('')
     try {
-      await deleteAccount.mutateAsync({ endSubscription: hasSubscriptionToEnd(mySubscriptions) })
+      // Par la fonction Edge dès qu'il y a quelque chose à arrêter chez Stripe : abonnement, ou carte enregistrée.
+      await deleteAccount.mutateAsync({ endSubscription: hasSubscriptionToEnd(mySubscriptions) || !!savedCard })
       await signOut()
       navigate('/')
     } catch (e: any) {
@@ -718,6 +723,9 @@ export default function DoctorDashboard() {
             </div>
           ) : (
             <>
+              <CardReturnNotice />
+              <OnboardingSteps hasDocument={verificationDocuments.length > 0} hasCard={!!savedCard}
+                showCard={canSellSubscriptions() && launch?.phase !== 'prelaunch'} />
               <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 text-center">
                 <div className="text-5xl mb-4">{doctor.verification_status === 'rejected' ? '⚠️' : '⏳'}</div>
                 <h1 className="text-xl font-bold text-gray-900 mb-2">
@@ -782,6 +790,11 @@ export default function DoctorDashboard() {
                   </ul>
                 )}
               </div>
+
+              {/* Étape 3 : carte enregistrée sans rien prélever (migration 141) */}
+              <div className="mt-6">
+                <CardOnFileBox variant="onboarding" quota={quota} />
+              </div>
             </>
           )}
         </div>
@@ -829,6 +842,7 @@ export default function DoctorDashboard() {
         {/* ── ACCUEIL ── */}
         {tab === 'home' && (
           <>
+            <CardReturnNotice />
             <BookingQuotaBanner doctorId={doctor?.id} />
             <div className="flex items-start justify-between mb-8">
               <div>
@@ -2442,6 +2456,7 @@ export default function DoctorDashboard() {
                   </Link>
                 )}
               </div>
+              <CardOnFileBox variant="default" quota={quota} className="mt-4" />
             </div>
 
             {/* VÉRIFICATION DU PROFIL — dépôt des documents justificatifs */}

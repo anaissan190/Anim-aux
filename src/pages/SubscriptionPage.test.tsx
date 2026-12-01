@@ -11,10 +11,13 @@ const state = {
   subscriptions: [] as any[],
   launch: { phase: 'open', publicLaunchDate: null } as any,
   intended: null as any,
+  card: null as any,
+  cardError: null as any,
 }
 const mutateCheckout = vi.fn()
 const mutateIntended = vi.fn()
 const mutatePortal = vi.fn()
+const mutateWithCard = vi.fn()
 
 vi.mock('@/hooks/useData', () => ({
   useCurrentDoctor: () => ({ data: state.doctor }),
@@ -23,6 +26,8 @@ vi.mock('@/hooks/useData', () => ({
   useMySubscriptions: () => ({ data: state.subscriptions }),
   useStartCheckout: () => ({ mutate: mutateCheckout, isPending: false, error: null }),
   useOpenBillingPortal: () => ({ mutate: mutatePortal, isPending: false, error: null }),
+  useMyCard: () => ({ data: state.card }),
+  useStartSubscriptionWithCard: () => ({ mutate: mutateWithCard, isPending: false, error: state.cardError }),
   useLaunchSettings: () => ({ data: state.launch }),
   useMyIntendedPlan: () => ({ data: state.intended }),
   useSetMyIntendedPlan: () => ({ mutate: mutateIntended, isPending: false, error: null }),
@@ -50,6 +55,8 @@ beforeEach(() => {
   state.subscriptions = []
   state.launch = { phase: 'open', publicLaunchDate: null }
   state.intended = null
+  state.card = null
+  state.cardError = null
   useAuthStore.setState({ user: { id: 'u1', email: 'a@a.fr', role: 'doctor', is_admin: false, created_at: '' } as any, profile: null, loading: false })
 })
 
@@ -254,5 +261,59 @@ describe('SubscriptionPage', () => {
       renderPage()
       expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
     })
+  })
+})
+
+describe('SubscriptionPage : carte enregistrée dès l\'inscription', () => {
+  const visa = { brand: 'visa', last4: '4242', expMonth: 8, expYear: 2030 }
+
+  it("propose de lancer l'abonnement sur la carte enregistrée, au lieu de repasser par le paiement", () => {
+    state.card = visa
+    renderPage()
+    expect(screen.getByRole('button', { name: 'Lancer mon abonnement' })).toBeInTheDocument()
+    expect(screen.getByTestId('saved-card-line')).toHaveTextContent('Carte Visa •••• 4242')
+    expect(screen.queryByRole('button', { name: "Choisir l'abonnement" })).not.toBeInTheDocument()
+  })
+
+  it("sans les conditions cochées, un clic explique quoi faire et ne lance rien", () => {
+    state.card = visa
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: 'Lancer mon abonnement' }))
+    expect(screen.getByRole('alert')).toHaveTextContent(/Cochez la case/)
+    expect(mutateWithCard).not.toHaveBeenCalled()
+  })
+
+  it("une fois les conditions cochées, lance l'abonnement sur la carte (sans ouvrir la page de paiement)", () => {
+    state.card = visa
+    renderPage()
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: 'Lancer mon abonnement' }))
+    expect(mutateWithCard).toHaveBeenCalledTimes(1)
+    expect(mutateCheckout).not.toHaveBeenCalled()
+  })
+
+  it("si la banque refuse, explique et propose la page de paiement classique", () => {
+    state.card = visa
+    state.cardError = Object.assign(new Error('Votre carte a été refusée.'), { code: 'card_refused' })
+    renderPage()
+    fireEvent.click(screen.getByRole('checkbox'))
+    expect(screen.getByRole('alert')).toHaveTextContent('Votre carte a été refusée.')
+    fireEvent.click(screen.getByRole('button', { name: 'Continuer vers le paiement' }))
+    expect(mutateCheckout).toHaveBeenCalledTimes(1)
+    expect(mutateCheckout.mock.calls[0][0]).toMatchObject({ plan: 'pro' })
+  })
+
+  it("une erreur sans rapport avec la carte n'ajoute pas ce secours", () => {
+    state.card = visa
+    state.cardError = Object.assign(new Error('Le service de paiement n\'a pas répondu.'), { code: 'stripe_error' })
+    renderPage()
+    expect(screen.queryByRole('button', { name: 'Continuer vers le paiement' })).not.toBeInTheDocument()
+  })
+
+  it("avant la validation du dossier, le bouton reste fermé", () => {
+    state.card = visa
+    state.doctor = { id: 'doc-1', verification_status: 'pending', plan: 'free' }
+    renderPage()
+    expect(screen.getByRole('button', { name: 'Lancer mon abonnement' })).toBeDisabled()
   })
 })

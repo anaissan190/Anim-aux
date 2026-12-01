@@ -9,11 +9,27 @@ import { isPaidStatus } from './billing.ts'
 // deno-lint-ignore no-explicit-any
 export type Db = any
 
-export async function stripePost(key: string, path: string, params: URLSearchParams) {
+// `idempotencyKey` : deux appels identiques avec la même clé ne créent qu'une seule chose chez
+// Stripe (double clic, nouvel essai du navigateur).
+export async function stripePost(key: string, path: string, params: URLSearchParams, idempotencyKey?: string) {
   const res = await fetch(`https://api.stripe.com/v1/${path}`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: {
+      Authorization: `Bearer ${key}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+      ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
+    },
     body: params,
+    signal: AbortSignal.timeout(15_000),
+  })
+  const body = await res.json().catch(() => ({}))
+  return { ok: res.ok, status: res.status, body }
+}
+
+export async function stripeGet(key: string, path: string, query?: URLSearchParams) {
+  const qs = query && String(query) ? `?${query}` : ''
+  const res = await fetch(`https://api.stripe.com/v1/${path}${qs}`, {
+    headers: { Authorization: `Bearer ${key}` },
     signal: AbortSignal.timeout(15_000),
   })
   const body = await res.json().catch(() => ({}))
@@ -101,4 +117,15 @@ export async function ensureStripeCustomer(
     .from('billing_customers').insert({ user_id: i.userId, stripe_customer_id: created.body.id })
   if (saveErr) console.error(`${i.log}: enregistrement du client`, saveErr)
   return { ok: true, customerId: created.body.id }
+}
+
+// Le praticien a-t-il déjà un abonnement individuel, payé via Stripe ou offert par l'administration
+// (offre « fondateur » : plan « pro » sans aucune ligne dans `subscriptions`) ? Dans les deux cas on
+// ne crée pas un second abonnement.
+export async function doctorAlreadySubscribed(db: Db, doctor: { id: string; plan?: string | null }): Promise<boolean> {
+  if (await hasPaidSubscription(db, 'doctor', doctor.id)) return true
+  if (doctor.plan !== 'pro') return false
+  const { count } = await db
+    .from('subscriptions').select('id', { count: 'exact', head: true }).eq('doctor_id', doctor.id)
+  return (count ?? 0) === 0
 }

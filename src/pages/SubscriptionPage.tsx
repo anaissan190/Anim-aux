@@ -11,9 +11,10 @@ import BackButton from '@/components/ui/BackButton'
 import { useAuthStore } from '@/lib/authStore'
 import {
   useCurrentDoctor, useMyClinic, useDoctorQuota, useMySubscriptions, useStartCheckout, useOpenBillingPortal,
-  useLaunchSettings, useMyIntendedPlan, useSetMyIntendedPlan,
+  useMyCard, useStartSubscriptionWithCard, useLaunchSettings, useMyIntendedPlan, useSetMyIntendedPlan,
 } from '@/hooks/useData'
 import { launchLabel, INTENDED_PLAN_LABEL, type IntendedPlan } from '@/lib/prelaunch'
+import { CARD_COPY, cardLine, needsClassicCheckout } from '@/lib/cardOnFile'
 import {
   PLAN_OFFERS, PRICE_FOOTNOTE, TERMS_REQUIRED_MESSAGE, currentSubscription, describeSubscription, freePlanState, paymentReturnFromSearch, type PlanOffer,
 } from '@/lib/subscription'
@@ -107,6 +108,9 @@ export default function SubscriptionPage() {
   }
 
   const startCheckout = useStartCheckout()
+  // Carte enregistrée dès l'inscription (migration 141) : l'abonnement individuel se lance dessus d'un clic.
+  const { data: card } = useMyCard()
+  const startWithCard = useStartSubscriptionWithCard()
   const openPortal = useOpenBillingPortal()
   const [accepted, setAccepted] = useState(false)
   // Clic sur « Choisir… » sans avoir coché les conditions : on l'explique à côté de la case.
@@ -133,6 +137,13 @@ export default function SubscriptionPage() {
     termsRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
     termsRef.current?.focus()
     return false
+  }
+
+  // Même acceptation des conditions que pour le paiement classique, puis rechargement complet : la page
+  // attend alors la confirmation signée de Stripe, qui seule active l'offre.
+  function startWithSavedCard() {
+    if (!requireTerms()) return
+    startWithCard.mutate(undefined, { onSuccess: () => { window.location.assign('/abonnement?paiement=succes') } })
   }
 
   function goToPayment(plan: 'pro' | 'cabinet') {
@@ -241,6 +252,26 @@ export default function SubscriptionPage() {
           <PlanCard offer={PLAN_OFFERS.pro} highlighted={active === 'pro'} onActivate={() => setActive('pro')}>
             {prelaunch ? intentButton('pro') : individualActive ? (
               <p className="text-center text-sm font-medium text-moss-700 py-2.5">✓ Votre offre actuelle</p>
+            ) : card && !clinicActive ? (
+              <>
+                <button className={`${active === 'pro' ? 'btn-primary' : 'btn-secondary'} w-full disabled:opacity-50 disabled:cursor-not-allowed`}
+                  disabled={!canStart || startWithCard.isPending}
+                  onClick={startWithSavedCard}>
+                  {startWithCard.isPending ? 'Lancement…' : CARD_COPY.startButton}
+                </button>
+                <p className="text-xs text-gray-500 text-center mt-2" data-testid="saved-card-line">{cardLine(card)}</p>
+                {startWithCard.error && (
+                  <div role="alert" className="text-xs text-red-600 mt-2 text-center">
+                    {(startWithCard.error as Error).message}
+                    {needsClassicCheckout((startWithCard.error as Error & { code?: string }).code) && (
+                      <button type="button" className="block mx-auto mt-1 underline font-medium" disabled={!canStart}
+                        onClick={() => goToPayment('pro')}>
+                        Continuer vers le paiement
+                      </button>
+                    )}
+                  </div>
+                )}
+              </>
             ) : (
               <button className={`${active === 'pro' ? 'btn-primary' : 'btn-secondary'} w-full disabled:opacity-50 disabled:cursor-not-allowed`}
                 disabled={!canStart || clinicActive}
