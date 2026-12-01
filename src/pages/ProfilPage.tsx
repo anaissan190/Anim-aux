@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { canSellSubscriptions } from '@/lib/nativeApp'
 import { hasSubscriptionToEnd } from '@/lib/subscription'
 import { useAuthStore } from '@/lib/authStore'
-import { useCurrentDoctor, useMyClinic, useUpdateProfile, useUpdateDoctor, useDeleteAccount, useExportMyData, usePushSubscriptionStatus, useEnablePushNotifications, useDisablePushNotifications, useDoctorHasPro, useMySubscriptions } from '@/hooks/useData'
+import { useCurrentDoctor, useMyClinic, useUpdateProfile, useUpdateDoctor, useDeleteAccount, useExportMyData, usePushSubscriptionStatus, useEnablePushNotifications, useDisablePushNotifications, useDoctorHasPro, useMySubscriptions, useMyCard } from '@/hooks/useData'
 import { supabase } from '@/lib/supabase'
 import Navbar from '@/components/ui/Navbar'
 import BackButton from '@/components/ui/BackButton'
@@ -31,6 +31,7 @@ export default function ProfilPage() {
   const { data: doctor } = useCurrentDoctor()
   const { data: hasPro } = useDoctorHasPro(doctor?.id)
   const { data: mySubscriptions = [] } = useMySubscriptions()
+  const { data: savedCard } = useMyCard()
   const { data: clinic, isLoading: clinicLoading } = useMyClinic(doctor?.id)
   const updateProfile = useUpdateProfile()
   const updateDoctor = useUpdateDoctor()
@@ -72,7 +73,8 @@ export default function ProfilPage() {
   async function handleDeleteAccount() {
     setDeleteError('')
     try {
-      await deleteAccount.mutateAsync({ endSubscription: hasSubscriptionToEnd(mySubscriptions) })
+      // Par la fonction Edge dès qu'il y a quelque chose à arrêter chez Stripe : abonnement, ou carte enregistrée.
+      await deleteAccount.mutateAsync({ endSubscription: hasSubscriptionToEnd(mySubscriptions) || !!savedCard })
       await signOut()
       navigate('/')
     } catch (e: any) {

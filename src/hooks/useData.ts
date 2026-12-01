@@ -11,6 +11,7 @@ import { addMinutes } from 'date-fns'
 import { geocodeAddress } from '@/lib/geo'
 import { generateAvailableSlots } from '@/lib/slots'
 import { parseQuotaState, DEFAULT_BOOKING_QUOTA } from '@/lib/bookingQuota'
+import { parseSavedCard } from '@/lib/cardOnFile'
 import { DEFAULT_STAY_SETTINGS, type BillingUnit, type StaySettings, type StayStatus, type StayUnit } from '@/lib/stays'
 import {
   DEFAULT_LAUNCH_SETTINGS, parseLaunchSettings, parseThreshold, isIntendedPlan,
@@ -2650,7 +2651,7 @@ export function useUpdateDoctor() {
 // certaines tables (appointments) ont une contrainte "on delete restrict"
 // qui bloquerait sinon toute suppression dès qu'un RDV existe.
 //
-// Avec un abonnement en cours (`endSubscription`), la fonction Edge delete-my-account
+// Avec un abonnement en cours ou une carte enregistrée (`endSubscription`, nom historique), la fonction Edge delete-my-account
 // programme d'abord la fin de l'abonnement chez Stripe puis supprime le compte : la
 // personne n'a pas à passer par un écran de résiliation (indispensable dans l'application
 // native, où aucun écran de paiement n'existe). Sans abonnement, appel direct de la RPC.
@@ -3289,14 +3290,30 @@ export function useAdminActionsLog() {
 // Les fonctions Edge de paiement renvoient `{ ok, url }` ou `{ ok: false, error: <code> }`.
 // Sur une réponse non-2xx, supabase-js met le corps dans `error.context` : on en
 // extrait le code pour afficher un message précis en français (billingErrorMessage).
-async function billingFunctionUrl(name: string, body: Record<string, unknown>): Promise<string> {
+// L'erreur porte le code de la fonction (`code`) en plus du message en français : l'écran s'en sert pour
+// proposer un secours (ex. la page de paiement classique quand la banque refuse la carte enregistrée).
+export class BillingError extends Error {
+  code: string | undefined
+  constructor(code: string | undefined) {
+    super(billingErrorMessage(code))
+    this.code = code
+  }
+}
+
+async function billingFunctionCall(name: string, body: Record<string, unknown>): Promise<any> {
   const { data, error } = await supabase.functions.invoke(name, { body })
   if (error) {
     let code: string | undefined
     try { code = (await (error as any).context?.json())?.error } catch { /* corps illisible */ }
-    throw new Error(billingErrorMessage(code))
+    throw new BillingError(code)
   }
-  if (!data?.ok || !data.url) throw new Error(billingErrorMessage(data?.error))
+  if (!data?.ok) throw new BillingError(data?.error)
+  return data
+}
+
+async function billingFunctionUrl(name: string, body: Record<string, unknown>): Promise<string> {
+  const data = await billingFunctionCall(name, body)
+  if (!data.url) throw new BillingError(undefined)
   return data.url as string
 }
 
@@ -3465,6 +3482,46 @@ export function useAdminSetClinicMax() {
 export function useOpenBillingPortal() {
   return useMutation({
     mutationFn: () => billingFunctionUrl('create-portal-session', {}),
+  })
+}
+
+// ── Carte enregistrée dès l'inscription (migration 141) ─────────────────────────────────────────
+// Carte du praticien connecté (RLS : la sienne), ou null. Rien n'est prélevé à l'enregistrement.
+export function useMyCard() {
+  const { user } = useAuthStore()
+  return useQuery({
+    queryKey: ['my-card', user?.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('billing_cards').select('brand, last4, exp_month, exp_year').maybeSingle()
+      if (error) throw error
+      return parseSavedCard(data)
+    },
+    enabled: !!user && user.role === 'doctor',
+  })
+}
+
+// Ouvre la page Stripe qui enregistre la carte (aucun prélèvement) : l'appelant redirige vers l'adresse.
+export function useStartCardSetup() {
+  return useMutation({
+    mutationFn: () => billingFunctionUrl('create-card-setup-session', {}),
+  })
+}
+
+// Au retour de cette page : recopie la carte enregistrée chez Stripe, puis rafraîchit l'affichage.
+export function useSyncCard() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async () => parseSavedCard((await billingFunctionCall('sync-card', {})).card),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['my-card'] }) },
+  })
+}
+
+// Lance l'abonnement sur la carte enregistrée. L'offre n'est activée que par la confirmation signée de
+// Stripe : l'appelant recharge /abonnement?paiement=succes, qui attend cette confirmation.
+export function useStartSubscriptionWithCard() {
+  return useMutation({
+    mutationFn: async () => { await billingFunctionCall('start-subscription', {}) },
   })
 }
 
