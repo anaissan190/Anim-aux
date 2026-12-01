@@ -197,6 +197,122 @@ export function buildCheckoutParams(i: CheckoutInput): URLSearchParams {
   return p
 }
 
+// --- Carte enregistrée dès l'inscription (migration 141) ----------------------
+// Principe : une session Checkout en mode « setup » enregistre la carte chez Stripe SANS rien
+// prélever (Stripe la fait valider par la banque, authentification comprise). Le jour où le
+// praticien lance son abonnement, on le crée directement sur cette carte (start-subscription).
+
+export const CARD_CONSENT_TEXT =
+  "Votre carte ne sera pas débitée aujourd'hui. Elle ne servira qu'à démarrer votre abonnement Banimak, "
+  + "le jour où vous le déciderez, une fois vos rendez-vous offerts utilisés."
+
+export interface CardSetupInput {
+  customerId: string
+  userId: string
+  successUrl: string
+  cancelUrl: string
+}
+
+export function buildCardSetupParams(i: CardSetupInput): URLSearchParams {
+  const p = new URLSearchParams()
+  p.set('mode', 'setup')
+  p.set('customer', i.customerId)
+  // Obligatoire en mode « setup » quand les moyens de paiement ne sont pas listés ici.
+  p.set('currency', 'eur')
+  p.set('success_url', i.successUrl)
+  p.set('cancel_url', i.cancelUrl)
+  p.set('client_reference_id', i.userId)
+  p.set('locale', 'fr')
+  // Praticiens = professionnels : adresse de facturation conservée sur le client, pour la facture.
+  p.set('billing_address_collection', 'required')
+  p.set('customer_update[address]', 'auto')
+  p.set('customer_update[name]', 'auto')
+  p.set('custom_text[submit][message]', CARD_CONSENT_TEXT)
+  p.set('metadata[purpose]', 'card_on_file')
+  p.set('metadata[user_id]', i.userId)
+  p.set('setup_intent_data[metadata][purpose]', 'card_on_file')
+  p.set('setup_intent_data[metadata][user_id]', i.userId)
+  return p
+}
+
+export interface SavedCardRow {
+  stripe_payment_method_id: string
+  brand: string
+  last4: string
+  exp_month: number | null
+  exp_year: number | null
+}
+
+interface StripePaymentMethodLike {
+  id?: string
+  type?: string
+  created?: number
+  card?: { brand?: string; last4?: string; exp_month?: number; exp_year?: number } | null
+}
+
+// Carte à recopier depuis un moyen de paiement Stripe ; null si ce n'en est pas une (SEPA, Link…),
+// ou si une information indispensable manque.
+export function extractCard(pm: StripePaymentMethodLike | null | undefined): SavedCardRow | null {
+  if (!pm || !pm.id || pm.type !== 'card' || !pm.card) return null
+  const { brand, last4, exp_month, exp_year } = pm.card
+  if (!brand || !last4 || !/^[0-9]{4}$/.test(last4)) return null
+  return {
+    stripe_payment_method_id: pm.id,
+    brand,
+    last4,
+    exp_month: Number.isInteger(exp_month) && exp_month! >= 1 && exp_month! <= 12 ? exp_month! : null,
+    exp_year: Number.isInteger(exp_year) && exp_year! >= 2000 && exp_year! <= 2200 ? exp_year! : null,
+  }
+}
+
+// La carte la plus récemment ajoutée parmi les moyens de paiement d'un client.
+export function newestCard(methods: StripePaymentMethodLike[] | null | undefined): StripePaymentMethodLike | null {
+  const cards = (methods ?? []).filter(m => m && m.type === 'card' && m.id)
+  if (cards.length === 0) return null
+  return [...cards].sort((a, b) => (b.created ?? 0) - (a.created ?? 0))[0]
+}
+
+export interface SubscriptionOnCardInput {
+  customerId: string
+  priceId: string
+  paymentMethodId: string
+  targetId: string
+  userId: string
+  automaticTax?: boolean
+}
+
+// Abonnement individuel démarré sur la carte enregistrée. `error_if_incomplete` : si la banque
+// demande une validation (ou refuse), Stripe répond par une erreur et RIEN n'est créé, au lieu de
+// laisser un abonnement à moitié ouvert ; l'écran propose alors la page de paiement classique.
+export function buildSubscriptionOnCardParams(i: SubscriptionOnCardInput): URLSearchParams {
+  const p = new URLSearchParams()
+  p.set('customer', i.customerId)
+  p.set('items[0][price]', i.priceId)
+  p.set('items[0][quantity]', '1')
+  p.set('default_payment_method', i.paymentMethodId)
+  p.set('payment_behavior', 'error_if_incomplete')
+  // Mêmes métadonnées que celles posées par Checkout : le webhook en déduit tout.
+  p.set('metadata[kind]', 'doctor')
+  p.set('metadata[target_id]', i.targetId)
+  p.set('metadata[user_id]', i.userId)
+  if (i.automaticTax) p.set('automatic_tax[enabled]', 'true')
+  return p
+}
+
+export type SubscriptionStartError = 'card_needs_action' | 'card_refused' | 'stripe_error'
+
+// Réponse d'erreur de Stripe → code à renvoyer à l'écran. Les deux premiers ouvrent la page de
+// paiement classique en secours (autre carte, ou validation de la banque).
+export function subscriptionStartError(status: number, body: unknown): SubscriptionStartError {
+  const err = (body as { error?: { code?: string; type?: string; decline_code?: string } } | null)?.error
+  const code = err?.code ?? ''
+  if (code === 'subscription_payment_intent_requires_action' || code === 'authentication_required') {
+    return 'card_needs_action'
+  }
+  if (err?.type === 'card_error' || status === 402) return 'card_refused'
+  return 'stripe_error'
+}
+
 // --- Paiement au prix d'un devis « grand cabinet » ----------------------------
 
 export interface QuoteCheckoutInput {

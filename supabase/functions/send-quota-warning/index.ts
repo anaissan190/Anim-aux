@@ -132,12 +132,14 @@ Deno.serve(async (req) => {
     .from('doctors').select('user_id').eq('id', doctorId).single()
   if (doctorError || !doctor) return new Response('Praticien introuvable', { status: 404 })
 
-  const [{ data: account }, { data: profile }] = await Promise.all([
+  const [{ data: account }, { data: profile }, { data: card }] = await Promise.all([
     supabase.from('users').select('email').eq('id', doctor.user_id).maybeSingle(),
     supabase.from('profiles').select('first_name, phone').eq('user_id', doctor.user_id).maybeSingle(),
+    supabase.from('billing_cards').select('user_id').eq('user_id', doctor.user_id).maybeSingle(),
   ])
 
-  const texts = quotaWarningTexts({ firstName: profile?.first_name, used: used!, quota: quota! })
+  // Carte déjà enregistrée (migration 141) ? Le message change : « un clic suffira » ou « enregistrez-la ».
+  const texts = quotaWarningTexts({ firstName: profile?.first_name, used: used!, quota: quota!, hasCard: !!card })
 
   const resendKey = Deno.env.get('RESEND_API_KEY')
   // Même piège que le secret SMS OVH manquant (21/09/2026) : sans ce log, une clé Resend

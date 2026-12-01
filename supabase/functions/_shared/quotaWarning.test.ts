@@ -38,6 +38,28 @@ describe('quotaWarningTexts', () => {
   })
 })
 
+describe('quotaWarningTexts : carte enregistrée', () => {
+  it("invite à enregistrer sa carte (0 € prélevé) tant qu'il n'y en a pas", () => {
+    const t = quotaWarningTexts({ used: 8, quota: 10 })
+    expect(t.html).toContain('enregistrez dès maintenant votre carte')
+    expect(t.html).toContain("rien ne sera prélevé aujourd'hui")
+    expect(t.sms).toContain('Enregistrez votre carte')
+  })
+
+  it('annonce que le prochain pas tient en un clic quand la carte est déjà là', () => {
+    const t = quotaWarningTexts({ used: 8, quota: 10, hasCard: true })
+    expect(t.html).toContain('Votre carte est déjà enregistrée')
+    expect(t.html).not.toContain('enregistrez dès maintenant')
+    expect(t.sms).toContain('un clic suffira')
+  })
+
+  it('garde le SMS sans accents dans les deux cas', () => {
+    for (const hasCard of [false, true]) {
+      expect(quotaWarningTexts({ used: 8, quota: 10, hasCard }).sms).toMatch(/^[\x20-\x7E]+$/)
+    }
+  })
+})
+
 describe('escapeHtml', () => {
   it('neutralise les caractères HTML', () => {
     expect(escapeHtml(`<a href="x">&'</a>`)).toBe('&lt;a href=&quot;x&quot;&gt;&amp;&#39;&lt;/a&gt;')

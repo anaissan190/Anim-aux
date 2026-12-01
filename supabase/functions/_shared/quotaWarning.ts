@@ -5,6 +5,9 @@ export interface QuotaWarningInput {
   firstName?: string | null
   used: number
   quota: number
+  // Le praticien a déjà enregistré sa carte (migration 141) : le message lui dit qu'un clic suffira ;
+  // sinon, il l'invite à l'enregistrer dès maintenant (0 € prélevé).
+  hasCard?: boolean
 }
 
 export function escapeHtml(input: string): string {
@@ -24,11 +27,15 @@ const SUBSCRIPTION_URL = 'https://banimak.fr/abonnement'
 
 // Les SMS partent sans accents (même habitude que les autres SMS de l'application : certains
 // opérateurs et téléphones dégradent les caractères accentués et coupent le message en deux).
-export function quotaWarningTexts({ firstName, used, quota }: QuotaWarningInput) {
+export function quotaWarningTexts({ firstName, used, quota, hasCard = false }: QuotaWarningInput) {
   const remaining = remainingBookings(used, quota)
   const plural = remaining > 1 ? 's' : ''
   const subject = `Plus que ${remaining} rendez-vous offert${plural} sur Banimak`
   const greeting = firstName?.trim() ? `Bonjour ${escapeHtml(firstName.trim())},` : 'Bonjour,'
+
+  const cardHtml = hasCard
+    ? 'Votre carte est déjà enregistrée : le moment venu, <strong>un clic suffira</strong> pour lancer l\'abonnement.'
+    : 'Pour ne pas être interrompu, <strong>enregistrez dès maintenant votre carte</strong> depuis votre espace Banimak : rien ne sera prélevé aujourd\'hui.'
 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f1f17;">
@@ -39,6 +46,7 @@ export function quotaWarningTexts({ firstName, used, quota }: QuotaWarningInput)
       <p>${greeting}</p>
       <p>Vous avez déjà reçu <strong>${used} rendez-vous sur ${quota}</strong> via Banimak : bravo !</p>
       <p>Il vous reste <strong>${remaining} rendez-vous offert${plural}</strong>. Ensuite, un abonnement sera nécessaire pour continuer à recevoir de nouvelles réservations et garder l'agenda, les dossiers des animaux et les statistiques. Vos rendez-vous déjà pris ne changent pas.</p>
+      <p>${cardHtml}</p>
       <p style="margin-top: 20px;">
         <a href="${SUBSCRIPTION_URL}" style="background: #14281f; color: #fff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 500;">
           Voir l'abonnement
@@ -48,8 +56,10 @@ export function quotaWarningTexts({ firstName, used, quota }: QuotaWarningInput)
     </div>
   `
 
-  const sms = `Banimak: il ne vous reste que ${remaining} rendez-vous offert${plural}. `
-    + `Ensuite, un abonnement sera necessaire pour recevoir de nouvelles reservations. banimak.fr/abonnement`
+  const smsCard = hasCard
+    ? "Votre carte est enregistree : un clic suffira pour lancer l'abonnement. banimak.fr/abonnement"
+    : "Enregistrez votre carte des maintenant (rien n'est preleve aujourd'hui) pour ne pas etre interrompu. banimak.fr"
+  const sms = `Banimak: il ne vous reste que ${remaining} rendez-vous offert${plural}. ${smsCard}`
 
   return { subject, html, sms, remaining }
 }

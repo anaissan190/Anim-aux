@@ -457,6 +457,12 @@ verify_jwt = false
 verify_jwt = false
 [functions.create-portal-session]
 verify_jwt = false
+[functions.create-card-setup-session]
+verify_jwt = false
+[functions.sync-card]
+verify_jwt = false
+[functions.start-subscription]
+verify_jwt = false
 [functions.create-quote-checkout]
 verify_jwt = false
 [functions.delete-my-account]

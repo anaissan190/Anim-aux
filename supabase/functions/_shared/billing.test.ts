@@ -4,6 +4,7 @@ import {
   isPaidStatus, kindForPlan, priceIdForPlan, extractSubscriptionState, buildCheckoutParams,
   verifyStripeSignature, SUBSCRIPTION_EVENTS, checkBillingConfig, checkStripeSecret, parseMaxPractitioners,
   buildQuoteCheckoutParams, checkQuoteLink, isQuoteToken, subscriptionsToCancel,
+  buildCardSetupParams, buildSubscriptionOnCardParams, extractCard, newestCard, subscriptionStartError, CARD_CONSENT_TEXT,
 } from './billing'
 
 describe('isPaidStatus', () => {
@@ -320,5 +321,102 @@ describe('subscriptionsToCancel', () => {
     expect(subscriptionsToCancel([row('sub_1', 'active'), row('sub_1', 'active')])).toEqual(['sub_1'])
     expect(subscriptionsToCancel([])).toEqual([])
     expect(subscriptionsToCancel(null)).toEqual([])
+  })
+})
+
+describe('buildCardSetupParams', () => {
+  const params = buildCardSetupParams({
+    customerId: 'cus_1', userId: 'u1',
+    successUrl: 'https://banimak.fr/dashboard/doctor?carte=succes', cancelUrl: 'https://banimak.fr/dashboard/doctor?carte=annule',
+  })
+  it("enregistre la carte sans rien prélever : mode « setup », jamais d'article à payer", () => {
+    expect(params.get('mode')).toBe('setup')
+    expect(params.get('customer')).toBe('cus_1')
+    expect(params.get('currency')).toBe('eur')
+    expect([...params.keys()].some(k => k.startsWith('line_items'))).toBe(false)
+  })
+  it('revient vers le tableau de bord du praticien, en français', () => {
+    expect(params.get('success_url')).toBe('https://banimak.fr/dashboard/doctor?carte=succes')
+    expect(params.get('cancel_url')).toBe('https://banimak.fr/dashboard/doctor?carte=annule')
+    expect(params.get('locale')).toBe('fr')
+  })
+  it("affiche le consentement : pas de prélèvement aujourd'hui, carte utilisée seulement pour l'abonnement", () => {
+    expect(params.get('custom_text[submit][message]')).toBe(CARD_CONSENT_TEXT)
+    expect(CARD_CONSENT_TEXT).toMatch(/pas débitée aujourd'hui/)
+  })
+  it('garde la trace du compte et de la finalité sur la session et sur le SetupIntent', () => {
+    expect(params.get('metadata[purpose]')).toBe('card_on_file')
+    expect(params.get('metadata[user_id]')).toBe('u1')
+    expect(params.get('setup_intent_data[metadata][user_id]')).toBe('u1')
+  })
+  it("conserve l'adresse de facturation sur le client (facture de professionnel)", () => {
+    expect(params.get('billing_address_collection')).toBe('required')
+    expect(params.get('customer_update[address]')).toBe('auto')
+  })
+})
+
+describe('extractCard / newestCard', () => {
+  const pm = (over: any = {}) => ({ id: 'pm_1', type: 'card', created: 10, card: { brand: 'visa', last4: '4242', exp_month: 8, exp_year: 2030 }, ...over })
+
+  it('recopie marque, 4 derniers chiffres et expiration', () => {
+    expect(extractCard(pm())).toEqual({ stripe_payment_method_id: 'pm_1', brand: 'visa', last4: '4242', exp_month: 8, exp_year: 2030 })
+  })
+  it("refuse ce qui n'est pas une carte bancaire ou qui est incomplet", () => {
+    expect(extractCard(pm({ type: 'sepa_debit' }))).toBeNull()
+    expect(extractCard(pm({ card: null }))).toBeNull()
+    expect(extractCard(pm({ id: undefined }))).toBeNull()
+    expect(extractCard(pm({ card: { brand: 'visa', last4: '42' } }))).toBeNull()
+    expect(extractCard(null)).toBeNull()
+  })
+  it("ignore une expiration illisible plutôt que d'enregistrer n'importe quoi", () => {
+    expect(extractCard(pm({ card: { brand: 'visa', last4: '4242', exp_month: 13, exp_year: 12 } }))).toMatchObject({ exp_month: null, exp_year: null })
+  })
+  it("choisit la carte la plus récente, et rien quand il n'y en a pas", () => {
+    expect(newestCard([pm({ id: 'old', created: 1 }), pm({ id: 'new', created: 99 }), pm({ id: 'mid', created: 50 })])?.id).toBe('new')
+    expect(newestCard([pm({ type: 'link' })])).toBeNull()
+    expect(newestCard([])).toBeNull()
+    expect(newestCard(null)).toBeNull()
+  })
+})
+
+describe('buildSubscriptionOnCardParams', () => {
+  const params = buildSubscriptionOnCardParams({ customerId: 'cus_1', priceId: 'price_pro', paymentMethodId: 'pm_9', targetId: 'doc_1', userId: 'u1' })
+
+  it("démarre l'abonnement individuel sur la carte enregistrée", () => {
+    expect(params.get('customer')).toBe('cus_1')
+    expect(params.get('items[0][price]')).toBe('price_pro')
+    expect(params.get('default_payment_method')).toBe('pm_9')
+  })
+  it("ne crée rien si la banque demande une validation ou refuse (pas d'abonnement à moitié ouvert)", () => {
+    expect(params.get('payment_behavior')).toBe('error_if_incomplete')
+  })
+  it("porte les métadonnées dont le webhook a besoin pour rattacher l'abonnement au praticien", () => {
+    expect(params.get('metadata[kind]')).toBe('doctor')
+    expect(params.get('metadata[target_id]')).toBe('doc_1')
+    const state = extractSubscriptionState({
+      id: 'sub_1', status: 'active', customer: 'cus_1',
+      metadata: { kind: params.get('metadata[kind]')!, target_id: params.get('metadata[target_id]')! },
+    })
+    expect(state).toMatchObject({ kind: 'doctor', targetId: 'doc_1', customerId: 'cus_1' })
+  })
+  it('active le calcul de TVA de Stripe seulement quand on le demande', () => {
+    expect(params.get('automatic_tax[enabled]')).toBeNull()
+    const taxed = buildSubscriptionOnCardParams({ customerId: 'c', priceId: 'p', paymentMethodId: 'm', targetId: 't', userId: 'u', automaticTax: true })
+    expect(taxed.get('automatic_tax[enabled]')).toBe('true')
+  })
+})
+
+describe('subscriptionStartError', () => {
+  it('reconnaît une validation demandée par la banque', () => {
+    expect(subscriptionStartError(402, { error: { code: 'subscription_payment_intent_requires_action' } })).toBe('card_needs_action')
+    expect(subscriptionStartError(402, { error: { code: 'authentication_required', type: 'card_error' } })).toBe('card_needs_action')
+  })
+  it('reconnaît une carte refusée', () => {
+    expect(subscriptionStartError(402, { error: { type: 'card_error', code: 'card_declined' } })).toBe('card_refused')
+    expect(subscriptionStartError(402, {})).toBe('card_refused')
+  })
+  it("range tout le reste en erreur du service de paiement", () => {
+    expect(subscriptionStartError(500, { error: { type: 'api_error' } })).toBe('stripe_error')
+    expect(subscriptionStartError(400, null)).toBe('stripe_error')
   })
 })

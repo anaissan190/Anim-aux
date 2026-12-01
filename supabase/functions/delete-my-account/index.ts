@@ -78,6 +78,24 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Carte enregistrée dès l'inscription (migration 141) : retirée du client Stripe avant la suppression
+    // (RGPD). Sans conséquence si Stripe échoue : la suppression du compte reste prioritaire, et la copie
+    // locale de la carte disparaît avec le compte. Les abonnements en cours ont déjà leur fin programmée
+    // ci-dessus : la période payée n'a plus besoin de la carte.
+    const { data: savedCard } = await supabaseAdmin
+      .from('billing_cards').select('stripe_payment_method_id').eq('user_id', user.id).maybeSingle()
+    if (savedCard?.stripe_payment_method_id) {
+      const key = checkStripeSecret({ STRIPE_SECRET_KEY: Deno.env.get('STRIPE_SECRET_KEY') })
+      if (key.ok) {
+        const detached = await stripePost(key.secretKey, `payment_methods/${savedCard.stripe_payment_method_id}/detach`, new URLSearchParams())
+        if (!detached.ok) {
+          console.error('delete-my-account: détachement de la carte', detached.status, JSON.stringify(detached.body).slice(0, 300))
+        }
+      } else {
+        console.error('delete-my-account: carte non détachée, Stripe mal configuré :', key.problem)
+      }
+    }
+
     const asUser = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
       global: { headers: { Authorization: `Bearer ${jwt}` } },
     })
