@@ -182,4 +182,4 @@ Parcours : `Bureau/ANIMÉAUX/Test complet avant ouverture - Banimak.html` (cases
 - [ ] Partie 9 (nettoyage) : remettre « Rendez-vous offerts par praticien » à **10** (Admin → Pré-lancement), supprimer les comptes test (jamais l'admin). Les lignes 43, 37, 16 et 15 du tableau de suivi se cochent selon ce qu'Anaïs valide.
 - Corrections issues du test : message du mot de passe identique à l'ancien, message quand un praticien n'est plus réservable, saisie de plusieurs plages horaires par jour.
 - Suite prévue : email au praticien quand son dossier est validé ou refusé (ligne 45), migration du compte admin vers une adresse `@banimak.fr` (ligne 44).
-
+- Email de résultat de vérification (ligne 45) : écrit le 03/12/2026, sur la branche `feature/email-validation-dossier`. À mettre en ligne dans l'ordre : fusion (la fonction `send-verification-result` se déploie toute seule), puis migration 142 dans le SQL Editor, puis test avec un praticien neuf (validation, puis refus avec motif).
