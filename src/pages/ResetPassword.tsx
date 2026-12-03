@@ -6,7 +6,7 @@ import { supabase } from '@/lib/supabase'
 import { useAuthStore } from '@/lib/authStore'
 import logoNavbar from '@/assets/logo-navbar.webp'
 import PasswordInput from '@/components/ui/PasswordInput'
-import { resetPasswordErrorMessage, authErrorDetail } from '@/lib/authErrors'
+import { resetPasswordErrorMessage } from '@/lib/authErrors'
 
 export default function ResetPassword() {
   const navigate = useNavigate()
@@ -14,7 +14,6 @@ export default function ResetPassword() {
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [error, setError] = useState('')
-  const [errorDetail, setErrorDetail] = useState('')
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
 
@@ -32,7 +31,6 @@ export default function ResetPassword() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
-    setErrorDetail('')
 
     if (password.length < 8) {
       setError('Le mot de passe doit contenir au moins 8 caractères.')
@@ -53,7 +51,6 @@ export default function ResetPassword() {
     if (error) {
       console.error('Réinitialisation du mot de passe refusée :', error)
       setError(resetPasswordErrorMessage(error))
-      setErrorDetail(authErrorDetail(error))
       return
     }
     setSuccess(true)
@@ -96,7 +93,6 @@ export default function ResetPassword() {
                 {error && (
                   <div className="bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3 rounded-xl">
                     {error}
-                    {errorDetail && <p className="text-xs text-red-400 mt-1" data-testid="reset-error-detail">Détail technique : {errorDetail}</p>}
                   </div>
                 )}
                 <button type="submit" disabled={loading} className="btn-primary w-full">
