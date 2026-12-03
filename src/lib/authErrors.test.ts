@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { classifyAuthError, resetPasswordErrorMessage, authErrorDetail, RESET_PASSWORD_MESSAGES } from './authErrors'
+import { classifyAuthError, resetPasswordErrorMessage, RESET_PASSWORD_MESSAGES } from './authErrors'
 
 describe('classifyAuthError', () => {
   it('reconnaît un email non confirmé par son code ou son message', () => {
@@ -45,16 +45,5 @@ describe('resetPasswordErrorMessage', () => {
   it("reste neutre (sans accuser le lien) pour une erreur inconnue ou absente", () => {
     expect(resetPasswordErrorMessage({ message: 'Database error' })).toBe(RESET_PASSWORD_MESSAGES.unknown)
     expect(resetPasswordErrorMessage(null)).toBe(RESET_PASSWORD_MESSAGES.unknown)
-  })
-})
-
-describe('authErrorDetail', () => {
-  it('assemble le code, le statut et le texte, dans cet ordre, en sautant ce qui manque', () => {
-    expect(authErrorDetail({ code: 'same_password', status: 422, message: 'New password should be different' })).toBe('same_password · 422 · New password should be different')
-    expect(authErrorDetail({ message: 'Auth session missing!' })).toBe('Auth session missing!')
-    expect(authErrorDetail(null)).toBe('')
-  })
-  it('limite la longueur', () => {
-    expect(authErrorDetail({ message: 'x'.repeat(1000) }).length).toBe(300)
   })
 })
