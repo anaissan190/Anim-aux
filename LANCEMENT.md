@@ -183,3 +183,4 @@ Parcours : `Bureau/ANIMÉAUX/Test complet avant ouverture - Banimak.html` (cases
 - Corrections issues du test : message du mot de passe identique à l'ancien, message quand un praticien n'est plus réservable, saisie de plusieurs plages horaires par jour.
 - Suite prévue : email au praticien quand son dossier est validé ou refusé (ligne 45), migration du compte admin vers une adresse `@banimak.fr` (ligne 44).
 - Email de résultat de vérification (ligne 45) : écrit le 03/12/2026, sur la branche `feature/email-validation-dossier`. À mettre en ligne dans l'ordre : fusion (la fonction `send-verification-result` se déploie toute seule), puis migration 142 dans le SQL Editor, puis test avec un praticien neuf (validation, puis refus avec motif).
+- Compte administrateur (ligne 44) : migré le 04/12/2026 vers `admin@banimak.fr` (alias OVH vers `contact@banimak.fr`). L'ancien compte Gmail n'est plus administrateur.
